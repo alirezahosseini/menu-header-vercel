@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "../utils/cn";
 import { MENUS, groupsOf, search, type L, type Menu, type Plate as PlateT } from "../data/menu";
@@ -7,118 +7,143 @@ import { Logo } from "./Logo";
 import { animateMenuItems, animateTabSwitch, animateSearchResults } from "../hooks/useAnime";
 
 /* ================================================================
-   ATOMS — Untitled UI style link rows
+   ATOMS — editorial index rows
    ================================================================ */
 
-/** Single link row — Untitled UI style: icon dot + title + description */
-function Row({ l, animated = true }: { l: L; animated?: boolean }) {
+type Preview = { l: L; n: number } | null;
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Text that rolls up to a duplicate of itself on hover */
+function Roll({ text }: { text: string }) {
+  return (
+    <span className="mm-roll" data-text={text}>
+      <span>{text}</span>
+    </span>
+  );
+}
+
+/** Single link row: index number, rolling title, description, arrow */
+function Row({
+  l,
+  n,
+  animated = true,
+  onHover,
+}: {
+  l: L;
+  n?: number;
+  animated?: boolean;
+  onHover?: (p: Preview) => void;
+}) {
+  const show = () => onHover?.({ l, n: n ?? 0 });
   return (
     <li
       data-menu-item
       style={animated ? { opacity: 0, transform: "translateY(12px)" } : undefined}
     >
-      <a
-        href={l.h}
-        className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors duration-150 hover:bg-cream-deep"
-      >
-        {/* Icon dot — small accent circle like Untitled UI */}
-        <span className="mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center">
-          <span className="h-2 w-2 rounded-full bg-taupe/50 transition-colors duration-200 group-hover:bg-gold" />
+      <a href={l.h} className="mm-link" onPointerEnter={show} onFocus={show}>
+        {n !== undefined && <span className="mm-link__num num">{pad(n)}</span>}
+        <span className="mm-link__text">
+          <span className="mm-link__title">
+            <Roll text={l.t} />
+          </span>
+          {l.d && <span className="mm-link__desc">{l.d}</span>}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[13.5px] font-semibold leading-snug text-espresso">{l.t}</span>
-          {l.d && <span className="mt-0.5 block text-[12px] leading-relaxed text-mute">{l.d}</span>}
-        </span>
-        <Arrow className="mt-1 h-3.5 w-3.5 shrink-0 translate-x-1 text-taupe opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:text-espresso group-hover:opacity-100" />
+        <Arrow className="mm-link__arrow" />
       </a>
     </li>
   );
 }
 
 /** Column section header */
-function ColHead({ title, num }: { title?: string; num: number }) {
+function ColHead({ title, num, count }: { title?: string; num: number; count: number }) {
   if (!title) return null;
   return (
-    <div className="mb-1.5 flex items-center gap-2.5 px-3 pt-1">
-      <span className="num text-[10px] text-gold">{String(num).padStart(2, "0")}</span>
-      <span className="text-[11.5px] font-bold tracking-tight text-espresso/70">{title}</span>
+    <div className="mm-colhead">
+      <span className="num">{pad(num)}</span>
+      <span className="mm-colhead__title">{title}</span>
+      <span className="mm-colhead__count num">({pad(count)})</span>
     </div>
   );
 }
 
 /* ================================================================
-   SIDEBAR PLATE — Featured card (right column)
-   Untitled UI style: image + testimonial/CTA sidebar
+   FEATURED PLATE — one scooped corner; doubles as a live preview
+   of whichever link is hovered
    ================================================================ */
 
-function SidebarPlate({ p }: { p: PlateT }) {
+function SidebarPlate({ p, preview }: { p: PlateT; preview?: Preview }) {
   return (
     <a
-      href={p.href}
+      href={preview ? preview.l.h : p.href}
       data-menu-item
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-espresso text-cream"
+      data-preview={preview ? "" : undefined}
+      className="mm-plate group"
       style={{ opacity: 0, transform: "translateY(12px)" }}
     >
-      {/* Image area */}
-      <div className="relative h-32 shrink-0 overflow-hidden">
-        <img
-          src={p.img}
-          alt=""
-          className="h-full w-full object-cover opacity-75 saturate-[0.7] transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "linear-gradient(to top, #241810, rgba(36,24,16,0.4) 50%, rgba(36,24,16,0.1))",
-          }}
-        />
-        <span className="mono-label absolute bottom-2.5 start-4 text-[8.5px] text-cream/40">{p.caption}</span>
-      </div>
+      {/* Arrow tucked into the scooped corner */}
+      <span className="mm-plate__badge" aria-hidden>
+        <Arrow className="h-4 w-4" />
+      </span>
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-        <span className="mono-label text-[9px] text-gold/50">{p.eyebrow}</span>
-        <h4 className="mt-2 text-[14.5px] font-bold leading-[1.65]">{p.title}</h4>
-        <p className="mt-1.5 text-[11.5px] leading-[1.85] text-cream/50">{p.body}</p>
-
-        {/* CTA row */}
-        <div className="mt-auto flex items-center gap-2 pt-5">
-          <span className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-[11.5px] font-bold text-espresso transition-all duration-200 group-hover:shadow-[0_4px_16px_rgba(255,222,33,0.2)]">
-            {p.cta}
-            <Arrow className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
-          </span>
+      <div className="mm-plate__body">
+        <div className="mm-plate__media">
+          <img src={p.img} alt="" />
+          <span className="mono-label">{p.caption}</span>
         </div>
+
+        {preview ? (
+          <div key={preview.l.h + preview.n} className="mm-plate__content mm-swap">
+            <span className="mono-label mm-plate__eyebrow">
+              Preview · {pad(preview.n)}
+            </span>
+            <h4 className="mm-plate__big">{preview.l.t}</h4>
+            {preview.l.d && <p>{preview.l.d}</p>}
+            <span className="mm-plate__cta">
+              مشاهده جزئیات
+              <Arrow className="h-3 w-3" />
+            </span>
+          </div>
+        ) : (
+          <div key="default" className="mm-plate__content mm-swap">
+            <span className="mono-label mm-plate__eyebrow">{p.eyebrow}</span>
+            <h4>{p.title}</h4>
+            <p>{p.body}</p>
+            <span className="mm-plate__cta">
+              {p.cta}
+              <Arrow className="h-3 w-3" />
+            </span>
+          </div>
+        )}
       </div>
     </a>
   );
 }
 
 /* ================================================================
-   PANEL HEAD — Shared header for all mega panels
+   PANEL HEAD — display title + blurb
    ================================================================ */
 
 function PanelHead({ menu }: { menu: Menu }) {
+  const n = MENUS.findIndex((m) => m.id === menu.id) + 1;
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-taupe-light/50 px-6 pb-4 pt-5">
-      <div className="min-w-0">
-        <span className="mono-label text-taupe">{menu.en}</span>
-        <h2 className="mt-1.5 text-[18px] font-extrabold leading-tight tracking-[-0.03em] text-espresso lg:text-[20px]">
-          {menu.label}
-        </h2>
+    <div className="mm-head">
+      <div className="mm-head__title">
+        <span className="mono-label text-taupe">
+          <span className="text-espresso">{pad(n)}</span> — {menu.en}
+        </span>
+        <h2>{menu.label}</h2>
       </div>
-      <a
-        href={`/${menu.id}`}
-        className="group/all inline-flex shrink-0 items-center gap-2 text-[12px] font-semibold text-mute transition-colors hover:text-espresso"
-      >
+      <p className="mm-head__blurb">{menu.blurb}</p>
+      <a href={`/${menu.id}`} className="mm-all">
         مشاهده همه
-        <Arrow className="h-3 w-3 text-taupe transition-transform duration-200 group-hover/all:-translate-x-1" />
+        <Arrow className="h-3 w-3" />
       </a>
     </div>
   );
 }
 
 /* ================================================================
-   PANEL SHELL — The floating dropdown container
+   PANEL SHELL — floating container with a cursor-follow spotlight
    anime.js v4 drives child item stagger; framer-motion drives shell
    ================================================================ */
 
@@ -130,6 +155,14 @@ function PanelShell({ children, reduce }: { children: ReactNode; reduce: boolean
     const timer = setTimeout(() => animateMenuItems(ref.current), 40);
     return () => clearTimeout(timer);
   }, [children]);
+
+  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el || reduce || e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top + el.scrollTop}px`);
+  };
 
   return (
     <motion.div
@@ -145,11 +178,34 @@ function PanelShell({ children, reduce }: { children: ReactNode; reduce: boolean
     >
       <div
         ref={ref}
-        className="mx-auto max-h-[calc(100dvh-130px)] max-w-[1200px] overflow-y-auto overflow-x-hidden rounded-2xl border border-taupe-light/50 bg-panel shadow-[0_20px_60px_-15px_rgba(36,24,16,0.18),0_8px_24px_-10px_rgba(36,24,16,0.1)]"
+        onPointerMove={onMove}
+        className="mm-shell mx-auto max-h-[calc(100dvh-130px)] max-w-[1200px] overflow-y-auto overflow-x-hidden"
       >
         {children}
       </div>
     </motion.div>
+  );
+}
+
+/** Vendor marquee — duplicated track, pauses on hover */
+function Marquee({ items }: { items: string[] }) {
+  const track = [...items, ...items];
+  return (
+    <div className="mm-marquee" dir="ltr">
+      <div className="mm-marquee__track">
+        {track.map((b, i) => (
+          <a
+            key={b + i}
+            href={`/brands/${b.toLowerCase()}`}
+            aria-hidden={i >= items.length || undefined}
+            tabIndex={i >= items.length ? -1 : undefined}
+          >
+            {b}
+            <span aria-hidden>✦</span>
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -162,9 +218,11 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
   const tabs = menu.tabs ?? [];
   const tab = tabs[Math.min(idx, tabs.length - 1)];
   const contentRef = useRef<HTMLDivElement>(null);
+  const [preview, setPreview] = useState<Preview>(null);
 
   useEffect(() => {
     animateTabSwitch(contentRef.current);
+    setPreview(null);
   }, [idx]);
 
   if (!tab) return null;
@@ -178,7 +236,7 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
         <div
           role="tablist"
           aria-label={menu.label}
-          className="shrink-0 border-b border-taupe-light/50 lg:w-[220px] lg:border-b-0 lg:border-e lg:border-taupe-light/50 xl:w-[240px]"
+          className="mm-rail shrink-0 border-b border-taupe-light/50 lg:w-[220px] lg:border-b-0 lg:border-e lg:border-taupe-light/50 xl:w-[240px]"
         >
           <div className="hide-scrollbar flex gap-0.5 overflow-x-auto p-2 lg:flex-col lg:p-3">
             {tabs.map((t, i) => {
@@ -193,22 +251,19 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
                     if (e.pointerType === "mouse") setIdx(i);
                   }}
                   className={cn(
-                    "relative shrink-0 rounded-xl px-3 py-2.5 text-start transition-all duration-150 lg:w-full",
-                    active
-                      ? "bg-cream-deep shadow-[0_1px_3px_rgba(36,24,16,0.06)]"
-                      : "hover:bg-cream-deep/60",
+                    "mm-tab relative shrink-0 px-3 py-2.5 text-start lg:w-full",
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId={`rail-${menu.id}`}
                       transition={{ type: "spring", stiffness: 500, damping: 38 }}
-                      className="absolute inset-y-2 start-0 w-[2.5px] rounded-full bg-gold"
+                      className="absolute inset-y-3 start-0 w-[2px] rounded-full bg-espresso"
                     />
                   )}
                   <span className="flex items-center gap-2.5">
-                    <span className={cn("num text-[10px]", active ? "text-gold" : "text-taupe")}>{t.num}</span>
-                    <span className="whitespace-nowrap text-[13px] font-semibold text-espresso lg:whitespace-normal">{t.label}</span>
+                    <span className={cn("num text-[10px]", active ? "text-espresso" : "text-taupe")}>{t.num}</span>
+                    <span className={cn("whitespace-nowrap text-[13px] font-semibold transition-colors lg:whitespace-normal", active ? "text-espresso" : "text-mute")}>{t.label}</span>
                   </span>
                   <span className="mono-label mt-0.5 hidden ps-[22px] text-[8.5px] text-taupe lg:block">{t.note}</span>
                 </button>
@@ -218,21 +273,25 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
         </div>
 
         {/* MIDDLE: Content columns */}
-        <div ref={contentRef} className="min-w-0 flex-1 p-5 lg:p-6">
+        <div
+          ref={contentRef}
+          className="mm-content min-w-0 flex-1 p-6 lg:p-8"
+          onPointerLeave={() => setPreview(null)}
+        >
           <div key={tab.id}>
             <div className="mono-label text-taupe">{tab.note}</div>
-            <h3 className="mt-1.5 text-[16px] font-bold leading-snug tracking-[-0.02em] text-espresso lg:text-[17px]">
+            <h3 className="mt-2 text-[19px] font-extrabold leading-snug tracking-[-0.025em] text-espresso">
               {tab.heading}
             </h3>
             <p className="mt-1 max-w-[56ch] text-[12px] leading-relaxed text-mute">{tab.body}</p>
 
-            <div className={cn("mt-4 grid gap-x-8 gap-y-5", tab.cols.length > 1 && "xl:grid-cols-2")}>
+            <div className={cn("mt-6 grid gap-x-10 gap-y-7", tab.cols.length > 1 && "xl:grid-cols-2")}>
               {tab.cols.map((c, ci) => (
                 <div key={ci}>
-                  <ColHead title={c.title} num={ci + 1} />
-                  <ul>
+                  <ColHead title={c.title} num={ci + 1} count={c.links.length} />
+                  <ul className="mm-list">
                     {c.links.map((l, li) => (
-                      <Row key={l.t + li} l={l} />
+                      <Row key={l.t + li} l={l} n={li + 1} onHover={setPreview} />
                     ))}
                   </ul>
                 </div>
@@ -243,33 +302,29 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
 
         {/* RIGHT: Sidebar plate */}
         <div className="shrink-0 border-t border-taupe-light/50 p-3 lg:w-[280px] lg:border-t-0 lg:border-s lg:border-taupe-light/50 xl:w-[300px]">
-          <SidebarPlate p={tab.plate} />
+          <SidebarPlate p={tab.plate} preview={preview} />
         </div>
       </div>
 
-      {/* Footer row: brands or quick links */}
+      {/* Footer: vendor marquee + quick links */}
       {(menu.brands || menu.footer) && (
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-taupe-light/50 px-6 py-3.5">
+        <div className="mm-foot">
           {menu.brands && (
             <>
               <span className="mono-label text-[9px] text-taupe">Vendors</span>
-              {menu.brands.map((b) => (
-                <a
-                  key={b}
-                  href={`/brands/${b.toLowerCase()}`}
-                  className="num rounded-full border border-taupe-light px-3 py-1 text-[10.5px] text-espresso transition-colors hover:border-gold hover:bg-gold/5"
-                >
-                  {b}
-                </a>
-              ))}
+              <Marquee items={menu.brands} />
             </>
           )}
-          {menu.footer?.map((f) => (
-            <a key={f.t} href={f.h} className="group/f inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-mute transition-colors hover:text-espresso">
-              {f.t}
-              <Arrow className="h-2.5 w-2.5 text-taupe transition-transform group-hover/f:-translate-x-1" />
-            </a>
-          ))}
+          {menu.footer && (
+            <div className="mm-foot__links">
+              {menu.footer.map((f) => (
+                <a key={f.t} href={f.h} className="mm-all">
+                  {f.t}
+                  <Arrow className="h-2.5 w-2.5" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </>
@@ -283,22 +338,25 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
 
 function GridPanel({ menu }: { menu: Menu }) {
   const cols = menu.cols ?? [];
+  const [preview, setPreview] = useState<Preview>(null);
   return (
     <>
       <PanelHead menu={menu} />
 
       <div className="flex flex-col lg:flex-row">
         {/* Link columns */}
-        <div className={cn(
-          "grid flex-1 gap-x-6 gap-y-5 p-5 lg:p-6",
+        <div
+          onPointerLeave={() => setPreview(null)}
+          className={cn(
+          "grid flex-1 gap-x-8 gap-y-7 p-6 lg:p-8",
           cols.length > 3 ? "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4" : "grid-cols-1 sm:grid-cols-2",
         )}>
           {cols.map((c, ci) => (
             <div key={ci}>
-              <ColHead title={c.title} num={ci + 1} />
-              <ul>
+              <ColHead title={c.title} num={ci + 1} count={c.links.length} />
+              <ul className="mm-list">
                 {c.links.map((l, li) => (
-                  <Row key={l.t + li} l={l} />
+                  <Row key={l.t + li} l={l} n={li + 1} onHover={setPreview} />
                 ))}
               </ul>
             </div>
@@ -308,14 +366,14 @@ function GridPanel({ menu }: { menu: Menu }) {
         {/* Sidebar plate */}
         {menu.plate && (
           <div className="shrink-0 border-t border-taupe-light/50 p-3 lg:w-[280px] lg:border-t-0 lg:border-s lg:border-taupe-light/50 xl:w-[300px]">
-            <SidebarPlate p={menu.plate} />
+            <SidebarPlate p={menu.plate} preview={preview} />
           </div>
         )}
       </div>
 
       {/* Path chips */}
       {menu.paths && (
-        <div className="flex flex-wrap gap-x-10 gap-y-4 border-t border-taupe-light/50 px-6 py-4">
+        <div className="mm-foot mm-foot--paths">
           {menu.paths.map((p) => (
             <div key={p.label} className="flex items-center gap-2.5">
               <span className="text-[11px] font-semibold text-mute">{p.label}</span>
@@ -323,7 +381,7 @@ function GridPanel({ menu }: { menu: Menu }) {
                 <a
                   key={x}
                   href={`/${menu.id}`}
-                  className="rounded-full border border-taupe-light px-3 py-1 text-[11px] text-espresso transition-colors hover:border-gold hover:bg-gold/5"
+                  className="mm-chip px-3 py-1 text-[11px] text-espresso"
                 >
                   {x}
                 </a>
@@ -384,7 +442,7 @@ function SearchPanel() {
           <p className="text-[12.5px] text-mute">نتیجه‌ای برای «{q}» پیدا نشد.</p>
         )}
         {results.length > 0 && (
-          <ul ref={resultsRef} className="grid gap-0.5 sm:grid-cols-2 sm:gap-x-6">
+          <ul ref={resultsRef} className="mm-list">
             {results.map((r, i) => (
               <Row key={r.h + i} l={r} />
             ))}
@@ -673,7 +731,7 @@ function MobileDrawer({ open, onClose, reduce }: { open: boolean; onClose: () =>
             </div>
 
             {q.trim() && (
-              <ul className="mt-3">
+              <ul className="mm-list mt-3">
                 {results.map((r, i) => (
                   <Row key={r.h + i} l={r} animated={false} />
                 ))}
@@ -713,7 +771,7 @@ function MobileDrawer({ open, onClose, reduce }: { open: boolean; onClose: () =>
                       {groups.map((g, gi) => (
                         <div key={gi} className="mt-2">
                           {g.title && <div className="mb-1 px-3 text-[10.5px] font-semibold text-taupe">{g.title}</div>}
-                          <ul>
+                          <ul className="mm-list">
                             {g.links.map((l, li) => (
                               <Row key={l.t + li} l={l} animated={false} />
                             ))}
