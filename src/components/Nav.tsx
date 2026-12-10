@@ -17,14 +17,12 @@ function Row({ l, animated = true }: { l: L; animated?: boolean }) {
       data-menu-item
       style={animated ? { opacity: 0, transform: "translateY(12px)" } : undefined}
     >
-      <a href={l.h} className="mm-card group">
-        <span className="mm-card__badge" aria-hidden>
-          <Arrow />
+      <a href={l.h} className="mm-link">
+        <span className="mm-link__text">
+          <span className="mm-link__title">{l.t}</span>
+          {l.d && <span className="mm-link__desc">{l.d}</span>}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="mm-card__title inline text-[13.5px] font-semibold leading-snug text-espresso">{l.t}</span>
-          {l.d && <span className="mt-1 block text-[12px] leading-relaxed text-mute">{l.d}</span>}
-        </span>
+        <Arrow className="mm-link__arrow" />
       </a>
     </li>
   );
@@ -34,9 +32,9 @@ function Row({ l, animated = true }: { l: L; animated?: boolean }) {
 function ColHead({ title, num }: { title?: string; num: number }) {
   if (!title) return null;
   return (
-    <div className="mm-colhead mb-2.5 px-1 pt-1">
-      <span className="num text-[10px] text-gold">{String(num).padStart(2, "0")}</span>
-      <span className="whitespace-nowrap text-[11.5px] font-bold tracking-tight text-espresso/70">{title}</span>
+    <div className="mm-colhead">
+      <span className="num">{String(num).padStart(2, "0")}</span>
+      <span className="mm-colhead__title">{title}</span>
     </div>
   );
 }
@@ -51,43 +49,29 @@ function SidebarPlate({ p }: { p: PlateT }) {
     <a
       href={p.href}
       data-menu-item
-      className="mm-plate-wrap group relative block h-full"
+      className="mm-plate group"
       style={{ opacity: 0, transform: "translateY(12px)" }}
     >
+      {/* Arrow tucked into the scooped corner */}
       <span className="mm-plate__badge" aria-hidden>
         <Arrow className="h-4 w-4" />
       </span>
-      <div className="mm-plate flex h-full flex-col overflow-hidden text-cream">
-      {/* Image area */}
-      <div className="relative h-36 shrink-0 overflow-hidden">
-        <img
-          src={p.img}
-          alt=""
-          className="h-full w-full object-cover opacity-75 saturate-[0.7] transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "linear-gradient(to top, #241810, rgba(36,24,16,0.4) 50%, rgba(36,24,16,0.1))",
-          }}
-        />
-        <span className="mono-label absolute bottom-2.5 start-4 text-[8.5px] text-cream/40">{p.caption}</span>
-      </div>
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-        <span className="mm-plate__eyebrow mono-label text-[9px] text-gold/80">{p.eyebrow}</span>
-        <h4 className="mt-3 text-[14.5px] font-bold leading-[1.65]">{p.title}</h4>
-        <p className="mt-1.5 text-[11.5px] leading-[1.85] text-cream/60">{p.body}</p>
+      <div className="mm-plate__body">
+        <div className="mm-plate__media">
+          <img src={p.img} alt="" />
+          <span className="mono-label">{p.caption}</span>
+        </div>
 
-        {/* CTA row */}
-        <div className="mt-auto flex items-center gap-2 pt-5">
-          <span className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-[11.5px] font-bold text-espresso transition-all duration-200 group-hover:shadow-[0_4px_16px_rgba(255,222,33,0.2)]">
+        <div className="mm-plate__content">
+          <span className="mono-label mm-plate__eyebrow">{p.eyebrow}</span>
+          <h4>{p.title}</h4>
+          <p>{p.body}</p>
+          <span className="mm-plate__cta">
             {p.cta}
-            <Arrow className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
+            <Arrow className="h-3 w-3" />
           </span>
         </div>
-      </div>
       </div>
     </a>
   );
@@ -102,16 +86,16 @@ function PanelHead({ menu }: { menu: Menu }) {
     <div className="mm-head flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-taupe-light/50 px-6 pb-4 pt-5">
       <div className="min-w-0">
         <span className="mono-label text-taupe">{menu.en}</span>
-        <h2 className="mt-1.5 text-[18px] font-extrabold leading-tight tracking-[-0.03em] text-espresso lg:text-[20px]">
+        <h2 className="mt-1 text-[22px] font-extrabold leading-tight tracking-[-0.035em] text-espresso lg:text-[26px]">
           {menu.label}
         </h2>
       </div>
       <a
         href={`/${menu.id}`}
-        className="mm-all group/all inline-flex shrink-0 items-center gap-2 text-[12px] font-semibold text-espresso"
+        className="mm-all"
       >
         مشاهده همه
-        <Arrow className="h-3 w-3 transition-transform duration-200 group-hover/all:-translate-x-1" />
+        <Arrow className="h-3 w-3" />
       </a>
     </div>
   );
@@ -200,12 +184,12 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
                     <motion.span
                       layoutId={`rail-${menu.id}`}
                       transition={{ type: "spring", stiffness: 500, damping: 38 }}
-                      className="absolute inset-y-2.5 start-0 w-[3px] rounded-full bg-gold shadow-[0_0_10px_rgba(255,222,33,0.7)]"
+                      className="absolute inset-y-3 start-0 w-[2px] rounded-full bg-espresso"
                     />
                   )}
                   <span className="flex items-center gap-2.5">
-                    <span className={cn("num text-[10px]", active ? "text-gold" : "text-taupe")}>{t.num}</span>
-                    <span className="whitespace-nowrap text-[13px] font-semibold text-espresso lg:whitespace-normal">{t.label}</span>
+                    <span className={cn("num text-[10px]", active ? "text-espresso" : "text-taupe")}>{t.num}</span>
+                    <span className={cn("whitespace-nowrap text-[13px] font-semibold transition-colors lg:whitespace-normal", active ? "text-espresso" : "text-mute")}>{t.label}</span>
                   </span>
                   <span className="mono-label mt-0.5 hidden ps-[22px] text-[8.5px] text-taupe lg:block">{t.note}</span>
                 </button>
@@ -215,15 +199,15 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
         </div>
 
         {/* MIDDLE: Content columns */}
-        <div ref={contentRef} className="mm-content min-w-0 flex-1 p-5 lg:p-6">
+        <div ref={contentRef} className="mm-content min-w-0 flex-1 p-6 lg:p-8">
           <div key={tab.id}>
             <div className="mono-label text-taupe">{tab.note}</div>
-            <h3 className="mt-1.5 text-[16px] font-bold leading-snug tracking-[-0.02em] text-espresso lg:text-[17px]">
+            <h3 className="mt-2 text-[18px] font-extrabold leading-snug tracking-[-0.02em] text-espresso lg:text-[17px]">
               {tab.heading}
             </h3>
             <p className="mt-1 max-w-[56ch] text-[12px] leading-relaxed text-mute">{tab.body}</p>
 
-            <div className={cn("mt-4 grid gap-x-8 gap-y-5", tab.cols.length > 1 && "xl:grid-cols-2")}>
+            <div className={cn("mt-6 grid gap-x-10 gap-y-7", tab.cols.length > 1 && "xl:grid-cols-2")}>
               {tab.cols.map((c, ci) => (
                 <div key={ci}>
                   <ColHead title={c.title} num={ci + 1} />
@@ -287,7 +271,7 @@ function GridPanel({ menu }: { menu: Menu }) {
       <div className="flex flex-col lg:flex-row">
         {/* Link columns */}
         <div className={cn(
-          "grid flex-1 gap-x-6 gap-y-5 p-5 lg:p-6",
+          "grid flex-1 gap-x-8 gap-y-7 p-6 lg:p-8",
           cols.length > 3 ? "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4" : "grid-cols-1 sm:grid-cols-2",
         )}>
           {cols.map((c, ci) => (

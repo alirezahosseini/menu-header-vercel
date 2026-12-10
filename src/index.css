@@ -104,308 +104,294 @@
 }
 
 /* ================================================================
-   MEGA MENU — modern CSS layer
-   corner-shape: scoop (with mask fallback), :has(), color-mix(),
-   @property, text-wrap, logical props
+   MEGA MENU — minimal editorial system
+   Type, hairlines and one scooped corner. Motion is short and quiet.
    ================================================================ */
 
-@property --mm-spin {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 @layer components {
-  /* ── Shell ── */
   .mm-shell {
-    position: relative;
-    isolation: isolate;
-    border-radius: 28px;
-    border: 1px solid color-mix(in oklab, var(--color-taupe-light) 75%, transparent);
-    background:
-      radial-gradient(90% 55% at 100% 0%, color-mix(in oklab, var(--color-gold) 11%, transparent), transparent 65%),
-      radial-gradient(70% 45% at 0% 100%, color-mix(in oklab, var(--color-mocha) 9%, transparent), transparent 70%),
-      linear-gradient(180deg, #fff 0%, var(--color-panel) 22%, var(--color-panel) 100%);
+    --mm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --mm-line: color-mix(in oklab, var(--color-taupe-light) 70%, transparent);
+    border-radius: 24px;
+    border: 1px solid var(--mm-line);
+    background: var(--color-panel);
     box-shadow:
-      inset 0 1px 0 0 rgb(255 255 255 / 0.9),
-      0 36px 90px -24px rgb(36 24 16 / 0.32),
-      0 14px 32px -14px rgb(36 24 16 / 0.16);
+      0 1px 0 rgb(255 255 255 / 0.8) inset,
+      0 50px 100px -50px rgb(36 24 16 / 0.35),
+      0 20px 40px -30px rgb(36 24 16 / 0.2);
     scrollbar-width: thin;
     scrollbar-color: var(--color-taupe-light) transparent;
   }
   @supports (corner-shape: squircle) {
     .mm-shell {
-      border-radius: 44px;
+      border-radius: 36px;
       corner-shape: squircle;
     }
   }
 
-  /* ── Panel head ── */
-  .mm-head h2 {
-    text-wrap: balance;
-    background: linear-gradient(90deg, var(--color-espresso), var(--color-mocha));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .mm-head h2::before {
-    content: "";
-    display: inline-block;
-    inline-size: 0.42em;
-    block-size: 0.42em;
-    margin-inline-end: 0.45em;
-    border-radius: 999px;
-    background: var(--color-gold);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-gold) 25%, transparent);
-    vertical-align: 0.12em;
-  }
+  /* ── Head ── */
+  .mm-head h2 { text-wrap: balance; }
+
   .mm-all {
-    border-radius: 999px;
-    padding: 0.45rem 0.9rem;
-    background: color-mix(in oklab, var(--color-cream-deep) 80%, transparent);
-    border: 1px solid color-mix(in oklab, var(--color-taupe-light) 60%, transparent);
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding-block: 0.25rem;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-espresso);
+    background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+    transition: background-size 0.45s var(--mm-ease);
   }
-  .mm-all:hover {
-    background: var(--color-espresso);
-    border-color: var(--color-espresso);
-    color: var(--color-cream);
-  }
+  .mm-all svg { transition: translate 0.45s var(--mm-ease); }
+  .mm-all:hover { background-size: 100% 1px; }
+  .mm-all:hover svg { translate: -4px 0; }
 
-  /* ── Tab rail ── */
-  .mm-rail {
-    background: linear-gradient(180deg, color-mix(in oklab, var(--color-cream-deep) 70%, transparent), transparent);
-  }
+  /* ── Tab rail: text only, active state is weight + a hairline ── */
   .mm-tab {
-    border-radius: 14px;
-    transition: background-color 0.2s, box-shadow 0.2s, translate 0.2s;
+    border-radius: 12px;
+    transition: background-color 0.3s var(--mm-ease);
   }
-  .mm-tab:hover {
-    background: color-mix(in oklab, var(--color-cream-deep) 80%, white);
-  }
-  .mm-tab[aria-selected="true"] {
-    background: #fff;
-    box-shadow:
-      0 1px 2px rgb(36 24 16 / 0.06),
-      0 6px 16px -8px rgb(36 24 16 / 0.18),
-      inset 0 0 0 1px color-mix(in oklab, var(--color-taupe-light) 60%, transparent);
-  }
-  @media (min-width: 1024px) {
-    .mm-tab[aria-selected="true"] {
-      translate: -4px 0;
-    }
-  }
+  .mm-tab:hover { background: color-mix(in oklab, var(--color-cream-deep) 70%, transparent); }
+  .mm-tab[aria-selected="true"] { background: transparent; }
 
-  /* ── Content headings ── */
   .mm-content h3 { text-wrap: balance; }
   .mm-content p { text-wrap: pretty; }
 
-  /* ── Column header with fading rule ── */
+  /* ── Column header ── */
   .mm-colhead {
     display: flex;
     align-items: center;
     gap: 0.6rem;
+    margin-block-end: 0.25rem;
+    padding-block-end: 0.6rem;
+    border-block-end: 1px solid var(--color-espresso);
   }
-  .mm-colhead::after {
-    content: "";
-    flex: 1;
-    block-size: 1px;
-    background: linear-gradient(to left, color-mix(in oklab, var(--color-taupe) 55%, transparent), transparent);
+  .mm-colhead .num {
+    font-size: 10px;
+    color: var(--color-taupe);
   }
-  [dir="ltr"] .mm-colhead::after {
-    background: linear-gradient(to right, color-mix(in oklab, var(--color-taupe) 55%, transparent), transparent);
+  .mm-colhead__title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--color-espresso);
+    white-space: nowrap;
   }
 
-  /* ── Link list: self-sizing grid + focus dimming via :has() ── */
+  /* ── Index list: hairline rows, the rest of the list recedes on hover ── */
   .mm-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-    gap: 0.5rem;
+    column-gap: 2rem;
   }
   .mm-list > li {
-    transition: filter 0.25s, opacity 0.25s;
-  }
-  .mm-list:has(.mm-card:hover) > li:not(:has(.mm-card:hover)) {
-    opacity: 0.55;
-  }
-  /* drop-shadow on the parent follows the scooped silhouette */
-  .mm-list > li:has(.mm-card:hover),
-  .mm-list > li:has(.mm-card:focus-visible) {
-    filter: drop-shadow(0 12px 18px rgb(36 24 16 / 0.13)) drop-shadow(0 2px 4px rgb(36 24 16 / 0.06));
-  }
-
-  /* ── Link card with scooped top-left corner ── */
-  .mm-card {
-    --scoop: 30px;
-    --badge: 22px;
     position: relative;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    block-size: 100%;
-    min-block-size: 3.25rem;
-    padding: 0.75rem 1rem 0.8rem;
-    padding-left: calc(var(--scoop) + 0.4rem);
-    border-radius: 16px;
-    border-top-left-radius: 0;
-    background:
-      radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--color-gold) 0%, transparent), transparent 70%),
-      linear-gradient(180deg, color-mix(in oklab, var(--color-cream-deep) 55%, white), var(--color-cream-deep));
-    /* fallback scoop: punch a quarter circle out of the top-left corner */
-    -webkit-mask: radial-gradient(circle at 0 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px));
-    mask: radial-gradient(circle at 0 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px));
-    transition: background 0.3s, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border-block-end: 1px solid var(--mm-line, var(--color-taupe-light));
   }
-  @supports (corner-shape: scoop) {
-    .mm-card {
-      -webkit-mask: none;
-      mask: none;
-      border-top-left-radius: var(--scoop);
-      corner-top-left-shape: scoop;
-      border: 1px solid color-mix(in oklab, var(--color-taupe-light) 55%, transparent);
-    }
-    .mm-card:hover {
-      border-color: color-mix(in oklab, var(--color-gold) 60%, var(--color-taupe-light));
-    }
-  }
-  .mm-card:hover,
-  .mm-card:focus-visible {
-    translate: 0 -2px;
-    background:
-      radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--color-gold) 16%, transparent), transparent 70%),
-      linear-gradient(180deg, #fff, color-mix(in oklab, var(--color-cream-deep) 40%, white));
-  }
-  .mm-card:focus-visible {
-    outline: none;
-  }
-
-  /* the badge sits in the scoop */
-  .mm-card__badge {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: grid;
-    place-items: center;
-    inline-size: var(--badge);
-    block-size: var(--badge);
-    border-radius: 999px;
-    background: var(--color-espresso);
-    color: var(--color-cream);
-    box-shadow: 0 4px 10px -4px rgb(36 24 16 / 0.45);
-    transition: background-color 0.25s, color 0.25s, rotate 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), scale 0.25s;
-  }
-  .mm-card__badge svg {
-    inline-size: 11px;
-    block-size: 11px;
-  }
-  .mm-card:hover .mm-card__badge,
-  .mm-card:focus-visible .mm-card__badge {
-    background: var(--color-gold);
-    color: var(--color-espresso);
-    rotate: 45deg;
-    scale: 1.08;
-  }
-
-  .mm-card__title {
-    background: linear-gradient(var(--color-gold), var(--color-gold)) no-repeat 100% 100% / 0 2px;
-    transition: background-size 0.3s ease;
-  }
-  .mm-card:hover .mm-card__title,
-  .mm-card:focus-visible .mm-card__title {
-    background-size: 100% 2px;
-  }
-
-  /* ── Featured plate with big scoop + spinning gold rim ── */
-  .mm-plate-wrap { --scoop: 46px; }
-  .mm-plate {
-    position: relative;
-    border-radius: 22px;
-    border-top-left-radius: 0;
-    -webkit-mask: radial-gradient(circle at 0 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px));
-    mask: radial-gradient(circle at 0 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px));
-    background: linear-gradient(160deg, var(--color-espresso), var(--color-chocolate));
-  }
-  @supports (corner-shape: scoop) {
-    .mm-plate {
-      -webkit-mask: none;
-      mask: none;
-      border-top-left-radius: var(--scoop);
-      corner-top-left-shape: scoop;
-    }
-  }
-  .mm-plate::after {
-    /* animated conic rim, only visible on hover */
+  /* drawing line that sweeps in from the reading start */
+  .mm-list > li::after {
     content: "";
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    corner-shape: inherit;
-    padding: 1.5px;
-    background: conic-gradient(from var(--mm-spin), transparent 0 60%, var(--color-gold) 80%, transparent 95%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    inset-inline: 0;
+    inset-block-end: -1px;
+    block-size: 1px;
+    background: var(--color-espresso);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--mm-ease);
+  }
+  [dir="ltr"] .mm-list > li::after { transform-origin: left; }
+  .mm-list > li:has(.mm-link:hover)::after,
+  .mm-list > li:has(.mm-link:focus-visible)::after { transform: scaleX(1); }
+
+  @media (hover: hover) {
+    /* dim the link, not the li: the entrance animation leaves inline opacity on li */
+    .mm-list:has(.mm-link:hover) > li:not(:has(.mm-link:hover)) .mm-link { opacity: 0.4; }
+  }
+
+  .mm-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0.15rem;
+    border-radius: 4px;
+    transition: opacity 0.35s var(--mm-ease, ease);
+  }
+  .mm-link:focus-visible { outline-offset: 2px; }
+  .mm-link__text {
+    display: grid;
+    gap: 0.2rem;
+    min-inline-size: 0;
+    flex: 1;
+    transition: translate 0.45s var(--mm-ease);
+  }
+  .mm-link__title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-espresso);
+  }
+  .mm-link__desc {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-mute);
+    text-wrap: pretty;
+  }
+  .mm-link__arrow {
+    inline-size: 14px;
+    block-size: 14px;
+    flex-shrink: 0;
+    color: var(--color-espresso);
     opacity: 0;
-    transition: opacity 0.4s;
-    pointer-events: none;
-    z-index: 2;
+    translate: 8px 0;
+    transition: opacity 0.3s, translate 0.45s var(--mm-ease);
   }
-  .mm-plate-wrap:hover .mm-plate::after {
+  .mm-link:hover .mm-link__text,
+  .mm-link:focus-visible .mm-link__text { translate: -4px 0; }
+  .mm-link:hover .mm-link__arrow,
+  .mm-link:focus-visible .mm-link__arrow {
     opacity: 1;
-    animation: mm-spin 3s linear infinite;
+    translate: 0 0;
   }
+
+  /* ── Featured plate: the one scooped corner ── */
+  .mm-plate {
+    --scoop: 40px;
+    position: relative;
+    display: block;
+    block-size: 100%;
+    color: var(--color-cream);
+  }
+  .mm-plate__body {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    border-top-left-radius: 0;
+    background: var(--color-espresso);
+    /* fallback: cut a quarter circle out of the top-left corner */
+    -webkit-mask: radial-gradient(circle at 0 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px));
+    mask: radial-gradient(circle at 0 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px));
+  }
+  @supports (corner-shape: scoop) {
+    .mm-plate__body {
+      -webkit-mask: none;
+      mask: none;
+      border-top-left-radius: var(--scoop);
+      corner-top-left-shape: scoop;
+    }
+  }
+
   .mm-plate__badge {
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 3;
+    z-index: 1;
     display: grid;
     place-items: center;
-    inline-size: 36px;
-    block-size: 36px;
+    inline-size: 30px;
+    block-size: 30px;
     border-radius: 999px;
+    background: var(--color-espresso);
+    color: var(--color-cream);
+    transition: background-color 0.35s, color 0.35s, rotate 0.5s var(--mm-ease, ease);
+  }
+  .mm-plate:hover .mm-plate__badge,
+  .mm-plate:focus-visible .mm-plate__badge {
     background: var(--color-gold);
     color: var(--color-espresso);
-    box-shadow: 0 8px 18px -6px rgb(255 222 33 / 0.55);
-    transition: rotate 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), scale 0.3s;
-  }
-  .mm-plate-wrap:hover .mm-plate__badge {
     rotate: 45deg;
-    scale: 1.1;
+  }
+
+  .mm-plate__media {
+    position: relative;
+    block-size: 9.5rem;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .mm-plate__media img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    filter: saturate(0.6) contrast(1.05);
+    opacity: 0.8;
+    scale: 1.02;
+    transition: scale 1.2s var(--mm-ease, ease), filter 0.6s;
+  }
+  .mm-plate__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--color-espresso), transparent 70%);
+  }
+  .mm-plate__media .mono-label {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: 0.65rem;
+    inset-inline-start: 1.25rem;
+    font-size: 8.5px;
+    color: color-mix(in oklab, var(--color-cream) 45%, transparent);
+  }
+  .mm-plate:hover .mm-plate__media img {
+    scale: 1.08;
+    filter: saturate(0.85) contrast(1.05);
+  }
+
+  .mm-plate__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1rem 1.25rem 1.25rem;
   }
   .mm-plate__eyebrow {
+    font-size: 9px;
+    color: color-mix(in oklab, var(--color-gold) 75%, transparent);
+  }
+  .mm-plate h4 {
+    margin-block-start: 0.6rem;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  .mm-plate p {
+    margin-block-start: 0.4rem;
+    font-size: 11.5px;
+    line-height: 1.85;
+    color: color-mix(in oklab, var(--color-cream) 55%, transparent);
+    text-wrap: pretty;
+  }
+  .mm-plate__cta {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--color-gold) 12%, transparent);
-    border: 1px solid color-mix(in oklab, var(--color-gold) 25%, transparent);
+    gap: 0.5rem;
     inline-size: fit-content;
+    margin-block-start: auto;
+    padding-block: 1.25rem 0.2rem;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-gold);
+    background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+    transition: background-size 0.45s var(--mm-ease, ease);
   }
-  .mm-plate h4 { text-wrap: balance; }
-  .mm-plate p { text-wrap: pretty; }
+  .mm-plate__cta svg { transition: translate 0.45s var(--mm-ease, ease); }
+  .mm-plate:hover .mm-plate__cta { background-size: 100% 1px; }
+  .mm-plate:hover .mm-plate__cta svg { translate: -4px 0; }
 
-  /* ── Chips ── */
+  /* ── Chips & footer ── */
   .mm-chip {
     border-radius: 999px;
-    border: 1px solid color-mix(in oklab, var(--color-taupe-light) 85%, transparent);
-    background: color-mix(in oklab, #fff 60%, transparent);
-    transition: background-color 0.2s, border-color 0.2s, translate 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--mm-line, var(--color-taupe-light));
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
   }
   .mm-chip:hover {
-    translate: 0 -1px;
-    border-color: var(--color-gold);
-    background: color-mix(in oklab, var(--color-gold) 18%, white);
-    box-shadow: 0 6px 14px -8px rgb(36 24 16 / 0.3);
+    background: var(--color-espresso);
+    border-color: var(--color-espresso);
+    color: var(--color-cream);
   }
-
-  .mm-foot {
-    background: color-mix(in oklab, var(--color-cream-deep) 65%, transparent);
-  }
-}
-
-@keyframes mm-spin {
-  to { --mm-spin: 360deg; }
+  .mm-foot { background: transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {
