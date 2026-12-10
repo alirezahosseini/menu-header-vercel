@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "../utils/cn";
 import { MENUS, groupsOf, search, type L, type Menu, type Plate as PlateT } from "../data/menu";
@@ -7,19 +7,45 @@ import { Logo } from "./Logo";
 import { animateMenuItems, animateTabSwitch, animateSearchResults } from "../hooks/useAnime";
 
 /* ================================================================
-   ATOMS — Untitled UI style link rows
+   ATOMS — editorial index rows
    ================================================================ */
 
-/** Single link row — Untitled UI style: icon dot + title + description */
-function Row({ l, animated = true }: { l: L; animated?: boolean }) {
+type Preview = { l: L; n: number } | null;
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Text that rolls up to a duplicate of itself on hover */
+function Roll({ text }: { text: string }) {
+  return (
+    <span className="mm-roll" data-text={text}>
+      <span>{text}</span>
+    </span>
+  );
+}
+
+/** Single link row: index number, rolling title, description, arrow */
+function Row({
+  l,
+  n,
+  animated = true,
+  onHover,
+}: {
+  l: L;
+  n?: number;
+  animated?: boolean;
+  onHover?: (p: Preview) => void;
+}) {
+  const show = () => onHover?.({ l, n: n ?? 0 });
   return (
     <li
       data-menu-item
       style={animated ? { opacity: 0, transform: "translateY(12px)" } : undefined}
     >
-      <a href={l.h} className="mm-link">
+      <a href={l.h} className="mm-link" onPointerEnter={show} onFocus={show}>
+        {n !== undefined && <span className="mm-link__num num">{pad(n)}</span>}
         <span className="mm-link__text">
-          <span className="mm-link__title">{l.t}</span>
+          <span className="mm-link__title">
+            <Roll text={l.t} />
+          </span>
           {l.d && <span className="mm-link__desc">{l.d}</span>}
         </span>
         <Arrow className="mm-link__arrow" />
@@ -29,26 +55,28 @@ function Row({ l, animated = true }: { l: L; animated?: boolean }) {
 }
 
 /** Column section header */
-function ColHead({ title, num }: { title?: string; num: number }) {
+function ColHead({ title, num, count }: { title?: string; num: number; count: number }) {
   if (!title) return null;
   return (
     <div className="mm-colhead">
-      <span className="num">{String(num).padStart(2, "0")}</span>
+      <span className="num">{pad(num)}</span>
       <span className="mm-colhead__title">{title}</span>
+      <span className="mm-colhead__count num">({pad(count)})</span>
     </div>
   );
 }
 
 /* ================================================================
-   SIDEBAR PLATE — Featured card (right column)
-   Untitled UI style: image + testimonial/CTA sidebar
+   FEATURED PLATE — one scooped corner; doubles as a live preview
+   of whichever link is hovered
    ================================================================ */
 
-function SidebarPlate({ p }: { p: PlateT }) {
+function SidebarPlate({ p, preview }: { p: PlateT; preview?: Preview }) {
   return (
     <a
-      href={p.href}
+      href={preview ? preview.l.h : p.href}
       data-menu-item
+      data-preview={preview ? "" : undefined}
       className="mm-plate group"
       style={{ opacity: 0, transform: "translateY(12px)" }}
     >
@@ -63,37 +91,50 @@ function SidebarPlate({ p }: { p: PlateT }) {
           <span className="mono-label">{p.caption}</span>
         </div>
 
-        <div className="mm-plate__content">
-          <span className="mono-label mm-plate__eyebrow">{p.eyebrow}</span>
-          <h4>{p.title}</h4>
-          <p>{p.body}</p>
-          <span className="mm-plate__cta">
-            {p.cta}
-            <Arrow className="h-3 w-3" />
-          </span>
-        </div>
+        {preview ? (
+          <div key={preview.l.h + preview.n} className="mm-plate__content mm-swap">
+            <span className="mono-label mm-plate__eyebrow">
+              Preview · {pad(preview.n)}
+            </span>
+            <h4 className="mm-plate__big">{preview.l.t}</h4>
+            {preview.l.d && <p>{preview.l.d}</p>}
+            <span className="mm-plate__cta">
+              مشاهده جزئیات
+              <Arrow className="h-3 w-3" />
+            </span>
+          </div>
+        ) : (
+          <div key="default" className="mm-plate__content mm-swap">
+            <span className="mono-label mm-plate__eyebrow">{p.eyebrow}</span>
+            <h4>{p.title}</h4>
+            <p>{p.body}</p>
+            <span className="mm-plate__cta">
+              {p.cta}
+              <Arrow className="h-3 w-3" />
+            </span>
+          </div>
+        )}
       </div>
     </a>
   );
 }
 
 /* ================================================================
-   PANEL HEAD — Shared header for all mega panels
+   PANEL HEAD — display title + blurb
    ================================================================ */
 
 function PanelHead({ menu }: { menu: Menu }) {
+  const n = MENUS.findIndex((m) => m.id === menu.id) + 1;
   return (
-    <div className="mm-head flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-taupe-light/50 px-6 pb-4 pt-5">
-      <div className="min-w-0">
-        <span className="mono-label text-taupe">{menu.en}</span>
-        <h2 className="mt-1 text-[22px] font-extrabold leading-tight tracking-[-0.035em] text-espresso lg:text-[26px]">
-          {menu.label}
-        </h2>
+    <div className="mm-head">
+      <div className="mm-head__title">
+        <span className="mono-label text-taupe">
+          <span className="text-espresso">{pad(n)}</span> — {menu.en}
+        </span>
+        <h2>{menu.label}</h2>
       </div>
-      <a
-        href={`/${menu.id}`}
-        className="mm-all"
-      >
+      <p className="mm-head__blurb">{menu.blurb}</p>
+      <a href={`/${menu.id}`} className="mm-all">
         مشاهده همه
         <Arrow className="h-3 w-3" />
       </a>
@@ -102,7 +143,7 @@ function PanelHead({ menu }: { menu: Menu }) {
 }
 
 /* ================================================================
-   PANEL SHELL — The floating dropdown container
+   PANEL SHELL — floating container with a cursor-follow spotlight
    anime.js v4 drives child item stagger; framer-motion drives shell
    ================================================================ */
 
@@ -114,6 +155,14 @@ function PanelShell({ children, reduce }: { children: ReactNode; reduce: boolean
     const timer = setTimeout(() => animateMenuItems(ref.current), 40);
     return () => clearTimeout(timer);
   }, [children]);
+
+  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el || reduce || e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top + el.scrollTop}px`);
+  };
 
   return (
     <motion.div
@@ -129,11 +178,34 @@ function PanelShell({ children, reduce }: { children: ReactNode; reduce: boolean
     >
       <div
         ref={ref}
+        onPointerMove={onMove}
         className="mm-shell mx-auto max-h-[calc(100dvh-130px)] max-w-[1200px] overflow-y-auto overflow-x-hidden"
       >
         {children}
       </div>
     </motion.div>
+  );
+}
+
+/** Vendor marquee — duplicated track, pauses on hover */
+function Marquee({ items }: { items: string[] }) {
+  const track = [...items, ...items];
+  return (
+    <div className="mm-marquee" dir="ltr">
+      <div className="mm-marquee__track">
+        {track.map((b, i) => (
+          <a
+            key={b + i}
+            href={`/brands/${b.toLowerCase()}`}
+            aria-hidden={i >= items.length || undefined}
+            tabIndex={i >= items.length ? -1 : undefined}
+          >
+            {b}
+            <span aria-hidden>✦</span>
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -146,9 +218,11 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
   const tabs = menu.tabs ?? [];
   const tab = tabs[Math.min(idx, tabs.length - 1)];
   const contentRef = useRef<HTMLDivElement>(null);
+  const [preview, setPreview] = useState<Preview>(null);
 
   useEffect(() => {
     animateTabSwitch(contentRef.current);
+    setPreview(null);
   }, [idx]);
 
   if (!tab) return null;
@@ -199,10 +273,14 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
         </div>
 
         {/* MIDDLE: Content columns */}
-        <div ref={contentRef} className="mm-content min-w-0 flex-1 p-6 lg:p-8">
+        <div
+          ref={contentRef}
+          className="mm-content min-w-0 flex-1 p-6 lg:p-8"
+          onPointerLeave={() => setPreview(null)}
+        >
           <div key={tab.id}>
             <div className="mono-label text-taupe">{tab.note}</div>
-            <h3 className="mt-2 text-[18px] font-extrabold leading-snug tracking-[-0.02em] text-espresso lg:text-[17px]">
+            <h3 className="mt-2 text-[19px] font-extrabold leading-snug tracking-[-0.025em] text-espresso">
               {tab.heading}
             </h3>
             <p className="mt-1 max-w-[56ch] text-[12px] leading-relaxed text-mute">{tab.body}</p>
@@ -210,10 +288,10 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
             <div className={cn("mt-6 grid gap-x-10 gap-y-7", tab.cols.length > 1 && "xl:grid-cols-2")}>
               {tab.cols.map((c, ci) => (
                 <div key={ci}>
-                  <ColHead title={c.title} num={ci + 1} />
+                  <ColHead title={c.title} num={ci + 1} count={c.links.length} />
                   <ul className="mm-list">
                     {c.links.map((l, li) => (
-                      <Row key={l.t + li} l={l} />
+                      <Row key={l.t + li} l={l} n={li + 1} onHover={setPreview} />
                     ))}
                   </ul>
                 </div>
@@ -224,33 +302,29 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
 
         {/* RIGHT: Sidebar plate */}
         <div className="shrink-0 border-t border-taupe-light/50 p-3 lg:w-[280px] lg:border-t-0 lg:border-s lg:border-taupe-light/50 xl:w-[300px]">
-          <SidebarPlate p={tab.plate} />
+          <SidebarPlate p={tab.plate} preview={preview} />
         </div>
       </div>
 
-      {/* Footer row: brands or quick links */}
+      {/* Footer: vendor marquee + quick links */}
       {(menu.brands || menu.footer) && (
-        <div className="mm-foot flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-taupe-light/50 px-6 py-3.5">
+        <div className="mm-foot">
           {menu.brands && (
             <>
               <span className="mono-label text-[9px] text-taupe">Vendors</span>
-              {menu.brands.map((b) => (
-                <a
-                  key={b}
-                  href={`/brands/${b.toLowerCase()}`}
-                  className="mm-chip num px-3 py-1 text-[10.5px] text-espresso"
-                >
-                  {b}
-                </a>
-              ))}
+              <Marquee items={menu.brands} />
             </>
           )}
-          {menu.footer?.map((f) => (
-            <a key={f.t} href={f.h} className="group/f inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-mute transition-colors hover:text-espresso">
-              {f.t}
-              <Arrow className="h-2.5 w-2.5 text-taupe transition-transform group-hover/f:-translate-x-1" />
-            </a>
-          ))}
+          {menu.footer && (
+            <div className="mm-foot__links">
+              {menu.footer.map((f) => (
+                <a key={f.t} href={f.h} className="mm-all">
+                  {f.t}
+                  <Arrow className="h-2.5 w-2.5" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </>
@@ -264,22 +338,25 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
 
 function GridPanel({ menu }: { menu: Menu }) {
   const cols = menu.cols ?? [];
+  const [preview, setPreview] = useState<Preview>(null);
   return (
     <>
       <PanelHead menu={menu} />
 
       <div className="flex flex-col lg:flex-row">
         {/* Link columns */}
-        <div className={cn(
+        <div
+          onPointerLeave={() => setPreview(null)}
+          className={cn(
           "grid flex-1 gap-x-8 gap-y-7 p-6 lg:p-8",
           cols.length > 3 ? "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4" : "grid-cols-1 sm:grid-cols-2",
         )}>
           {cols.map((c, ci) => (
             <div key={ci}>
-              <ColHead title={c.title} num={ci + 1} />
+              <ColHead title={c.title} num={ci + 1} count={c.links.length} />
               <ul className="mm-list">
                 {c.links.map((l, li) => (
-                  <Row key={l.t + li} l={l} />
+                  <Row key={l.t + li} l={l} n={li + 1} onHover={setPreview} />
                 ))}
               </ul>
             </div>
@@ -289,14 +366,14 @@ function GridPanel({ menu }: { menu: Menu }) {
         {/* Sidebar plate */}
         {menu.plate && (
           <div className="shrink-0 border-t border-taupe-light/50 p-3 lg:w-[280px] lg:border-t-0 lg:border-s lg:border-taupe-light/50 xl:w-[300px]">
-            <SidebarPlate p={menu.plate} />
+            <SidebarPlate p={menu.plate} preview={preview} />
           </div>
         )}
       </div>
 
       {/* Path chips */}
       {menu.paths && (
-        <div className="mm-foot flex flex-wrap gap-x-10 gap-y-4 border-t border-taupe-light/50 px-6 py-4">
+        <div className="mm-foot mm-foot--paths">
           {menu.paths.map((p) => (
             <div key={p.label} className="flex items-center gap-2.5">
               <span className="text-[11px] font-semibold text-mute">{p.label}</span>
