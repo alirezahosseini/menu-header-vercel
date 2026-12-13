@@ -3,19 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#241810" />
+    <meta name="theme-color" content="#0d171d" />
     <meta name="color-scheme" content="light" />
-    <meta
-      name="description"
-      content="پیش‌نمایش مستقل هدر و منوی وب‌سایت"
-    />
-    <title>Header & Menu Preview</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content="پیش‌نمایش مگامنو و اسلایدرهای وب‌سایت ماهان شبکه جنوب (Manetco) بر اساس معماری نهایی منو" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ماهان شبکه جنوب | پیش‌نمایش مگامنو</title>
+    <link rel="preload" href="/fonts/IRANSansXFaNum-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/IRANSansXFaNum-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- set lang/dir before first paint so /en never flashes RTL -->
+    <script>
+      if (location.pathname === "/en" || location.pathname.indexOf("/en/") === 0) {
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+      }
+    </script>
+    <link rel="preload" href="/images/hero-datacenter.webp" as="image" type="image/webp" fetchpriority="high" />
   </head>
   <body>
     <div id="root"></div>

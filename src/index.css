@@ -1,112 +1,371 @@
 @import "tailwindcss";
 
+/* =====================================================================
+   Manetco design system
+   Modern CSS used here (all Baseline 2024–2026 unless noted, every one
+   with a graceful fallback):
+   - @property            animated conic borders on feature cards / CTA
+   - anchor positioning   sliding nav indicator that follows the open trigger
+   - :has()               header state, scroll lock, sibling dimming
+   - @starting-style      entry animation for product grids & dropdowns
+   - ::details-content +  animated mobile accordions (interpolate-size is
+     interpolate-size     Chromium-only: elsewhere they just open instantly)
+   - container queries    product cards & slider cards adapt to their box
+   - scroll-driven anim.  header elevation tied to scroll position
+   - view transitions     RTL ⇄ LTR language switch cross-fade
+   - color-mix(), oklch(), logical properties, text-wrap, dvh, inert
+   ===================================================================== */
+
+/* ---------- Fonts: IRANSansX ---------------------------------------------
+   Persian UI uses the FaNum cut (Persian digits); English UI uses the
+   standard cut (Latin digits). Same family metrics → no layout shift. */
+@font-face { font-family: "IRANSansX FaNum"; src: url("/fonts/IRANSansXFaNum-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IRANSansX FaNum"; src: url("/fonts/IRANSansXFaNum-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IRANSansX FaNum"; src: url("/fonts/IRANSansXFaNum-DemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IRANSansX FaNum"; src: url("/fonts/IRANSansXFaNum-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IRANSansX FaNum"; src: url("/fonts/IRANSansXFaNum-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansX-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansX-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansX-DemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansX-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansX-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+/* ---------- Tokens ------------------------------------------------------
+   Orange = Manetco logo (#FFA325), the signature accent, used sparingly.
+   Storm blue #3F5F73 + ink #233744 come from the client's
+   "Manetco Brand Color System" deck. */
 @theme {
-  /* Palette 01 — Deep Espresso */
-  --color-cream: #F8F5EC;        /* 60% — backgrounds */
-  --color-cream-deep: #F5F0E7;   /* slightly darker cream */
-  --color-espresso: #241810;     /* 30% — typography, dark surfaces */
-  --color-chocolate: #180F0B;    /* deepest dark */
-  --color-gold: #FFDE21;         /* 7%  — CTA, highlights (intentional moments only) */
-  --color-taupe: #B7A58D;        /* 3%  — borders, subtle details */
-  --color-taupe-light: #D8CFC0;  /* lighter taupe for hairlines */
-  --color-mocha: #795C45;        /* warm mid-brown */
-  --color-mute: #8A7D6F;         /* muted text */
-  --color-panel: #FCFAF4;        /* card / panel surfaces */
+  --font-sans: "IRANSansX FaNum", "IRANSansX", Tahoma, sans-serif;
+  --font-latin: "IRANSansX", Tahoma, sans-serif;
 
-  --font-sans: "Vazirmatn", ui-sans-serif, Tahoma, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-50: #fff7eb;
+  --color-brand-100: #ffecce;
+  --color-brand-200: #ffd699;
+  --color-brand-300: #ffc061;
+  --color-brand-400: #ffb03d;
+  --color-brand-500: #ffa325;
+  --color-brand-600: #eb8a00;
+  --color-brand-700: #a85a00; /* accent text on white: 5.1:1 */
+
+  --color-storm-50: #f3f6f8;
+  --color-storm-100: #ebeff2;
+  --color-storm-200: #d5dee4;
+  --color-storm-300: #b2c2cd;
+  --color-storm-400: #8a9ba7;
+  --color-storm-500: #3f5f73; /* Storm Blue */
+  --color-storm-600: #375365;
+  --color-storm-700: #2d4554;
+  --color-storm-800: #233744; /* ink */
+  --color-storm-900: #18262f;
+  --color-storm-950: #0d171d;
+
+  --color-muted: #55636c; /* 6.1:1 on white */
+  --color-cyan-glow: oklch(0.78 0.12 220);
+
+  --shadow-panel: 0 32px 64px -24px rgb(13 23 29 / 0.35), 0 2px 8px rgb(13 23 29 / 0.08);
+  --shadow-card: 0 1px 2px rgb(13 23 29 / 0.06), 0 8px 24px -12px rgb(13 23 29 / 0.18);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --animate-spin-slow: spin 6s linear infinite;
 }
 
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* =====================================================================
+   Base
+   ===================================================================== */
 @layer base {
+  *, *::before, *::after { box-sizing: border-box; }
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    margin: 0;
-    background-color: var(--color-cream);
-    color: var(--color-espresso);
-    font-family: var(--font-sans);
-    font-weight: 400;
-    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scroll-padding-top: 100px;
+    scrollbar-gutter: stable;
+    interpolate-size: allow-keywords; /* animate height: auto (Chromium) */
+    &:lang(en) { --font-sans: var(--font-latin); }
   }
+  /* Scroll lock with :has(): no JS bookkeeping */
+  html:has(#mobile-nav[data-state="open"]) { overflow: hidden; }
 
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
+  body { @apply bg-white font-sans text-storm-800 antialiased; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :where(a, button, summary, input) { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 8px; }
+  :where(h1, h2, h3, h4) { text-wrap: balance; }
+  :where(p) { text-wrap: pretty; }
+  [hidden] { display: none !important; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
 
-  button,
-  input {
-    font: inherit;
-    color: inherit;
-    background: none;
-    border: 0;
-    padding: 0;
-  }
+  /* Latin runs inside Persian text (product names, serials) */
+  .latin { font-family: var(--font-latin); unicode-bidi: isolate; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
 
-  button {
-    cursor: pointer;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
+  /* Language switch: View Transition cross-fade */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
 }
 
+/* =====================================================================
+   Utilities (reusable visuals)
+   ===================================================================== */
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in oklch, white 16%, transparent) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+@utility bg-tech-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, white 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, white 5%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+/* Animated conic border: an element with this utility gets a 1px rotating
+   orange→cyan rim. @property makes --angle animatable. */
+@utility glow-border {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle), transparent 0 55%, var(--color-brand-500) 70%, var(--color-cyan-glow) 82%, transparent 92%);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: angle-spin 6s linear infinite;
+    opacity: 0.85;
+  }
+}
+@keyframes angle-spin { to { --angle: 360deg; } }
+
+/* =====================================================================
+   Header
+   ===================================================================== */
 @layer components {
-  .mono-label {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 10px;
-    line-height: 1.4;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  .site-header {
+    background: rgb(13 23 29 / 0.92);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid color-mix(in oklch, white 8%, transparent);
+    transition: background-color 0.2s ease;
+  }
+  /* any panel open → header becomes solid (:has instead of JS state) */
+  .site-header:has([aria-expanded="true"]) { background: var(--color-storm-950); }
+
+  /* Scroll-driven elevation: shadow grows over the first 160px of scroll */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: header-elevate linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 160px;
+    }
+  }
+  @keyframes header-elevate {
+    to { box-shadow: 0 12px 32px -16px rgb(0 0 0 / 0.6); }
   }
 
-  .num {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
+  .nav-trigger {
+    position: relative;
+    color: var(--color-storm-100);
+    transition: color 0.15s ease;
+    &:hover, &[aria-expanded="true"] { color: white; }
+    /* fallback indicator (no anchor positioning) */
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0.75rem;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--color-brand-500);
+      scale: 0 1;
+      transition: scale 0.2s var(--ease-out-quart);
+    }
+    &[aria-expanded="true"]::after { scale: 1 1; }
+  }
+  .nav-chevron { transition: rotate 0.2s var(--ease-out-quart); }
+  /* Full-height triggers would draw a tall orange box on focus (the bug in the v1
+     screenshot): ring only the label instead. */
+  .nav-trigger:focus-visible { outline: none; }
+  .nav-trigger:focus-visible .nav-label { outline: 2px solid var(--color-brand-500); outline-offset: 6px; border-radius: 8px; }
+  .nav-trigger[aria-expanded="true"] .nav-chevron { rotate: 180deg; }
+
+  /* Anchor positioning: ONE indicator that glides between open triggers */
+  @supports (anchor-name: --a) {
+    .nav-trigger::after { display: none; }
+    .nav-trigger[aria-expanded="true"] { anchor-name: --nav-active; }
+    .nav-indicator {
+      position: absolute;
+      position-anchor: --nav-active;
+      left: calc(anchor(left) + 0.75rem);
+      right: calc(anchor(right) + 0.75rem);
+      bottom: anchor(bottom);
+      height: 2px;
+      border-radius: 2px;
+      background: var(--color-brand-500);
+      box-shadow: 0 0 12px var(--color-brand-500);
+      opacity: 0;
+      transition: left 0.28s var(--ease-out-quart), right 0.28s var(--ease-out-quart), opacity 0.15s ease;
+    }
+    .site-header:has(.nav-trigger[aria-expanded="true"]) .nav-indicator { opacity: 1; }
+  }
+  @supports not (anchor-name: --a) { .nav-indicator { display: none; } }
+
+  /* Panels: visibility keeps closed panels out of tab order & a11y tree */
+  /* Panels float as cards; the transparent gutters around the card let the
+     pointer "fall through" to the backdrop (so leaving the card closes it). */
+  .nav-panel[data-state="open"] .panel-card { pointer-events: auto; }
+  .nav-panel {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    pointer-events: none;
+    transition: opacity 0.16s ease, translate 0.22s var(--ease-out-quart), visibility 0s linear 0.22s;
+    &[data-state="open"] {
+      visibility: visible;
+      opacity: 1;
+      translate: 0 0;
+      transition: opacity 0.16s ease, translate 0.22s var(--ease-out-quart), visibility 0s;
+    }
+  }
+  .nav-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    backdrop-filter: blur(3px);
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    &[data-state="open"] { opacity: 1; visibility: visible; transition: opacity 0.2s ease, visibility 0s; }
   }
 
-  .micro {
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: 0;
+  /* Mega link rows */
+  .mega-link {
+    @apply flex items-center gap-2 rounded-lg px-3 py-[7px] text-[0.9rem] leading-6 text-storm-700;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    & .mega-arrow { @apply text-[0.6rem] text-brand-600; opacity: 0; translate: 4px 0; transition: opacity 0.2s ease, translate 0.2s var(--ease-out-quart); }
+    &:hover, &:focus-visible { @apply bg-storm-50 text-storm-900; }
+    &:hover .mega-arrow, &:focus-visible .mega-arrow { opacity: 1; translate: 0 0; }
+  }
+  :dir(ltr) .mega-link .mega-arrow { translate: -4px 0; }
+
+  /* Group lists dim their siblings while one link is hovered (:has) */
+  .group-list:has(.mega-link:hover) .mega-link:not(:hover) { opacity: 0.6; }
+  .group-list .mega-link { transition: opacity 0.2s ease, background-color 0.15s ease, color 0.15s ease; }
+
+  /* ---------------- Product mega menu ---------------- */
+  .cat-tab {
+    @apply relative flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start text-storm-200;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    &:hover { @apply bg-white/5 text-white; }
+    &[aria-selected="true"] { @apply bg-white/[0.08] text-white; }
+    &[aria-selected="true"] .cat-icon { @apply bg-brand-500 text-storm-950; }
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -12px;
+      inset-block: 12px;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--color-brand-500);
+      scale: 1 0;
+      transition: scale 0.25s var(--ease-out-quart);
+    }
+    &[aria-selected="true"]::before { scale: 1 1; }
   }
 
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .hide-scrollbar {
-    scrollbar-width: none;
+  /* Tab panel content fades in on every category change: @starting-style,
+     because React mounts a fresh node per category (keyed). */
+  .cat-panel {
+    transition: opacity 0.3s ease, translate 0.35s var(--ease-out-quart);
+    @starting-style { opacity: 0; translate: 0 6px; }
   }
 
-  /* Gold shimmer line decoration */
-  .gold-line {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-    opacity: 0.4;
+  .product-grid { container-type: inline-size; }
+  .product-card {
+    transition: border-color 0.2s ease, box-shadow 0.25s ease, translate 0.25s var(--ease-out-quart), opacity 0.2s ease;
+    &:hover, &:focus-visible { @apply border-storm-200; box-shadow: var(--shadow-card); translate: 0 -2px; }
+    & img { transition: scale 0.4s var(--ease-out-quart); }
+    &:hover img { scale: 1.05; }
+    & .card-arrow { opacity: 0; transition: opacity 0.2s ease, translate 0.2s var(--ease-out-quart); }
+    &:hover .card-arrow, &:focus-visible .card-arrow { opacity: 1; }
   }
+  .product-grid:has(.product-card:hover) .product-card:not(:hover) { opacity: 0.7; }
+
+  /* "media" tile behind product renders: soft studio light */
+  .product-stage {
+    background:
+      radial-gradient(120% 90% at 50% 100%, color-mix(in oklch, var(--color-storm-200) 70%, white) 0%, transparent 60%),
+      linear-gradient(180deg, var(--color-storm-50), white);
+  }
+
+  /* ---------------- Mobile drawer ---------------- */
+  .drawer {
+    translate: 100% 0;
+    visibility: hidden;
+    transition: translate 0.32s var(--ease-out-quart), visibility 0s linear 0.32s;
+    &[data-state="open"] { translate: 0 0; visibility: visible; transition: translate 0.32s var(--ease-out-quart), visibility 0s; }
+  }
+  :dir(ltr) .drawer:not([data-state="open"]) { translate: -100% 0; }
+
+  /* Animated accordions: ::details-content + interpolate-size (progressive) */
+  .acc::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 0.3s var(--ease-out-quart), content-visibility 0.3s allow-discrete;
+  }
+  .acc[open]::details-content { block-size: auto; }
+  .acc[open] > summary .acc-chevron { rotate: 180deg; }
+  .acc[open] > summary .acc-chevron.fa-plus { rotate: 45deg; }
+  .acc-chevron { transition: rotate 0.25s var(--ease-out-quart); }
+
+  /* Dropdown (contact) entry */
+  .dropdown-item { transition: background-color 0.15s ease, color 0.15s ease; }
+}
+
+/* =====================================================================
+   Carousels
+   ===================================================================== */
+@layer components {
+  .slide {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+    &[data-active] { opacity: 1; visibility: visible; transition: opacity 0.6s ease, visibility 0s; }
+    & .slide-copy > * { opacity: 0; translate: 0 14px; transition: opacity 0.5s ease, translate 0.6s var(--ease-out-quart); }
+    &[data-active] .slide-copy > * { opacity: 1; translate: 0 0; }
+    &[data-active] .slide-copy > :nth-child(2) { transition-delay: 0.06s; }
+    &[data-active] .slide-copy > :nth-child(3) { transition-delay: 0.12s; }
+    &[data-active] .slide-copy > :nth-child(4) { transition-delay: 0.18s; }
+    &[data-active] .slide-copy > :nth-child(5) { transition-delay: 0.24s; }
+    & .slide-media { opacity: 0; scale: 0.96; translate: 0 10px; transition: opacity 0.8s ease 0.1s, scale 1s var(--ease-out-quart) 0.1s, translate 1s var(--ease-out-quart) 0.1s; }
+    &[data-active] .slide-media { opacity: 1; scale: 1; translate: 0 0; }
+  }
+
+  /* Autoplay progress: the CSS animation IS the timer (animationend → next) */
+  .progress-fill { scale: 0 1; transform-origin: right; }
+  :dir(ltr) .progress-fill { transform-origin: left; }
+  [data-active-dot] .progress-fill { scale: 1 1; }
+  [data-autoplay="on"] [data-active-dot] .progress-fill { scale: 0 1; animation: carousel-progress var(--carousel-interval, 6s) linear forwards; }
+  [data-paused] [data-active-dot] .progress-fill { animation-play-state: paused; }
+  @keyframes carousel-progress { to { scale: 1 1; } }
+
+  /* Hero product glow */
+  .hero-glow {
+    background:
+      radial-gradient(40% 50% at 50% 55%, color-mix(in oklch, var(--color-brand-500) 28%, transparent), transparent 70%),
+      radial-gradient(60% 60% at 60% 40%, color-mix(in oklch, var(--color-cyan-glow) 18%, transparent), transparent 70%);
+    filter: blur(10px);
+  }
+  /* Orbit rings on the solutions visual */
+  .orbit { border: 1px dashed color-mix(in oklch, white 14%, transparent); border-radius: 9999px; }
+  .orbit-spin { animation: var(--animate-spin-slow); animation-duration: 40s; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .site-header { animation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
