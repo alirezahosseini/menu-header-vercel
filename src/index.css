@@ -1,112 +1,141 @@
 @import "tailwindcss";
 
-@theme {
-  /* Palette 01 — Deep Espresso */
-  --color-cream: #F8F5EC;        /* 60% — backgrounds */
-  --color-cream-deep: #F5F0E7;   /* slightly darker cream */
-  --color-espresso: #241810;     /* 30% — typography, dark surfaces */
-  --color-chocolate: #180F0B;    /* deepest dark */
-  --color-gold: #FFDE21;         /* 7%  — CTA, highlights (intentional moments only) */
-  --color-taupe: #B7A58D;        /* 3%  — borders, subtle details */
-  --color-taupe-light: #D8CFC0;  /* lighter taupe for hairlines */
-  --color-mocha: #795C45;        /* warm mid-brown */
-  --color-mute: #8A7D6F;         /* muted text */
-  --color-panel: #FCFAF4;        /* card / panel surfaces */
 
-  --font-sans: "Vazirmatn", ui-sans-serif, Tahoma, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+/* ------------------------------------------------------------------
+   Fonts — IRANSansX (Farsi numerals), self-hosted woff2
+   ------------------------------------------------------------------ */
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansXFaNum-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansXFaNum-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansXFaNum-DemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansXFaNum-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "IRANSansX"; src: url("/fonts/IRANSansXFaNum-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Brand: Manetco orange (live logo #FFA325) as the signature accent,
+   Storm Blue #3F5F73 + ink #233744 + neutrals from the client's
+   "Manetco Brand Color System" deck (docs/client-audit).
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "IRANSansX", Tahoma, "Segoe UI", sans-serif;
+  /* Latin digits for serial numbers (IRANSansX FaNum would render them as Persian digits) */
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+
+  --color-brand-50: #fff7eb;
+  --color-brand-100: #ffecce;
+  --color-brand-200: #ffd699;
+  --color-brand-300: #ffc061;
+  --color-brand-400: #ffb03d;
+  --color-brand-500: #ffa325; /* logo / CTA fill — pair with storm-900 text (8.4:1) */
+  --color-brand-600: #eb8a00;
+  --color-brand-700: #a85a00; /* accent TEXT on white (5.1:1) */
+  --color-brand-800: #7f4400;
+
+  --color-storm-50: #f3f6f8;
+  --color-storm-100: #ebeff2; /* "Light Neutral" from the brand deck */
+  --color-storm-200: #d5dee4;
+  --color-storm-300: #b2c2cd;
+  --color-storm-400: #6e787e; /* deck "Dark Gray" — decorative only */
+  --color-storm-500: #3f5f73; /* Storm Blue (secondary) */
+  --color-storm-600: #375365;
+  --color-storm-700: #2d4554;
+  --color-storm-800: #233744; /* ink */
+  --color-storm-900: #1a2a34;
+  --color-storm-950: #111c23;
+
+  --color-muted: #55636c; /* body-muted text on white (6.1:1) */
+
+  --shadow-panel: 0 24px 48px -12px rgb(17 28 35 / 0.18), 0 2px 6px rgb(17 28 35 / 0.06);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    margin: 0;
-    background-color: var(--color-cream);
-    color: var(--color-espresso);
-    font-family: var(--font-sans);
-    font-weight: 400;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  button,
-  input {
-    font: inherit;
-    color: inherit;
-    background: none;
-    border: 0;
-    padding: 0;
-  }
-
-  button {
-    cursor: pointer;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
+  *, *::before, *::after { box-sizing: border-box; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-padding-top: 96px; }
+  body { @apply bg-white font-sans text-storm-800 antialiased; font-feature-settings: "ss01" 0; }
+  :where(a, button, summary, input) { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; border-radius: 6px; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  [hidden] { display: none !important; }
+  summary::-webkit-details-marker { display: none; }
 }
 
+/* ------------------------------------------------------------------
+   Mega menu
+   ------------------------------------------------------------------ */
 @layer components {
-  .mono-label {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 10px;
-    line-height: 1.4;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  /* Top-level trigger underline indicator */
+  .nav-trigger { position: relative; }
+  .nav-trigger::after {
+    content: ""; position: absolute; inset-inline: 0.75rem; bottom: -1px; height: 3px;
+    border-radius: 3px 3px 0 0; background: var(--color-brand-500);
+    transform: scaleX(0); transition: transform 0.2s var(--ease-out-quart);
   }
+  .nav-trigger[aria-expanded="true"]::after,
+  .nav-trigger[aria-current="page"]::after { transform: scaleX(1); }
+  .nav-trigger[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
 
-  .num {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
+  /* Panels: visibility keeps closed panels out of the tab order and the a11y tree */
+  .nav-panel {
+    visibility: hidden; opacity: 0; transform: translateY(-6px); pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.2s var(--ease-out-quart), visibility 0s linear 0.2s;
   }
+  .nav-panel[data-state="open"] {
+    visibility: visible; opacity: 1; transform: none; pointer-events: auto;
+    transition: opacity 0.16s ease, transform 0.2s var(--ease-out-quart), visibility 0s;
+  }
+  .nav-backdrop { opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
+  .nav-backdrop[data-state="open"] { opacity: 1; visibility: visible; transition: opacity 0.2s ease, visibility 0s; }
 
-  .micro {
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: 0;
-  }
+  /* Mega link row */
+  .mega-link { @apply flex items-center justify-between gap-3 rounded-lg px-3 py-[7px] text-[0.9rem] leading-6 text-storm-700 transition-colors; }
+  .mega-link:hover, .mega-link:focus-visible { @apply bg-storm-50 text-storm-900; }
+  .mega-link .mega-arrow { @apply text-[0.65rem] text-brand-700 opacity-0 transition-all duration-200; transform: translateX(4px); }
+  .mega-link:hover .mega-arrow, .mega-link:focus-visible .mega-arrow { opacity: 1; transform: none; }
 
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .hide-scrollbar {
-    scrollbar-width: none;
-  }
+  /* Mobile drawer */
+  .drawer { transform: translateX(100%); transition: transform 0.28s var(--ease-out-quart), visibility 0s linear 0.28s; visibility: hidden; }
+  .drawer[data-state="open"] { transform: none; visibility: visible; transition: transform 0.28s var(--ease-out-quart), visibility 0s; }
+  details[open] > summary .acc-chevron { transform: rotate(180deg); }
+  details[open] > summary .acc-chevron.fa-plus { transform: rotate(45deg); }
+}
 
-  /* Gold shimmer line decoration */
-  .gold-line {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-    opacity: 0.4;
+/* ------------------------------------------------------------------
+   Carousels
+   ------------------------------------------------------------------ */
+@layer components {
+  .slide { transition: opacity 0.6s ease, visibility 0s linear 0.6s; opacity: 0; visibility: hidden; }
+  .slide[data-active] { opacity: 1; visibility: visible; transition: opacity 0.6s ease, visibility 0s; }
+  .slide .slide-copy > * { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.6s var(--ease-out-quart); }
+  .slide[data-active] .slide-copy > * { opacity: 1; transform: none; }
+  .slide[data-active] .slide-copy > *:nth-child(2) { transition-delay: 0.06s; }
+  .slide[data-active] .slide-copy > *:nth-child(3) { transition-delay: 0.12s; }
+  .slide[data-active] .slide-copy > *:nth-child(4) { transition-delay: 0.18s; }
+  .slide .slide-media { opacity: 0; transform: scale(0.97) translateY(8px); transition: opacity 0.7s ease 0.1s, transform 0.9s var(--ease-out-quart) 0.1s; }
+  .slide[data-active] .slide-media { opacity: 1; transform: none; }
+
+  /* Autoplay progress — the CSS animation IS the timer (animationend → next) */
+  .progress-fill { transform: scaleX(0); transform-origin: right; }
+  [data-active-dot] .progress-fill { transform: scaleX(1); }
+  [data-autoplay="on"] [data-active-dot] .progress-fill {
+    transform: scaleX(0);
+    animation: carousel-progress var(--carousel-interval, 6s) linear forwards;
+  }
+  [data-paused] [data-active-dot] .progress-fill { animation-play-state: paused; }
+  @keyframes carousel-progress { to { transform: scaleX(1); } }
+
+  /* Decorative technical grid for the hero */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 80% at 30% 50%, #000 40%, transparent 100%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
