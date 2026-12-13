@@ -18,9 +18,9 @@ import {
  * - Pauses on hover, on keyboard focus inside, when the tab is hidden, and via an explicit
  *   pause button (WCAG 2.2.2). The explicit pause is sticky.
  * - No autoplay at all with `prefers-reduced-motion: reduce`.
- * - RTL: ArrowLeft / swipe-right go to the NEXT slide.
+ * - Direction-aware: in RTL ArrowLeft / swipe-right go to the NEXT slide, mirrored in LTR.
  */
-export function useCarousel(count: number, { interval = 6500 } = {}) {
+export function useCarousel(count: number, { interval = 6500, dir = "rtl" as "rtl" | "ltr" } = {}) {
   const [index, setIndex] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const [hover, setHover] = useState(false);
@@ -69,10 +69,12 @@ export function useCarousel(count: number, { interval = 6500 } = {}) {
     },
     onKeyDown: (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest("input, textarea")) return;
-      if (e.key === "ArrowLeft") {
+      const fwd = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+      const back = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+      if (e.key === fwd) {
         e.preventDefault();
         next();
-      } else if (e.key === "ArrowRight") {
+      } else if (e.key === back) {
         e.preventDefault();
         prev();
       }
@@ -91,7 +93,8 @@ export function useCarousel(count: number, { interval = 6500 } = {}) {
       const dx = e.clientX - s.x;
       const dy = e.clientY - s.y;
       if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      if (dx > 0) next(); // RTL: content moves right → next slide
+      // RTL: a swipe towards the right reveals the next slide; LTR is mirrored
+      if ((dx > 0) === (dir === "rtl")) next();
       else prev();
     },
     onPointerCancel: () => {

@@ -1,4 +1,6 @@
-/** Font Awesome icon (decorative by default). `name` is the fa-* class, e.g. "fa-headset". */
+import { useLang } from "../i18n";
+
+/** Font Awesome icon (decorative unless `label` is given). `name` is the fa-* class. */
 export function Icon({
   name,
   brand = false,
@@ -19,4 +21,24 @@ export function Icon({
       role={label ? "img" : undefined}
     />
   );
+}
+
+/**
+ * Direction-aware arrow: "forward" points left in Persian (RTL) and right in English (LTR).
+ * kind="arrow" for CTAs, kind="chevron" for list rows / slider controls.
+ */
+export function DirIcon({
+  to = "forward",
+  kind = "arrow",
+  className = "",
+  label,
+}: {
+  to?: "forward" | "back";
+  kind?: "arrow" | "chevron";
+  className?: string;
+  label?: string;
+}) {
+  const { dir } = useLang();
+  const pointsLeft = (dir === "rtl") === (to === "forward");
+  return <Icon name={`fa-${kind}-${pointsLeft ? "left" : "right"}`} className={className} label={label} />;
 }

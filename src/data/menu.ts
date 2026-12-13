@@ -1,511 +1,578 @@
 /**
- * Manetco main navigation — single source of truth.
+ * Manetco main navigation: the single source of truth.
  *
- * Transcribed 1:1 from "Manetco Menu Architecture-1405.09.15.xlsx", sheet **Final**
- * (columns A…Q, rows 3…34). Labels are kept exactly as written in the sheet; the only
- * deviations are listed in REVIEW.md §3.
+ * Structure and Persian labels are transcribed from "Manetco Menu Architecture-1405.09.15.xlsx",
+ * sheet **Final** (columns A…Q). English labels come from the sheet where it has them
+ * (products, solutions, services) and are translated for the rest. Deviations: REVIEW.md §3.
  *
- * hrefs: existing live manetco.ir URLs (from the live sitemaps) are reused verbatim so SEO
- * equity is kept; pages that do not exist yet get a proposed slug and `isNew: true`.
+ * hrefs: live manetco.ir URLs (from the live sitemaps) are reused so SEO equity is kept.
+ * `isNew: true` marks pages that don't exist yet (proposed slugs).
  */
+import type { T } from "../i18n";
 
-export type NavLink = { label: string; href: string; en?: string; isNew?: boolean };
-export type NavGroup = {
-  title: string;
-  en?: string;
-  href?: string;
+export type NavLink = { label: T; href: string; isNew?: boolean };
+export type NavGroup = { title: T; icon: string; href?: string; isNew?: boolean; items: NavLink[] };
+
+export type Product = {
+  id: string;
+  /** Product / brand name, written in Latin in both languages (that's how buyers search for it) */
+  name: string;
+  vendor: string;
+  desc: T;
+  href: string;
+  image: string;
   isNew?: boolean;
-  /** render in the same grid column as the previous group */
-  stack?: boolean;
-  /** grid columns this group spans (its subgroups flow into the extra column) */
-  span?: number;
-  items: NavLink[];
-  subgroups?: NavGroup[];
 };
+export type ProductSection = { title: T; products: Product[] };
+export type ProductCategory = {
+  id: string;
+  title: T;
+  icon: string;
+  summary: T;
+  href: string;
+  isNew?: boolean;
+  products: Product[];
+  sections?: ProductSection[];
+};
+
 export type Feature =
-  | { kind: 'cta'; eyebrow: string; title: string; text: string; cta: { label: string; href: string } }
-  | { kind: 'warranty'; eyebrow: string; title: string; text: string; action: string }
-  | { kind: 'contact'; eyebrow: string; title: string; phone: { label: string; tel: string }; cta: { label: string; href: string } };
-export type DropdownLink = { label: string; href: string; icon: string };
+  | { kind: "cta"; eyebrow: T; title: T; text: T; cta: { label: T; href: string } }
+  | { kind: "warranty"; eyebrow: T; title: T; text: T; action: string }
+  | { kind: "contact"; eyebrow: T; title: T; cta: { label: T; href: string } };
 
+type Base = { id: string; label: T };
 export type MenuItem =
-  | { id: string; label: string; type: 'link'; href: string }
-  | { id: string; label: string; type: 'cta'; href: string; icon: string }
-  | { id: string; label: string; type: 'dropdown'; icon: string; items: DropdownLink[] }
-  | {
-      id: string;
-      label: string;
-      type: 'mega';
-      icon: string;
-      intro: string;
-      /** desktop grid columns for the groups area */
-      cols: 3 | 4;
-      /** show English names next to items (brands / products only) */
-      showEn?: boolean;
-      all: { label: string; href: string };
-      groups: NavGroup[];
-      feature: Feature;
-    };
+  | (Base & { type: "link"; href: string })
+  | (Base & { type: "cta"; href: string; icon: string })
+  | (Base & { type: "dropdown"; icon: string; items: (NavLink & { icon: string })[] })
+  | (Base & { type: "products"; icon: string; intro: T; all: { label: T; href: string }; categories: ProductCategory[]; feature: Feature })
+  | (Base & { type: "mega"; icon: string; intro: T; cols: 3 | 4; all: { label: T; href: string }; groups: NavGroup[]; feature: Feature });
 
-const L = (label: string, href: string, en?: string, isNew = false): NavLink => ({ label, href, en, isNew });
+const t = (fa: string, en: string): T => ({ fa, en });
+const L = (fa: string, en: string, href: string, isNew = true): NavLink => ({ label: t(fa, en), href, isNew });
 
-/* Existing live URLs (decoded from brand / page / product-cat sitemaps) */
+/* Existing live URLs (decoded from the brand / page / product-cat sitemaps) */
 const URL = {
-  fortigate: '/brands/فورتی-گیت-fortigate/',
-  sophos: '/brands/sophos-سوفوس/',
-  fortiweb: '/brands/فورتی-وب-fortiweb/',
-  fortimanager: '/brands/فورتی-منیجر-forti-manager/',
-  fortianalyzer: '/brands/fortianalyzer-فورتی\u200c-آنالایزر/',
-  kaspersky: '/brands/کسپرسکی-kaspersky/',
-  synology: '/brands/سینولوژی-synology/',
-  firewallCat: '/product-cat/firewall/',
-  storageCat: '/product-cat/storage/',
-  antivirusCat: '/product-cat/antivirus/',
-  products: '/products/',
-  solutions: '/solutions/',
-  guarantee: '/guarantee/',
-  survey: '/survey/',
-  complaints: '/complaints/',
-  about: '/about-us/',
-  contact: '/contact-us/',
-  careers: '/استخدام-در-ماهان-شبکه/',
-  blog: '/blog/',
+  fortigate: "/brands/فورتی-گیت-fortigate/",
+  sophos: "/brands/sophos-سوفوس/",
+  fortiweb: "/brands/فورتی-وب-fortiweb/",
+  fortimanager: "/brands/فورتی-منیجر-forti-manager/",
+  fortianalyzer: "/brands/fortianalyzer-فورتی\u200c-آنالایزر/",
+  kaspersky: "/brands/کسپرسکی-kaspersky/",
+  synology: "/brands/سینولوژی-synology/",
+  guarantee: "/guarantee/",
+  survey: "/survey/",
+  complaints: "/complaints/",
+  about: "/about-us/",
+  contact: "/contact-us/",
+  careers: "/استخدام-در-ماهان-شبکه/",
+  blog: "/blog/",
 };
 
-export const menu: MenuItem[] = [
-  /* A3 */
-  { id: 'home', label: 'صفحه اصلی', type: 'link' as const, href: '/' },
+const CONSULT = "/consulting/";
 
-  /* C3 — icon: box (image11.png) */
-  {
-    id: 'products',
-    cols: 4,
-    showEn: true,
-    label: 'محصولات',
-    type: 'mega' as const,
-    icon: 'fa-box-open',
-    intro: 'تجهیزات امنیت شبکه، ذخیره‌سازی داده و نرم‌افزارهای سازمانی از برندهای معتبر جهانی.',
-    all: { label: 'همه محصولات', href: URL.products },
-    groups: [
-      {
-        title: 'امنیت شبکه و اطلاعات',
-        en: 'Network & Information Security',
-        href: URL.firewallCat,
-        span: 2,
-        items: [
-          L('فورتی گیت', URL.fortigate, 'FortiGate'),
-          L('سوفوس', URL.sophos, 'Sophos'),
-          L('فورتی وب', URL.fortiweb, 'FortiWeb'),
-          L('فورتی میل', '/brands/fortimail/', 'FortiMail', true),
-        ],
-        subgroups: [
-          {
-            title: 'مدیریت متمرکز امنیت شبکه',
-            en: 'Network Security Management',
-            items: [L('فورتی منیجر', URL.fortimanager, 'FortiManager')],
-          },
-          {
-            title: 'تحلیل و ثبت رویدادهای امنیتی',
-            en: 'Security Analytics & Logging',
-            items: [L('فورتی آنالایزر', URL.fortianalyzer, 'FortiAnalyzer')],
-          },
-        ],
-      },
-      {
-        title: 'امنیت نقاط پایانی',
-        en: 'Endpoint Security',
-        href: URL.antivirusCat,
-        items: [L('کسپرسکی', URL.kaspersky, 'Kaspersky')],
-      },
-      {
-        /* C18 — top-level group with no children yet ("در مرحله تصمیم" in the earlier sheets).
-           Rendered as a heading link, stacked under Endpoint Security to keep the grid balanced. */
-        title: 'نرم‌افزارها و لایسنس‌ها',
-        en: 'Software & Licenses',
-        href: '/product-cat/software-licenses/',
-        isNew: true,
-        stack: true,
-        items: [],
-      },
-      {
-        title: 'ذخیره‌سازی و مدیریت داده',
-        en: 'Storage & Data Management',
-        href: URL.storageCat,
-        items: [
-          L('کیونپ', '/brands/qnap/', 'QNAP', true),
-          L('سینولوژی', URL.synology, 'Synology'),
-        ],
-      },
-    ],
-    feature: {
-      kind: 'cta' as const,
-      eyebrow: 'انتخاب تجهیزات',
-      title: 'نمی‌دانید کدام مدل مناسب سازمان شماست؟',
-      text: 'کارشناسان ما بر اساس تعداد کاربر، ترافیک و نیاز امنیتی، مدل مناسب را پیشنهاد می‌دهند.',
-      cta: { label: 'درخواست مشاوره تخصصی', href: '/consulting/' },
-    },
+/* ---------------- Products (sheet column C) ---------------- */
+const P = {
+  fortigate: {
+    id: "fortigate", name: "FortiGate", vendor: "Fortinet", href: URL.fortigate, image: "fortigate",
+    desc: t("فایروال نسل جدید", "Next-generation firewall"),
   },
-
-  /* E3 — icon: light bulb (image9.png) */
-  {
-    id: 'solutions',
-    cols: 3,
-    label: 'راهکارها',
-    type: 'mega' as const,
-    icon: 'fa-lightbulb',
-    intro: 'راهکارهای یکپارچه برای امنیت، ذخیره‌سازی، تداوم کسب‌وکار و زیرساخت شبکه.',
-    all: { label: 'همه راهکارها', href: URL.solutions },
-    groups: [
-      {
-        title: 'امنیت شبکه و اطلاعات',
-        en: 'Network & Information Security',
-        href: '/solutions/network-security/',
-        items: [
-          L('حفاظت از شبکه سازمانی', '/solutions/network-security/enterprise-network-protection/', 'Enterprise Network Protection', true),
-          L('امنیت برنامه‌های وب', '/solutions/network-security/web-application-security/', 'Web Application Security', true),
-          L('امنیت ایمیل', '/solutions/network-security/email-security/', 'Email Security', true),
-          L('مدیریت و تحلیل امنیت', '/solutions/network-security/security-management-analytics/', 'Security Management & Analytics', true),
-          L('حفاظت از نقاط پایانی', '/solutions/network-security/endpoint-protection/', 'Endpoint Protection', true),
-        ],
-      },
-      {
-        title: 'ذخیره‌سازی و مدیریت داده',
-        en: 'Data Storage & Management',
-        href: '/solutions/data-storage/',
-        items: [
-          L('ذخیره‌سازی متمرکز اطلاعات', '/solutions/data-storage/centralized-storage/', 'Centralized Data Storage', true),
-          L('ذخیره‌سازی تحت شبکه', '/solutions/data-storage/nas/', 'Network-Attached Storage (NAS)', true),
-          L('ذخیره‌سازی سازمانی', '/solutions/data-storage/enterprise-storage/', 'Enterprise Storage', true),
-          L('توسعه ظرفیت ذخیره‌سازی', '/solutions/data-storage/capacity-expansion/', 'Storage Capacity Expansion', true),
-          L('مدیریت و دسترسی به داده‌ها', '/solutions/data-storage/data-management-access/', 'Data Management & Access', true),
-        ],
-      },
-      {
-        title: 'حفاظت از داده و تداوم کسب‌وکار',
-        en: 'Data Protection & Business Continuity',
-        href: '/solutions/business-continuity/',
-        items: [
-          L('پشتیبان‌گیری از اطلاعات', '/solutions/backup-service/', 'Data Backup'),
-          L('بازیابی اطلاعات', '/solutions/business-continuity/data-recovery/', 'Data Recovery', true),
-          L('بازیابی پس از بحران', '/solutions/business-continuity/disaster-recovery/', 'Disaster Recovery', true),
-          L('حفاظت از داده‌های سازمانی', '/solutions/business-continuity/enterprise-data-protection/', 'Enterprise Data Protection', true),
-          L('تداوم خدمات و عملیات IT', '/solutions/business-continuity/it-service-continuity/', 'IT Service & Business Continuity', true),
-        ],
-      },
-      {
-        title: 'زیرساخت شبکه و ارتباطات',
-        en: 'Network Infrastructure',
-        href: '/solutions/network-infrastructure/',
-        items: [
-          L('طراحی و توسعه زیرساخت شبکه', '/solutions/network-infrastructure/design-deployment/', 'Network Infrastructure Design & Deployment', true),
-          L('بهینه‌سازی عملکرد شبکه', '/solutions/network-infrastructure/performance-optimization/', 'Network Performance Optimization', true),
-        ],
-      },
-      {
-        title: 'پروژه‌ها و مطالعات موردی',
-        en: 'Projects & Case Studies',
-        href: '/case-studies/',
-        items: [
-          L('بانکداری و خدمات مالی', '/case-studies/banking-financial-services/', 'Banking & Financial Services', true),
-          L('نفت، گاز و پتروشیمی', '/case-studies/oil-gas-petrochemicals/', 'Oil, Gas & Petrochemicals', true),
-          L('سلامت و درمان', '/case-studies/healthcare/', 'Healthcare', true),
-          L('آموزش و دانشگاه', '/case-studies/education/', 'Education', true),
-        ],
-      },
-    ],
-    feature: {
-      kind: 'cta' as const,
-      eyebrow: 'شروع پروژه',
-      title: 'راهکار مناسب را با هم طراحی کنیم',
-      text: 'از ارزیابی وضعیت فعلی تا طراحی و استقرار، کنار تیم فناوری اطلاعات شما هستیم.',
-      cta: { label: 'درخواست مشاوره تخصصی', href: '/consulting/' },
-    },
+  sophos: {
+    id: "sophos", name: "Sophos XGS", vendor: "Sophos", href: URL.sophos, image: "sophos-xgs",
+    desc: t("فایروال و حفاظت هماهنگ شبکه", "Firewall with synchronized security"),
   },
-
-  /* G3 — icon: wrench (image2.png) */
-  {
-    id: 'services',
-    cols: 3,
-    label: 'خدمات تخصصی',
-    type: 'mega' as const,
-    icon: 'fa-wrench',
-    intro: 'از ارزیابی و طراحی تا تأمین، پیاده‌سازی، پیکربندی و پشتیبانی.',
-    all: { label: 'همه خدمات', href: '/services/' },
-    groups: [
-      {
-        title: 'مشاوره و ارزیابی نیاز',
-        en: 'Consulting & Needs Assessment',
-        href: '/services/consulting/',
-        items: [
-          L('ارزیابی زیرساخت فناوری اطلاعات', '/services/consulting/it-infrastructure-assessment/', 'IT Infrastructure Assessment', true),
-          L('مشاوره فنی', '/services/consulting/technical-consulting/', 'Technical Consulting', true),
-          L('انتخاب تکنولوژی و راهکار', '/services/consulting/technology-selection/', 'Technology Selection', true),
-          L('تحلیل نیازمندی‌ها', '/services/consulting/requirements-analysis/', 'Requirements Analysis', true),
-        ],
-      },
-      {
-        title: 'طراحی و معماری شبکه',
-        en: 'Network Design & Architecture',
-        href: '/services/design/',
-        items: [
-          L('طراحی معماری شبکه', '/services/design/network-architecture/', 'Network Architecture Design', true),
-          L('طراحی معماری امنیت', '/services/design/security-architecture/', 'Security Architecture Design', true),
-          L('طراحی معماری ذخیره‌سازی', '/services/design/storage-architecture/', 'Storage Architecture Design', true),
-          L('برنامه‌ریزی زیرساخت', '/services/design/infrastructure-planning/', 'Infrastructure Planning', true),
-        ],
-      },
-      {
-        title: 'تأمین و استقرار',
-        en: 'Procurement & Deployment',
-        href: '/services/procurement/',
-        items: [
-          L('تأمین تجهیزات سازمانی', '/services/procurement/enterprise-equipment/', 'Enterprise IT Equipment Supply', true),
-          L('تأمین نرم‌افزار و لایسنس', '/services/procurement/software-licenses/', 'Software & License Procurement', true),
-          L('استقرار تجهیزات سخت‌افزاری', '/services/procurement/hardware-deployment/', 'Hardware Deployment', true),
-        ],
-      },
-      {
-        title: 'پیاده‌سازی و راه‌اندازی',
-        en: 'Implementation & Commissioning',
-        href: '/services/implementation/',
-        items: [
-          L('پیاده‌سازی شبکه', '/services/implementation/network/', 'Network Implementation', true),
-          L('استقرار راهکارهای امنیتی', '/services/implementation/security/', 'Security Solution Deployment', true),
-          L('استقرار راهکارهای ذخیره‌سازی', '/services/implementation/storage/', 'Storage Solution Deployment', true),
-          L('یکپارچه‌سازی سیستم‌ها', '/services/implementation/system-integration/', 'System Integration', true),
-        ],
-      },
-      {
-        title: 'پیکربندی و بهینه‌سازی',
-        en: 'Configuration & Optimization',
-        href: '/services/configuration/',
-        items: [
-          L('پیکربندی شبکه', '/services/configuration/network/', 'Network Configuration', true),
-          L('پیکربندی تجهیزات امنیتی', '/services/configuration/security/', 'Security Configuration', true),
-          L('بهینه‌سازی عملکرد', '/services/configuration/performance/', 'Performance Optimization', true),
-          L('تنظیم و بهینه‌سازی سیستم‌ها', '/services/configuration/system-tuning/', 'System Tuning', true),
-          L('مقاوم سازی فایروال', '/services/configuration/firewall-hardening/', 'Firewall Hardening', true),
-          L('مقاوم سازی تجهیزات شبکه', '/services/configuration/network-hardening/', 'Network Device Hardening', true),
-        ],
-      },
-      {
-        title: 'پشتیبانی و آموزش',
-        en: 'Support & Training',
-        href: '/services/support/',
-        items: [
-          L('پشتیبانی فنی', '/services/support/technical-support/', 'Technical Support', true),
-          L('نگهداری پیشگیرانه', '/services/support/preventive-maintenance/', 'Preventive Maintenance', true),
-          L('عیب‌یابی فنی', '/services/support/troubleshooting/', 'Troubleshooting', true),
-          L('آموزش فنی', '/services/support/technical-training/', 'Technical Training', true),
-        ],
-      },
-    ],
-    feature: {
-      kind: 'cta' as const,
-      eyebrow: 'خدمات چرخه کامل',
-      title: 'یک تیم، از ارزیابی تا پشتیبانی',
-      text: 'خدمات را جداگانه یا به‌صورت یک پروژه یکپارچه دریافت کنید.',
-      cta: { label: 'درخواست مشاوره تخصصی', href: '/consulting/' },
-    },
+  fortiweb: {
+    id: "fortiweb", name: "FortiWeb", vendor: "Fortinet", href: URL.fortiweb, image: "fortiweb",
+    desc: t("فایروال برنامه‌های وب", "Web application firewall"),
   },
-
-  /* I3 — icon: headset (image5.png) */
-  {
-    id: 'after-sales',
-    cols: 4,
-    label: 'خدمات پس از فروش',
-    type: 'mega' as const,
-    icon: 'fa-headset',
-    intro: 'گارانتی، فریمور و مستندات، نظرسنجی و پیگیری شکایات.',
-    all: { label: 'همه خدمات پس از فروش', href: '/after-sales/' },
-    groups: [
-      {
-        title: 'گارانتی',
-        href: URL.guarantee,
-        items: [
-          L('شرایط و ضوابط گارانتی', URL.guarantee),
-          L('استعلام وضعیت گارانتی', '/guarantee/status/', undefined, true),
-          L('ثبت درخواست خدمات گارانتی', '/guarantee/request/', undefined, true),
-        ],
-      },
-      {
-        title: 'مرکز دانلود',
-        href: '/downloads/',
-        items: [
-          L('فریمور', '/downloads/firmware/', 'Firmware', true),
-          L('نرم‌افزارها و ابزارهای کاربردی', '/downloads/software-tools/', undefined, true),
-          L('مستندات و راهنماها', '/downloads/documents/', undefined, true),
-        ],
-      },
-      {
-        title: 'نظرسنجی',
-        href: URL.survey,
-        items: [
-          L('نظرسنجی تجربه خرید', '/survey/purchase/', undefined, true),
-          L('نظرسنجی خدمات فنی', '/survey/technical-services/', undefined, true),
-        ],
-      },
-      {
-        title: 'ثبت شکایت',
-        href: URL.complaints,
-        items: [
-          L('ثبت شکایت جدید', URL.complaints),
-          L('پیگیری شکایت', '/complaints/track/', undefined, true),
-        ],
-      },
-    ],
-    feature: {
-      kind: 'warranty' as const,
-      eyebrow: 'دسترسی سریع',
-      title: 'استعلام وضعیت گارانتی',
-      text: 'شماره سریال دستگاه را وارد کنید.',
-      action: '/guarantee/status/',
-    },
+  fortimail: {
+    id: "fortimail", name: "FortiMail", vendor: "Fortinet", href: "/brands/fortimail/", image: "fortimail", isNew: true,
+    desc: t("امنیت ایمیل سازمانی", "Secure email gateway"),
   },
-
-  /* K3 — icon: graduation cap (image1.png) */
-  {
-    id: 'academy',
-    cols: 4,
-    label: 'آکادمی',
-    type: 'mega' as const,
-    icon: 'fa-graduation-cap',
-    intro: 'مقالات، کتاب‌ها، دوره‌ها و ویدئوهای تخصصی امنیت، ذخیره‌سازی و شبکه.',
-    all: { label: 'ورود به آکادمی', href: '/academy/' },
-    groups: [
-      {
-        title: 'پایگاه دانش',
-        href: '/academy/knowledge-base/',
-        items: [
-          L('مقالات تخصصی', URL.blog),
-          L('راهنماهای فنی', '/academy/knowledge-base/guides/', undefined, true),
-          L('پرسش‌های متداول (FAQ)', '/academy/knowledge-base/faq/', undefined, true),
-        ],
-      },
-      {
-        title: 'کتابخانه',
-        href: '/academy/library/',
-        items: [
-          L('کتاب‌های تخصصی', '/academy/library/books/', undefined, true),
-          L('مقالات و مستندات مرجع', '/academy/library/references/', undefined, true),
-          L('منابع مطالعاتی', '/academy/library/resources/', undefined, true),
-        ],
-      },
-      {
-        title: 'منابع آموزشی',
-        href: '/academy/courses/',
-        items: [
-          L('آموزش‌های امنیت شبکه', '/academy/courses/network-security/', undefined, true),
-          L('آموزش ذخیره‌سازی و مدیریت داده', '/academy/courses/storage/', undefined, true),
-          L('آموزش زیرساخت شبکه', '/academy/courses/network-infrastructure/', undefined, true),
-          L('آموزش‌های ویدئویی', '/academy/courses/video/', undefined, true),
-        ],
-      },
-      {
-        title: 'فیلم های آموزشی',
-        href: '/academy/videos/',
-        items: [
-          L('آموزش‌های ویدئویی', '/academy/videos/tutorials/', undefined, true),
-          L('وبینارها و رویدادهای آموزشی', '/academy/videos/webinars/', undefined, true),
-          L('ویدئوهای معرفی محصولات و راهکارها', '/academy/videos/product-intros/', undefined, true),
-        ],
-      },
-    ],
-    feature: {
-      kind: 'cta' as const,
-      eyebrow: 'وبینارها و رویدادها',
-      title: 'از رویدادهای آموزشی جا نمانید',
-      text: 'برنامه وبینارهای تخصصی امنیت شبکه و ذخیره‌سازی را دنبال کنید.',
-      cta: { label: 'مشاهده رویدادها', href: '/academy/videos/webinars/' },
-    },
+  fortimanager: {
+    id: "fortimanager", name: "FortiManager", vendor: "Fortinet", href: URL.fortimanager, image: "fortimanager",
+    desc: t("مدیریت متمرکز تجهیزات امنیتی", "Centralized security management"),
   },
-
-  /* M3 — icon: building (image8.png) */
-  {
-    id: 'about',
-    cols: 4,
-    label: 'درباره ما',
-    type: 'mega' as const,
-    icon: 'fa-building',
-    intro: 'ماهان شبکه جنوب؛ تأمین‌کننده و ارائه‌دهنده راهکارهای امنیت و ذخیره‌سازی.',
-    all: { label: 'درباره ماهان شبکه جنوب', href: URL.about },
-    groups: [
-      {
-        title: 'داستان برند',
-        href: URL.about,
-        items: [
-          L('معرفی شرکت', URL.about),
-          L('تایم لاین', '/about-us/timeline/', undefined, true),
-        ],
-      },
-      {
-        title: 'توانمندی‌ها و تخصص‌ها',
-        href: '/about-us/capabilities/',
-        items: [
-          L('امنیت شبکه و اطلاعات', '/about-us/capabilities/network-security/', undefined, true),
-          L('ذخیره‌سازی و مدیریت داده', '/about-us/capabilities/data-storage/', undefined, true),
-          L('زیرساخت شبکه', '/about-us/capabilities/network-infrastructure/', undefined, true),
-          L('خدمات تخصصی', '/about-us/capabilities/services/', undefined, true),
-        ],
-      },
-      {
-        title: 'دستاوردها',
-        href: '/about-us/achievements/',
-        items: [
-          L('گواهینامه‌ها و تأییدیه‌ها', '/about-us/achievements/certificates/', undefined, true),
-          L('افتخارات و جوایز', '/about-us/achievements/awards/', undefined, true),
-        ],
-      },
-      {
-        title: 'پروژه‌ها و تجربیات',
-        href: '/about-us/projects/',
-        items: [
-          L('پروژه‌های امنیت شبکه', '/about-us/projects/network-security/', undefined, true),
-          L('پروژه‌های ذخیره‌سازی', '/about-us/projects/storage/', undefined, true),
-          L('پروژه‌های زیرساخت شبکه', '/about-us/projects/network-infrastructure/', undefined, true),
-        ],
-      },
-    ],
-    feature: {
-      kind: 'contact' as const,
-      eyebrow: 'در تماس باشیم',
-      title: 'با کارشناسان ماهان شبکه صحبت کنید',
-      phone: { label: '۰۲۱-۷۸۳۷۴', tel: '+982****8374' },
-      cta: { label: 'فرم تماس با ما', href: URL.contact },
-    },
+  fortianalyzer: {
+    id: "fortianalyzer", name: "FortiAnalyzer", vendor: "Fortinet", href: URL.fortianalyzer, image: "fortianalyzer",
+    desc: t("تحلیل و ثبت رویدادهای امنیتی", "Security analytics & logging"),
   },
+  kaspersky: {
+    id: "kaspersky", name: "Kaspersky", vendor: "Kaspersky", href: URL.kaspersky, image: "kaspersky",
+    desc: t("امنیت نقاط پایانی سازمان", "Endpoint security for business"),
+  },
+  qnap: {
+    id: "qnap", name: "QNAP", vendor: "QNAP", href: "/brands/qnap/", image: "qnap", isNew: true,
+    desc: t("ذخیره‌ساز تحت شبکه سازمانی", "Business network-attached storage"),
+  },
+  synology: {
+    id: "synology", name: "Synology", vendor: "Synology", href: URL.synology, image: "synology",
+    desc: t("ذخیره‌سازی و پشتیبان‌گیری داده", "Storage & data protection"),
+  },
+} satisfies Record<string, Product>;
 
-  /* O3 — no children groups → simple dropdown (3 links), not a mega panel. Icon: envelope (image7.png) */
+export const products = P;
+
+export const productCategories: ProductCategory[] = [
   {
-    id: 'contact',
-    label: 'ارتباط با ما',
-    type: 'dropdown' as const,
-    icon: 'fa-envelope-open-text',
-    items: [
-      { label: 'نقشه و مسیریابی', href: '/contact-us/#map', icon: 'fa-map-location-dot' },
-      { label: 'فرم تماس با ما', href: URL.contact, icon: 'fa-envelope' },
-      { label: 'فرم استخدام', href: URL.careers, icon: 'fa-user-tie' },
+    id: "network-security",
+    title: t("امنیت شبکه و اطلاعات", "Network & Information Security"),
+    icon: "fa-shield-halved",
+    summary: t(
+      "فایروال، امنیت وب و ایمیل، با مدیریت و تحلیل متمرکز.",
+      "Firewalls, web and email security, with centralized management and analytics.",
+    ),
+    href: "/product-cat/firewall/",
+    products: [P.fortigate, P.sophos, P.fortiweb, P.fortimail],
+    sections: [
+      { title: t("مدیریت متمرکز امنیت شبکه", "Network Security Management"), products: [P.fortimanager] },
+      { title: t("تحلیل و ثبت رویدادهای امنیتی", "Security Analytics & Logging"), products: [P.fortianalyzer] },
     ],
   },
-
-  /* Q3 — highlighted (yellow fill, red text) in the sheet → primary CTA button */
-  { id: 'consulting', label: 'مشاوره تخصصی', type: 'cta' as const, href: '/consulting/', icon: 'fa-comments' },
+  {
+    id: "endpoint",
+    title: t("امنیت نقاط پایانی", "Endpoint Security"),
+    icon: "fa-laptop-code",
+    summary: t(
+      "حفاظت از رایانه‌ها، سرورها و دستگاه‌های کاربران در برابر بدافزار و حملات هدفمند.",
+      "Protect workstations, servers and user devices against malware and targeted attacks.",
+    ),
+    href: "/product-cat/antivirus/",
+    products: [P.kaspersky],
+  },
+  {
+    id: "storage",
+    title: t("ذخیره‌سازی و مدیریت داده", "Storage & Data Management"),
+    icon: "fa-server",
+    summary: t(
+      "ذخیره‌سازهای تحت شبکه برای نگهداری، اشتراک و پشتیبان‌گیری داده‌های سازمان.",
+      "Network storage to keep, share and back up your organization's data.",
+    ),
+    href: "/product-cat/storage/",
+    products: [P.synology, P.qnap],
+  },
+  {
+    // C18: no products in the sheet yet ("در مرحله تصمیم" in the earlier sheets)
+    id: "software",
+    title: t("نرم‌افزارها و لایسنس‌ها", "Software & Licenses"),
+    icon: "fa-key",
+    summary: t("تأمین نرم‌افزار و لایسنس اصلی.", "Genuine software and license procurement."),
+    href: "/product-cat/software-licenses/",
+    isNew: true,
+    products: [],
+  },
 ];
 
-export const site: {
-  name: string;
-  brand: string;
-  phone: { label: string; tel: string };
-  social: { label: string; icon: string; href: string; solid?: boolean }[];
-} = {
-  name: 'ماهان شبکه جنوب',
-  brand: 'Manetco',
-  phone: { label: '۰۲۱-۷۸۳۷۴', tel: '+982****8374' },
+/* ---------------- Full menu ---------------- */
+export const menu: MenuItem[] = [
+  { id: "home", type: "link", label: t("صفحه اصلی", "Home"), href: "/" },
+
+  {
+    id: "products",
+    type: "products",
+    label: t("محصولات", "Products"),
+    icon: "fa-box-open",
+    intro: t("تجهیزات امنیت شبکه و ذخیره‌سازی از برندهای معتبر", "Security and storage from leading vendors"),
+    all: { label: t("همه محصولات", "All products"), href: "/products/" },
+    categories: productCategories,
+    feature: {
+      kind: "cta",
+      eyebrow: t("انتخاب تجهیزات", "Sizing help"),
+      title: t("کدام مدل برای سازمان شما مناسب است؟", "Which model fits your organization?"),
+      text: t(
+        "بر اساس تعداد کاربر، ترافیک و نیاز امنیتی، مدل مناسب را پیشنهاد می‌دهیم.",
+        "We size the right model for your users, traffic and security needs.",
+      ),
+      cta: { label: t("مشاوره انتخاب مدل", "Get sizing advice"), href: CONSULT },
+    },
+  },
+
+  {
+    id: "solutions",
+    type: "mega",
+    cols: 3,
+    label: t("راهکارها", "Solutions"),
+    icon: "fa-lightbulb",
+    intro: t("راهکارهای یکپارچه برای امنیت، داده و زیرساخت", "Integrated solutions for security, data and infrastructure"),
+    all: { label: t("همه راهکارها", "All solutions"), href: "/solutions/" },
+    groups: [
+      {
+        title: t("امنیت شبکه و اطلاعات", "Network & Information Security"),
+        icon: "fa-shield-halved",
+        href: "/solutions/network-security/",
+        isNew: true,
+        items: [
+          L("حفاظت از شبکه سازمانی", "Enterprise Network Protection", "/solutions/network-security/enterprise-network-protection/"),
+          L("امنیت برنامه‌های وب", "Web Application Security", "/solutions/network-security/web-application-security/"),
+          L("امنیت ایمیل", "Email Security", "/solutions/network-security/email-security/"),
+          L("مدیریت و تحلیل امنیت", "Security Management & Analytics", "/solutions/network-security/security-management-analytics/"),
+          L("حفاظت از نقاط پایانی", "Endpoint Protection", "/solutions/network-security/endpoint-protection/"),
+        ],
+      },
+      {
+        title: t("ذخیره‌سازی و مدیریت داده", "Data Storage & Management"),
+        icon: "fa-database",
+        href: "/solutions/data-storage/",
+        isNew: true,
+        items: [
+          L("ذخیره‌سازی متمرکز اطلاعات", "Centralized Data Storage", "/solutions/data-storage/centralized-storage/"),
+          L("ذخیره‌سازی تحت شبکه", "Network-Attached Storage (NAS)", "/solutions/data-storage/nas/"),
+          L("ذخیره‌سازی سازمانی", "Enterprise Storage", "/solutions/data-storage/enterprise-storage/"),
+          L("توسعه ظرفیت ذخیره‌سازی", "Storage Capacity Expansion", "/solutions/data-storage/capacity-expansion/"),
+          L("مدیریت و دسترسی به داده‌ها", "Data Management & Access", "/solutions/data-storage/data-management-access/"),
+        ],
+      },
+      {
+        title: t("حفاظت از داده و تداوم کسب‌وکار", "Data Protection & Business Continuity"),
+        icon: "fa-life-ring",
+        href: "/solutions/business-continuity/",
+        isNew: true,
+        items: [
+          L("پشتیبان‌گیری از اطلاعات", "Data Backup", "/solutions/backup-service/", false),
+          L("بازیابی اطلاعات", "Data Recovery", "/solutions/business-continuity/data-recovery/"),
+          L("بازیابی پس از بحران", "Disaster Recovery", "/solutions/business-continuity/disaster-recovery/"),
+          L("حفاظت از داده‌های سازمانی", "Enterprise Data Protection", "/solutions/business-continuity/enterprise-data-protection/"),
+          L("تداوم خدمات و عملیات IT", "IT Service & Business Continuity", "/solutions/business-continuity/it-service-continuity/"),
+        ],
+      },
+      {
+        title: t("زیرساخت شبکه و ارتباطات", "Network Infrastructure"),
+        icon: "fa-network-wired",
+        href: "/solutions/network-infrastructure/",
+        isNew: true,
+        items: [
+          L("طراحی و توسعه زیرساخت شبکه", "Infrastructure Design & Deployment", "/solutions/network-infrastructure/design-deployment/"),
+          L("بهینه‌سازی عملکرد شبکه", "Network Performance Optimization", "/solutions/network-infrastructure/performance-optimization/"),
+        ],
+      },
+      {
+        title: t("پروژه‌ها و مطالعات موردی", "Projects & Case Studies"),
+        icon: "fa-folder-open",
+        href: "/case-studies/",
+        isNew: true,
+        items: [
+          L("بانکداری و خدمات مالی", "Banking & Financial Services", "/case-studies/banking-financial-services/"),
+          L("نفت، گاز و پتروشیمی", "Oil, Gas & Petrochemicals", "/case-studies/oil-gas-petrochemicals/"),
+          L("سلامت و درمان", "Healthcare", "/case-studies/healthcare/"),
+          L("آموزش و دانشگاه", "Education", "/case-studies/education/"),
+        ],
+      },
+    ],
+    feature: {
+      kind: "cta",
+      eyebrow: t("شروع پروژه", "Start a project"),
+      title: t("راهکار مناسب را با هم طراحی کنیم", "Let's design the right solution together"),
+      text: t(
+        "از ارزیابی وضعیت فعلی تا طراحی و استقرار، کنار تیم فناوری اطلاعات شما هستیم.",
+        "From assessment to design and rollout, we work alongside your IT team.",
+      ),
+      cta: { label: t("درخواست مشاوره", "Request a consultation"), href: CONSULT },
+    },
+  },
+
+  {
+    id: "services",
+    type: "mega",
+    cols: 3,
+    label: t("خدمات تخصصی", "Services"),
+    icon: "fa-wrench",
+    intro: t("از ارزیابی و طراحی تا استقرار و پشتیبانی", "From assessment and design to rollout and support"),
+    all: { label: t("همه خدمات", "All services"), href: "/services/" },
+    groups: [
+      {
+        title: t("مشاوره و ارزیابی نیاز", "Consulting & Needs Assessment"),
+        icon: "fa-clipboard-check",
+        href: "/services/consulting/",
+        isNew: true,
+        items: [
+          L("ارزیابی زیرساخت فناوری اطلاعات", "IT Infrastructure Assessment", "/services/consulting/it-infrastructure-assessment/"),
+          L("مشاوره فنی", "Technical Consulting", "/services/consulting/technical-consulting/"),
+          L("انتخاب تکنولوژی و راهکار", "Technology Selection", "/services/consulting/technology-selection/"),
+          L("تحلیل نیازمندی‌ها", "Requirements Analysis", "/services/consulting/requirements-analysis/"),
+        ],
+      },
+      {
+        title: t("طراحی و معماری شبکه", "Network Design & Architecture"),
+        icon: "fa-diagram-project",
+        href: "/services/design/",
+        isNew: true,
+        items: [
+          L("طراحی معماری شبکه", "Network Architecture Design", "/services/design/network-architecture/"),
+          L("طراحی معماری امنیت", "Security Architecture Design", "/services/design/security-architecture/"),
+          L("طراحی معماری ذخیره‌سازی", "Storage Architecture Design", "/services/design/storage-architecture/"),
+          L("برنامه‌ریزی زیرساخت", "Infrastructure Planning", "/services/design/infrastructure-planning/"),
+        ],
+      },
+      {
+        title: t("تأمین و استقرار", "Procurement & Deployment"),
+        icon: "fa-truck-fast",
+        href: "/services/procurement/",
+        isNew: true,
+        items: [
+          L("تأمین تجهیزات سازمانی", "Enterprise IT Equipment Supply", "/services/procurement/enterprise-equipment/"),
+          L("تأمین نرم‌افزار و لایسنس", "Software & License Procurement", "/services/procurement/software-licenses/"),
+          L("استقرار تجهیزات سخت‌افزاری", "Hardware Deployment", "/services/procurement/hardware-deployment/"),
+        ],
+      },
+      {
+        title: t("پیاده‌سازی و راه‌اندازی", "Implementation & Commissioning"),
+        icon: "fa-plug-circle-check",
+        href: "/services/implementation/",
+        isNew: true,
+        items: [
+          L("پیاده‌سازی شبکه", "Network Implementation", "/services/implementation/network/"),
+          L("استقرار راهکارهای امنیتی", "Security Solution Deployment", "/services/implementation/security/"),
+          L("استقرار راهکارهای ذخیره‌سازی", "Storage Solution Deployment", "/services/implementation/storage/"),
+          L("یکپارچه‌سازی سیستم‌ها", "System Integration", "/services/implementation/system-integration/"),
+        ],
+      },
+      {
+        title: t("پیکربندی و بهینه‌سازی", "Configuration & Optimization"),
+        icon: "fa-sliders",
+        href: "/services/configuration/",
+        isNew: true,
+        items: [
+          L("پیکربندی شبکه", "Network Configuration", "/services/configuration/network/"),
+          L("پیکربندی تجهیزات امنیتی", "Security Configuration", "/services/configuration/security/"),
+          L("بهینه‌سازی عملکرد", "Performance Optimization", "/services/configuration/performance/"),
+          L("تنظیم و بهینه‌سازی سیستم‌ها", "System Tuning", "/services/configuration/system-tuning/"),
+          L("مقاوم سازی فایروال", "Firewall Hardening", "/services/configuration/firewall-hardening/"),
+          L("مقاوم سازی تجهیزات شبکه", "Network Device Hardening", "/services/configuration/network-hardening/"),
+        ],
+      },
+      {
+        title: t("پشتیبانی و آموزش", "Support & Training"),
+        icon: "fa-user-gear",
+        href: "/services/support/",
+        isNew: true,
+        items: [
+          L("پشتیبانی فنی", "Technical Support", "/services/support/technical-support/"),
+          L("نگهداری پیشگیرانه", "Preventive Maintenance", "/services/support/preventive-maintenance/"),
+          L("عیب‌یابی فنی", "Troubleshooting", "/services/support/troubleshooting/"),
+          L("آموزش فنی", "Technical Training", "/services/support/technical-training/"),
+        ],
+      },
+    ],
+    feature: {
+      kind: "cta",
+      eyebrow: t("خدمات چرخه کامل", "Full lifecycle"),
+      title: t("یک تیم، از ارزیابی تا پشتیبانی", "One team, from assessment to support"),
+      text: t(
+        "خدمات را جداگانه یا به‌صورت یک پروژه یکپارچه دریافت کنید.",
+        "Take a single service, or run it all as one integrated project.",
+      ),
+      cta: { label: t("درخواست مشاوره", "Request a consultation"), href: CONSULT },
+    },
+  },
+
+  {
+    id: "after-sales",
+    type: "mega",
+    cols: 4,
+    label: t("خدمات پس از فروش", "After-Sales"),
+    icon: "fa-headset",
+    intro: t("گارانتی، مرکز دانلود، نظرسنجی و پیگیری شکایات", "Warranty, downloads, surveys and complaints"),
+    all: { label: t("همه خدمات پس از فروش", "All after-sales services"), href: "/after-sales/" },
+    groups: [
+      {
+        title: t("گارانتی", "Warranty"),
+        icon: "fa-certificate",
+        href: URL.guarantee,
+        items: [
+          L("شرایط و ضوابط گارانتی", "Warranty Terms & Conditions", URL.guarantee, false),
+          L("استعلام وضعیت گارانتی", "Warranty Status Check", "/guarantee/status/"),
+          L("ثبت درخواست خدمات گارانتی", "Warranty Service Request", "/guarantee/request/"),
+        ],
+      },
+      {
+        title: t("مرکز دانلود", "Download Center"),
+        icon: "fa-download",
+        href: "/downloads/",
+        isNew: true,
+        items: [
+          L("فریمور", "Firmware", "/downloads/firmware/"),
+          L("نرم‌افزارها و ابزارهای کاربردی", "Software & Utilities", "/downloads/software-tools/"),
+          L("مستندات و راهنماها", "Documentation & Guides", "/downloads/documents/"),
+        ],
+      },
+      {
+        title: t("نظرسنجی", "Surveys"),
+        icon: "fa-square-poll-vertical",
+        href: URL.survey,
+        items: [
+          L("نظرسنجی تجربه خرید", "Purchase Experience Survey", "/survey/purchase/"),
+          L("نظرسنجی خدمات فنی", "Technical Services Survey", "/survey/technical-services/"),
+        ],
+      },
+      {
+        title: t("ثبت شکایت", "Complaints"),
+        icon: "fa-comment-dots",
+        href: URL.complaints,
+        items: [
+          L("ثبت شکایت جدید", "Submit a Complaint", URL.complaints, false),
+          L("پیگیری شکایت", "Track a Complaint", "/complaints/track/"),
+        ],
+      },
+    ],
+    feature: {
+      kind: "warranty",
+      eyebrow: t("دسترسی سریع", "Quick access"),
+      title: t("استعلام وضعیت گارانتی", "Check warranty status"),
+      text: t("شماره سریال دستگاه", "Device serial number"),
+      action: "/guarantee/status/",
+    },
+  },
+
+  {
+    id: "academy",
+    type: "mega",
+    cols: 4,
+    label: t("آکادمی", "Academy"),
+    icon: "fa-graduation-cap",
+    intro: t("مقالات، کتابخانه، دوره‌ها و ویدئوهای آموزشی", "Articles, library, courses and training videos"),
+    all: { label: t("ورود به آکادمی", "Visit the Academy"), href: "/academy/" },
+    groups: [
+      {
+        title: t("پایگاه دانش", "Knowledge Base"),
+        icon: "fa-book-open",
+        href: "/academy/knowledge-base/",
+        isNew: true,
+        items: [
+          L("مقالات تخصصی", "Technical Articles", URL.blog, false),
+          L("راهنماهای فنی", "Technical Guides", "/academy/knowledge-base/guides/"),
+          L("پرسش‌های متداول (FAQ)", "FAQ", "/academy/knowledge-base/faq/"),
+        ],
+      },
+      {
+        title: t("کتابخانه", "Library"),
+        icon: "fa-book",
+        href: "/academy/library/",
+        isNew: true,
+        items: [
+          L("کتاب‌های تخصصی", "Technical Books", "/academy/library/books/"),
+          L("مقالات و مستندات مرجع", "Reference Papers & Documents", "/academy/library/references/"),
+          L("منابع مطالعاتی", "Study Resources", "/academy/library/resources/"),
+        ],
+      },
+      {
+        title: t("منابع آموزشی", "Learning Resources"),
+        icon: "fa-chalkboard-user",
+        href: "/academy/courses/",
+        isNew: true,
+        items: [
+          L("آموزش‌های امنیت شبکه", "Network Security Training", "/academy/courses/network-security/"),
+          L("آموزش ذخیره‌سازی و مدیریت داده", "Storage & Data Training", "/academy/courses/storage/"),
+          L("آموزش زیرساخت شبکه", "Network Infrastructure Training", "/academy/courses/network-infrastructure/"),
+          L("آموزش‌های ویدئویی", "Video Courses", "/academy/courses/video/"),
+        ],
+      },
+      {
+        title: t("فیلم های آموزشی", "Training Videos"),
+        icon: "fa-circle-play",
+        href: "/academy/videos/",
+        isNew: true,
+        items: [
+          L("آموزش‌های ویدئویی", "Video Tutorials", "/academy/videos/tutorials/"),
+          L("وبینارها و رویدادهای آموزشی", "Webinars & Events", "/academy/videos/webinars/"),
+          L("ویدئوهای معرفی محصولات و راهکارها", "Product & Solution Videos", "/academy/videos/product-intros/"),
+        ],
+      },
+    ],
+    feature: {
+      kind: "cta",
+      eyebrow: t("وبینارها و رویدادها", "Webinars & events"),
+      title: t("از رویدادهای آموزشی جا نمانید", "Don't miss our training events"),
+      text: t(
+        "برنامه وبینارهای تخصصی امنیت شبکه و ذخیره‌سازی را دنبال کنید.",
+        "Follow our upcoming network security and storage webinars.",
+      ),
+      cta: { label: t("مشاهده رویدادها", "See events"), href: "/academy/videos/webinars/" },
+    },
+  },
+
+  {
+    id: "about",
+    type: "mega",
+    cols: 4,
+    label: t("درباره ما", "About"),
+    icon: "fa-building",
+    intro: t("ماهان شبکه جنوب؛ شریک فناوری سازمان‌ها", "Manetco: a technology partner for organizations"),
+    all: { label: t("درباره ماهان شبکه جنوب", "About Manetco"), href: URL.about },
+    groups: [
+      {
+        title: t("داستان برند", "Our Story"),
+        icon: "fa-flag",
+        href: URL.about,
+        items: [
+          L("معرفی شرکت", "Company Overview", URL.about, false),
+          L("تایم لاین", "Timeline", "/about-us/timeline/"),
+        ],
+      },
+      {
+        title: t("توانمندی‌ها و تخصص‌ها", "Capabilities & Expertise"),
+        icon: "fa-microchip",
+        href: "/about-us/capabilities/",
+        isNew: true,
+        items: [
+          L("امنیت شبکه و اطلاعات", "Network & Information Security", "/about-us/capabilities/network-security/"),
+          L("ذخیره‌سازی و مدیریت داده", "Data Storage & Management", "/about-us/capabilities/data-storage/"),
+          L("زیرساخت شبکه", "Network Infrastructure", "/about-us/capabilities/network-infrastructure/"),
+          L("خدمات تخصصی", "Professional Services", "/about-us/capabilities/services/"),
+        ],
+      },
+      {
+        title: t("دستاوردها", "Achievements"),
+        icon: "fa-award",
+        href: "/about-us/achievements/",
+        isNew: true,
+        items: [
+          L("گواهینامه‌ها و تأییدیه‌ها", "Certifications", "/about-us/achievements/certificates/"),
+          L("افتخارات و جوایز", "Honors & Awards", "/about-us/achievements/awards/"),
+        ],
+      },
+      {
+        title: t("پروژه‌ها و تجربیات", "Projects & Experience"),
+        icon: "fa-briefcase",
+        href: "/about-us/projects/",
+        isNew: true,
+        items: [
+          L("پروژه‌های امنیت شبکه", "Network Security Projects", "/about-us/projects/network-security/"),
+          L("پروژه‌های ذخیره‌سازی", "Storage Projects", "/about-us/projects/storage/"),
+          L("پروژه‌های زیرساخت شبکه", "Infrastructure Projects", "/about-us/projects/network-infrastructure/"),
+        ],
+      },
+    ],
+    feature: {
+      kind: "contact",
+      eyebrow: t("در تماس باشیم", "Get in touch"),
+      title: t("با کارشناسان ما صحبت کنید", "Talk to our specialists"),
+      cta: { label: t("فرم تماس با ما", "Contact form"), href: URL.contact },
+    },
+  },
+
+  {
+    id: "contact",
+    type: "dropdown",
+    label: t("ارتباط با ما", "Contact"),
+    icon: "fa-envelope-open-text",
+    items: [
+      { ...L("نقشه و مسیریابی", "Map & Directions", "/contact-us/#map", false), icon: "fa-map-location-dot" },
+      { ...L("فرم تماس با ما", "Contact Form", URL.contact, false), icon: "fa-envelope" },
+      { ...L("فرم استخدام", "Careers", URL.careers, false), icon: "fa-user-tie" },
+    ],
+  },
+
+  { id: "consulting", type: "cta", label: t("مشاوره تخصصی", "Expert Consultation"), href: CONSULT, icon: "fa-comments" },
+];
+
+export const site = {
+  name: t("ماهان شبکه جنوب", "Manetco"),
+  phone: { label: t("۰۲۱-۷۸۳۷۴", "+98 21 78374"), tel: "+982178374" },
   /* Social links taken from the live contact page */
   social: [
-    { label: 'اینستاگرام', icon: 'fa-instagram', href: 'https://instagram.com/manetco.ir' },
-    { label: 'لینکدین', icon: 'fa-linkedin-in', href: 'https://linkedin.com/company/manetco/' },
-    { label: 'تلگرام', icon: 'fa-telegram', href: 'https://t.me/manetco_ir' },
-    { label: 'آپارات', icon: 'fa-circle-play', solid: true, href: 'https://www.aparat.com/manetco' },
+    { label: t("اینستاگرام", "Instagram"), icon: "fa-instagram", href: "https://instagram.com/manetco.ir" },
+    { label: t("لینکدین", "LinkedIn"), icon: "fa-linkedin-in", href: "https://linkedin.com/company/manetco/" },
+    { label: t("تلگرام", "Telegram"), icon: "fa-telegram", href: "https://t.me/manetco_ir" },
+    { label: t("آپارات", "Aparat"), icon: "fa-circle-play", solid: true, href: "https://www.aparat.com/manetco" },
   ],
 };

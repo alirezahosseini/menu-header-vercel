@@ -1,20 +1,24 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { menu, site } from "../../data/menu";
+import { ui, useLang } from "../../i18n";
 import { Icon } from "../Icon";
+import { LangToggle } from "../LangToggle";
+import { Logo } from "../Logo";
 import { MegaPanel } from "./MegaPanel";
 import { MobileNav } from "./MobileNav";
+import { ProductsPanel } from "./ProductsPanel";
 
-/* Hover intent: small open delay avoids flashing panels when the pointer just crosses the bar;
-   the close delay forgives a pointer that briefly leaves the panel. */
+/* Hover intent: a short open delay stops panels flashing when the pointer just crosses the
+   bar; the close delay forgives a pointer that briefly leaves the panel. */
 const OPEN_DELAY = 140;
 const CLOSE_DELAY = 300;
 /* A click right after a hover-open must not immediately close the panel again. */
 const CLICK_GRACE = 600;
 const DESKTOP_MQ = "(min-width: 80rem)"; // Tailwind `xl`
-
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled])';
+const FOCUSABLE = 'a[href], button:not([disabled]):not([tabindex="-1"]), input:not([disabled])';
 
 export default function SiteHeader() {
+  const { t, href, dir } = useLang();
   const [openId, setOpenId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const openRef = useRef<string | null>(null);
@@ -25,16 +29,15 @@ export default function SiteHeader() {
   openRef.current = openId;
 
   const clearTimer = () => window.clearTimeout(timer.current);
-  const trigger = (id: string) => document.getElementById(`trigger-${id}`) as HTMLButtonElement | null;
-
   const close = useCallback((returnFocus = false) => {
     clearTimer();
     const prev = openRef.current;
     setOpenId(null);
-    if (returnFocus && prev) trigger(prev)?.focus();
+    if (returnFocus && prev) document.getElementById(`trigger-${prev}`)?.focus();
   }, []);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
 
-  /* Global listeners only while a panel is open: Esc, outside click */
+  /* Global listeners only while a panel is open: Esc + outside click */
   useEffect(() => {
     if (!openId) return;
     const onKey = (e: globalThis.KeyboardEvent) => {
@@ -65,10 +68,9 @@ export default function SiteHeader() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  /* Language change closes any open panel */
+  useEffect(() => setOpenId(null), [dir]);
   useEffect(() => () => clearTimer(), []);
-
-  // stable identity: MobileNav's effect depends on it
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
 
   /* ---------- pointer (mouse only; touch uses click) ---------- */
   const onTriggerEnter = (id: string) => (e: PointerEvent) => {
@@ -96,7 +98,6 @@ export default function SiteHeader() {
     clearTimer();
     timer.current = window.setTimeout(() => setOpenId(null), CLOSE_DELAY);
   };
-
   const onTriggerClick = (id: string) => {
     clearTimer();
     if (openRef.current === id) {
@@ -108,14 +109,16 @@ export default function SiteHeader() {
     }
   };
 
-  /* ---------- keyboard on the top level (RTL: ArrowLeft = next) ---------- */
+  /* ---------- keyboard on the top level: "next" is ← in RTL, → in LTR ---------- */
   const onTopKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     const items = Array.from(document.querySelectorAll<HTMLElement>("[data-top-item]"));
     const i = items.indexOf(e.currentTarget);
     const id = e.currentTarget.dataset.menuId;
+    const nextKey = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+    const prevKey = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
     let next: number | null = null;
-    if (e.key === "ArrowLeft") next = (i + 1) % items.length;
-    else if (e.key === "ArrowRight") next = (i - 1 + items.length) % items.length;
+    if (e.key === nextKey) next = (i + 1) % items.length;
+    else if (e.key === prevKey) next = (i - 1 + items.length) % items.length;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = items.length - 1;
     else if (e.key === "ArrowDown" && id) {
@@ -135,23 +138,23 @@ export default function SiteHeader() {
 
   return (
     <>
-      {/* Utility bar (scrolls away; the main bar is sticky) */}
-      <div role="region" aria-label="تماس و شبکه‌های اجتماعی" className="bg-storm-800 text-[0.8rem] text-storm-100">
-        <div className="mx-auto flex h-10 max-w-[1360px] items-center justify-between px-4 lg:px-6">
-          <a href={`tel:${site.phone.tel}`} className="flex items-center gap-2 hover:text-brand-300">
-            <Icon name="fa-phone" className="text-[0.7rem] text-brand-400" />
-            <span>با ما تماس بگیرید</span>
-            <span className="ltr font-bold">{site.phone.label}</span>
+      {/* ---------- Utility bar (scrolls away) ---------- */}
+      <div role="region" aria-label={t(ui.utility)} className="bg-storm-950 text-[0.8rem] text-storm-300">
+        <div className="mx-auto flex h-10 max-w-[1360px] items-center justify-between border-b border-white/[0.06] px-4 lg:px-6">
+          <a href={`tel:${site.phone.tel}`} className="flex items-center gap-2 transition-colors hover:text-white">
+            <Icon name="fa-phone" className="text-[0.7rem] text-brand-500" />
+            <span>{t(ui.callUs)}</span>
+            <span className="ltr font-bold text-white">{t(site.phone.label)}</span>
           </a>
-          <ul className="flex items-center gap-1" aria-label="شبکه‌های اجتماعی">
+          <ul className="flex items-center gap-0.5" aria-label={t(ui.social)}>
             {site.social.map((s) => (
               <li key={s.href}>
                 <a
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="grid size-8 place-items-center rounded-md text-storm-200 transition-colors hover:bg-white/10 hover:text-white"
+                  aria-label={t(s.label)}
+                  className="grid size-8 place-items-center rounded-md transition-colors hover:bg-white/10 hover:text-white"
                 >
                   <Icon name={s.icon} brand={!s.solid} />
                 </a>
@@ -161,62 +164,54 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Dims the page while a desktop panel is open */}
-      <div
-        aria-hidden="true"
-        data-state={openId ? "open" : "closed"}
-        className="nav-backdrop fixed inset-0 z-40 bg-storm-950/35"
-        onClick={() => close()}
-      />
+      {/* Dims + blurs the page while a desktop panel is open */}
+      <div aria-hidden="true" data-state={openId ? "open" : "closed"} className="nav-backdrop fixed inset-0 z-40 bg-storm-950/40" onClick={() => close()} />
 
-      <header ref={headerRef} className="sticky top-0 z-50 border-b border-storm-100 bg-white">
+      <header ref={headerRef} className="site-header sticky top-0 z-50 text-white">
         <div
-          className="mx-auto flex h-[76px] max-w-[1360px] items-center gap-6 px-4 lg:px-6"
+          className="mx-auto flex h-[76px] max-w-[1360px] items-center gap-5 px-4 lg:px-6"
           onPointerEnter={onZoneEnter}
           onPointerLeave={onZoneLeave}
           onBlur={(e) => {
             if (openRef.current && !headerRef.current?.contains(e.relatedTarget as Node)) close();
           }}
         >
-          <a
-            href="/"
-            className="flex h-12 shrink-0 items-center rounded-2xl rounded-es-[28px] bg-brand-500 px-5"
-            aria-label="ماهان شبکه جنوب، صفحه اصلی"
-          >
-            <img src="/images/manetco-logo-white.png" alt="" width={120} height={32} className="h-8 w-auto" />
+          <a href={href("/")} className="shrink-0 rounded-2xl" aria-label={t(ui.home)}>
+            <Logo />
           </a>
 
-          <nav aria-label="منوی اصلی" className="hidden h-full flex-1 xl:block">
-            <ul className="flex h-full items-center gap-0.5">
+          <nav aria-label={t(ui.mainNav)} className="hidden h-full flex-1 xl:block">
+            <ul className="flex h-full items-center">
               {menu.map((item) => {
                 if (item.type === "link")
                   return (
                     <li key={item.id} className="h-full">
                       <a
-                        href={item.href}
-                        aria-current={item.href === "/" ? "page" : undefined}
+                        href={href(item.href)}
+                        aria-current="page"
                         data-top-item
                         onKeyDown={onTopKeyDown}
                         onPointerEnter={onPlainEnter}
-                        className="nav-trigger flex h-full items-center px-3 text-[0.92rem] font-semibold text-storm-800 transition-colors hover:text-brand-700"
+                        className="nav-trigger flex h-full items-center px-3 text-[0.9rem] font-semibold"
                       >
-                        {item.label}
+                        {t(item.label)}
                       </a>
                     </li>
                   );
 
                 if (item.type === "cta")
                   return (
-                    <li key={item.id} className="ms-auto">
+                    <li key={item.id} className="ms-auto flex items-center gap-2">
+                      <LangToggle />
                       <a
-                        href={item.href}
+                        href={href(item.href)}
                         data-top-item
                         onKeyDown={onTopKeyDown}
                         onPointerEnter={onPlainEnter}
-                        className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand-500 px-5 text-[0.92rem] font-bold text-storm-900 shadow-[inset_0_-2px_0_rgb(0_0_0/0.08)] transition-colors hover:bg-brand-400"
+                        className="glow-border inline-flex h-10 items-center gap-2 rounded-xl bg-brand-500 px-5 text-[0.88rem] font-bold text-storm-950 transition-colors hover:bg-brand-400"
                       >
                         <Icon name={item.icon} className="text-sm" />
-                        {item.label}
+                        {t(item.label)}
                       </a>
                     </li>
                   );
@@ -234,32 +229,28 @@ export default function SiteHeader() {
                       onKeyDown={onTopKeyDown}
                       onPointerEnter={onTriggerEnter(item.id)}
                       onClick={() => onTriggerClick(item.id)}
-                      className={`nav-trigger flex h-full items-center gap-1.5 px-3 text-[0.92rem] font-semibold transition-colors hover:text-brand-700 ${isOpen ? "text-brand-700" : "text-storm-800"}`}
+                      className="nav-trigger flex h-full items-center gap-1.5 px-3 text-[0.9rem] font-semibold"
                     >
-                      {item.label}
-                      <Icon name="fa-chevron-down" className="nav-chevron text-[0.6rem] opacity-60 transition-transform duration-200" />
+                      {t(item.label)}
+                      <Icon name="fa-chevron-down" className="nav-chevron text-[0.55rem] opacity-60" />
                     </button>
 
-                    {item.type === "mega" ? (
-                      <MegaPanel item={item} open={isOpen} onNavigate={() => close()} />
-                    ) : (
-                      <div
-                        id={`panel-${item.id}`}
-                        data-state={isOpen ? "open" : "closed"}
-                        className="nav-panel absolute start-0 top-full w-64 pt-2"
-                      >
-                        <ul className="rounded-2xl border border-storm-100 bg-white p-2 shadow-panel">
+                    {item.type === "products" && <ProductsPanel item={item} open={isOpen} onNavigate={() => close()} />}
+                    {item.type === "mega" && <MegaPanel item={item} open={isOpen} onNavigate={() => close()} />}
+                    {item.type === "dropdown" && (
+                      <div id={`panel-${item.id}`} data-state={isOpen ? "open" : "closed"} className="nav-panel absolute start-0 top-full w-64 pt-2">
+                        <ul className="panel-card rounded-2xl border border-storm-100 bg-white p-2 text-storm-800 shadow-panel">
                           {item.items.map((l) => (
                             <li key={l.href}>
                               <a
-                                href={l.href}
+                                href={href(l.href)}
                                 onClick={() => close()}
-                                className="flex h-11 items-center gap-3 rounded-xl px-3 text-[0.9rem] text-storm-700 transition-colors hover:bg-storm-50 hover:text-storm-900"
+                                className="dropdown-item flex h-11 items-center gap-3 rounded-xl px-3 text-[0.9rem] hover:bg-storm-50 hover:text-storm-950"
                               >
-                                <span className="grid size-8 place-items-center rounded-lg bg-brand-50 text-[0.8rem] text-brand-600">
+                                <span className="grid size-8 place-items-center rounded-lg bg-storm-50 text-[0.8rem] text-storm-500 ring-1 ring-storm-100">
                                   <Icon name={l.icon} />
                                 </span>
-                                {l.label}
+                                {t(l.label)}
                               </a>
                             </li>
                           ))}
@@ -272,25 +263,22 @@ export default function SiteHeader() {
             </ul>
           </nav>
 
-          {/* < xl: compact CTA + menu button */}
+          {/* < xl: language + compact CTA + menu button */}
           <div className="ms-auto flex items-center gap-2 xl:hidden">
-            <a
-              href="/consulting/"
-              className="hidden h-11 items-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-storm-900 sm:inline-flex"
-            >
-              <Icon name="fa-comments" className="text-xs" />
-              مشاوره تخصصی
-            </a>
+            <LangToggle />
             <button
               type="button"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
               onClick={() => setMobileOpen(true)}
-              className="grid size-11 place-items-center rounded-xl border border-storm-200 text-lg text-storm-800 transition-colors hover:bg-storm-50"
+              className="grid size-10 place-items-center rounded-xl border border-white/15 text-lg text-white transition-colors hover:border-brand-500"
             >
-              <Icon name="fa-bars" label="باز کردن منو" />
+              <Icon name="fa-bars" label={t(ui.openMenu)} />
             </button>
           </div>
+
+          {/* Anchor-positioned indicator: glides to whichever trigger is open */}
+          <span aria-hidden="true" className="nav-indicator" />
         </div>
       </header>
 
