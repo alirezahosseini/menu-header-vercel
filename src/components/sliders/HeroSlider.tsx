@@ -77,9 +77,9 @@ export default function HeroSlider() {
                 </div>
               </div>
 
-              <div className="slide-media relative hidden lg:block">
+              <div className={`slide-media relative ${s.image ? "order-first lg:order-none" : "hidden lg:block"}`}>
                 {s.image ? (
-                  <div className="relative grid aspect-[16/11] place-items-center">
+                  <div className="relative grid h-40 place-items-center sm:h-56 lg:aspect-[16/11] lg:h-auto">
                     <div aria-hidden="true" className="hero-glow absolute inset-[6%]" />
                     {/* "floor" reflection line */}
                     <div aria-hidden="true" className="absolute inset-x-[12%] bottom-[14%] h-px bg-linear-to-r from-transparent via-white/25 to-transparent" />

@@ -189,6 +189,10 @@
     &[aria-expanded="true"]::after { scale: 1 1; }
   }
   .nav-chevron { transition: rotate 0.2s var(--ease-out-quart); }
+  /* Full-height triggers would draw a tall orange box on focus (the bug in the v1
+     screenshot): ring only the label instead. */
+  .nav-trigger:focus-visible { outline: none; }
+  .nav-trigger:focus-visible .nav-label { outline: 2px solid var(--color-brand-500); outline-offset: 6px; border-radius: 8px; }
   .nav-trigger[aria-expanded="true"] .nav-chevron { rotate: 180deg; }
 
   /* Anchor positioning: ONE indicator that glides between open triggers */

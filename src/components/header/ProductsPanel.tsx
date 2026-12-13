@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { MenuItem, Product, ProductCategory } from "../../data/menu";
+import { menu } from "../../data/menu";
 import { ui, useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
 import { ProductImage } from "../ProductImage";
@@ -132,7 +133,7 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
         </div>
 
         {/* ---------- Active category ---------- */}
-        <div className="min-w-0 px-8 pb-8 pt-7">
+        <div className="flex min-w-0 flex-col px-8 pb-6 pt-7">
           <div
             key={cat.id}
             id={`tabpanel-${cat.id}`}
@@ -181,18 +182,71 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
                 ))}
               </div>
             )}
+
+            {!cat.sections && <RelatedSolutions catId={cat.id} />}
           </div>
 
+          {/* Value strip: why buy through Manetco (same in every category, pinned to the bottom) */}
+          <ul className="mt-auto grid grid-cols-3 gap-3 border-t border-storm-100 pt-5">
+            {VALUE.map((v) => (
+              <li key={v.icon} className="flex items-center gap-3">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-[0.8rem] text-brand-700">
+                  <Icon name={v.icon} />
+                </span>
+                <span className="text-[0.82rem] leading-6">
+                  <span className="block font-bold text-storm-900">{t(v.title)}</span>
+                  <span className="block text-muted">{t(v.text)}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
   );
 }
 
+const VALUE = [
+  { icon: "fa-certificate", title: { fa: "تأمین اصل با گارانتی", en: "Genuine, with warranty" }, text: { fa: "از مسیر رسمی و معتبر", en: "Sourced through official channels" } },
+  { icon: "fa-screwdriver-wrench", title: { fa: "نصب و پیکربندی", en: "Installation & setup" }, text: { fa: "راه‌اندازی توسط کارشناسان", en: "Commissioned by our engineers" } },
+  { icon: "fa-headset", title: { fa: "پشتیبانی فنی", en: "Technical support" }, text: { fa: "همراه شما پس از خرید", en: "With you after the sale" } },
+];
+
 function gridFor(n: number) {
   if (n >= 4) return "grid-cols-4";
-  if (n === 2) return "grid-cols-2";
-  return "grid-cols-1 max-w-xl";
+  return "grid-cols-2"; // 1–2 products: half-width cards keep the same visual weight
+}
+
+/* Which «راهکارها» groups relate to each product category (by solution group index) */
+const RELATED: Record<string, number[]> = { "network-security": [0], endpoint: [0], storage: [1, 2] };
+const solutionsItem = menu.find((m) => m.id === "solutions");
+const solutionGroups = solutionsItem?.type === "mega" ? solutionsItem.groups : [];
+
+function RelatedSolutions({ catId }: { catId: string }) {
+  const { t, href, lang } = useLang();
+  const groups = (RELATED[catId] ?? []).map((i) => solutionGroups[i]).filter(Boolean);
+  if (!groups.length) return null;
+  return (
+    <div className="mt-6">
+      <h3 className="mb-3 flex items-center gap-2 text-xs font-bold text-muted">
+        <span className="h-px w-4 bg-storm-200" />
+        {lang === "fa" ? "راهکارهای مرتبط" : "Related solutions"}
+      </h3>
+      <ul className="flex flex-wrap gap-2">
+        {groups.flatMap((g) => g.items).map((l) => (
+          <li key={l.href}>
+            <a
+              href={href(l.href)}
+              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-storm-200 px-3.5 text-[0.82rem] text-storm-700 transition-colors hover:border-brand-500 hover:bg-brand-50 hover:text-storm-900"
+            >
+              <Icon name="fa-lightbulb" className="text-[0.7rem] text-brand-600" />
+              {t(l.label)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 /**
@@ -213,15 +267,14 @@ function ProductCard({ p, layout = "stack", size = "md" }: { p: Product; layout?
           row ? (size === "sm" ? "aspect-[2/1] @xs:aspect-auto @xs:w-[38%]" : "aspect-[4/3] @xs:aspect-auto @xs:min-h-44 @xs:w-[46%]") : "aspect-[4/3]"
         }`}
       >
-        <ProductImage id={p.image} className="max-h-[76%] w-[80%] object-contain" />
+        <ProductImage id={p.image} className="max-h-[78%] w-[86%] object-contain drop-shadow-[0_10px_12px_rgb(13_23_29/0.18)]" />
         <span className="card-arrow absolute end-3 top-3 grid size-7 place-items-center rounded-full bg-brand-500 text-[0.6rem] text-storm-950">
           <DirIcon />
         </span>
       </span>
       <span className="flex flex-1 p-4 @xs:self-center">
         <span className="min-w-0">
-          <span className="latin block text-[0.68rem] font-semibold uppercase tracking-wider text-muted">{p.vendor}</span>
-          <span className={`latin mt-0.5 block font-extrabold text-storm-900 ${size === "sm" ? "text-base" : "text-[1.05rem]"}`}>{p.name}</span>
+          <span className={`latin block font-extrabold text-storm-900 ${size === "sm" ? "text-base" : "text-[1.05rem]"}`}>{p.name}</span>
           <span className="mt-1 block text-[0.82rem] leading-6 text-muted">{t(p.desc)}</span>
         </span>
       </span>

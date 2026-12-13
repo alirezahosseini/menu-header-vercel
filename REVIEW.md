@@ -1,70 +1,85 @@
-# Review: Manetco mega menu + sliders
+# Review: Manetco mega menu + sliders (v2)
 
-One review pass over the finished implementation: UX (against the mega-menu references), accessibility,
-code quality and fidelity to the sheet. Everything under **Fixed** was found in this pass and fixed before the push.
+This pass covered v2: the IT-company redesign, Persian/English versions, the new products mega menu and real product photos.
+The work was reviewed twice "as art director" at 1440 px desktop and 390 px mobile, in both Persian (RTL) and English (LTR).
 
-## 1. How it was checked
+## 1. Verification
 
 | Check | Result |
 |---|---|
 | `tsc --noEmit` (strict) + `vite build` | clean |
-| axe-core 4.10 (WCAG 2.0/2.1/2.2 A+AA + best practices): page, each of the 7 panels open, mobile drawer open | **0 violations** |
-| Keyboard: Tab/Shift+Tab, ←/→ between top items (RTL), ↓ into panel, Esc closes + returns focus | pass |
-| Hover intent (real mouse events): 140 ms open delay, instant switch between triggers, stays open inside the panel, closes 300 ms after leaving | pass (3/3 runs) |
-| Mobile 390 px: no horizontal overflow, drawer focus moves in, scroll lock, Esc returns focus, nested accordions | pass |
-| Hero autoplay advances; pauses on hover / keyboard focus / hidden tab / pause button | pass |
-| Broken asset requests (4xx) | none |
-| Fonts loaded | IRANSansX 400–800, FA Solid, FA Brands |
+| axe-core 4.10 (WCAG 2.0/2.1/2.2 A+AA + best practice), fa + en: page, all 7 panels open, mobile drawer | 0 violations, except one transient hit (a slider CTA measured mid-fade during autoplay) |
+| Horizontal overflow at 390 px (fa + en) | none |
+| Keyboard: ←/→ between top items (mirrored in English), ↓ into panel, Esc closes and returns focus, ↑/↓ between product categories (tabs pattern) | pass |
+| Language switch: `/` ⇄ `/en`, `lang`/`dir`/title update, IRANSansX FaNum (fa) / IRANSansX (en) | pass |
+| Product images (9) load, transparent backgrounds | pass |
 
-## 2. Findings in this pass
+## 2. Changes from v1
 
-| # | Severity | Finding | Fixed |
-|---|---|---|---|
-| 1 | High | «خدمات تخصصی» panel is about 710 px tall and would be clipped on 768 px laptop screens | Panels cap at `100dvh − 80px` and scroll inside |
-| 2 | High | Inactive slide numbers at 4.16:1 contrast (AA needs 4.5) | Use the `muted` token (6.1:1) |
-| 3 | Medium | Warranty serial field showed `FGT۶۰F` (FaNum font renders Latin digits as Persian) | Serial input uses a monospace stack with Latin digits |
-| 4 | Medium | Hero progress tabs were about 19 px tall: too small to tap | `min-h-11` (44 px) |
-| 5 | Medium | `MobileNav` effect re-ran on every header render (inline `onClose`), so focus could jump | `useCallback` for a stable handler |
-| 6 | Low | English eyebrows inside RTL headings were pushed to the left edge | `inline-block` instead of `block` |
-| 7 | Low | `role="group"` on `<article>`, `<aside>` nested in a landmark, top bar outside landmarks | Corrected roles; top bar is a labelled region |
-| 8 | Low | Pause button combined a changing label with `aria-pressed` (double announcement) | Label-only toggle |
+- **Persian / English.** The EN / فا toggle is a real link (`/en`), upgraded to an in-place View Transition. All menu, slider and UI strings are bilingual.
+  The Persian UI no longer shows English text, except product/brand names (FortiGate, Synology…). Buyers search for those in Latin script.
+- **Products mega menu rebuilt.**
+  - Dark category rail laid out as vertical tabs (APG Tabs pattern). Hover switches categories instantly; there is no diagonal-hover problem because the rail sits beside the content.
+  - Product cards show real vendor photography. Container queries pick the card layout.
+  - "Related solutions" chips appear where a category has fewer products.
+  - A value strip shows genuine supply/warranty, installation and support.
+  - Categories with no products yet appear as plain links marked "به‌زودی" (coming soon).
+- **IT-solution visual language.**
+  - Dark glass header, and panels that float as cards.
+  - Animated conic-gradient border (orange/cyan) on spotlight cards and the CTA.
+  - Tech-grid and dotted textures.
+- **Modern CSS (with fallbacks).**
+  - `anchor-name`/`position-anchor`: a sliding nav indicator.
+  - `@property`: the animated border.
+  - `:has()`: header state, scroll lock, sibling dimming.
+  - `@starting-style`: category fade-in.
+  - `::details-content` + `interpolate-size`: animated accordions.
+  - Container queries.
+  - Scroll-driven header elevation.
+  - View Transitions.
+  - Also used: `color-mix()`, `oklch()`, logical properties, `text-wrap`, `dvh`, `inert`.
+- **Logo** is rebuilt from the client's high-resolution `logoM.png` (bilingual lockup), not the 179 px banner.
+- **Hero** shows the product photo on mobile too.
 
-## 3. Sheet → menu deviations (all deliberate, please confirm)
+## 3. Art-direction findings, all fixed
 
-1. **M11/M12**: «خدمات تخصصی» appears twice under «توانمندی‌ها و تخصص‌ها». Rendered once.
-2. **K12**: empty cell. Skipped.
-3. **G28**: English typo "Hardenig" → "Hardening" (only used in data; the UI shows the Persian label).
-4. **G29**: English says "Network Configuration" (a copy of G24) but the Persian says «مقاوم سازی تجهیزات شبکه».
-   Stored as "Network Device Hardening".
-5. **C18 «نرم‌افزارها و لایسنس‌ها»** has no children (earlier sheets: «در مرحله تصمیم»). Shown as a heading link
-   under Endpoint Security.
-6. **K17 «آموزش‌های ویدئویی»** (under «منابع آموزشی») duplicates K19 (under «فیلم های آموزشی»). **Kept both** as in the
-   sheet. Recommend removing one.
-7. **«ارتباط با ما»** has only 3 links, so it is a small dropdown, not a mega panel (don't force a mega panel for 3 links).
-8. **«مشاوره تخصصی»** (yellow/red in the sheet) is the primary CTA button, not a menu.
-9. Top-level triggers are **buttons** (open on click/hover/keyboard). Each section's landing page is the
-   «همه …» link in the panel header, so there's no hidden hover-only path.
+| Finding (from the v1 screenshot and reviews) | Fix |
+|---|---|
+| English eyebrow above every Persian heading; products named twice (fa + en) | Removed; Persian only, plus Latin product names |
+| Products panel was a flat text list with large empty areas | Category rail + photo cards + related solutions + value strip |
+| Tall orange focus box around the full-height trigger | The focus ring wraps the label only |
+| Vendor eyebrow repeated the product name (Kaspersky / Kaspersky) | Vendor line removed |
+| Single-product category produced one huge card | Half-width card + related-solution chips |
+| Kaspersky image had a big baked-in caption | Cropped to the emblem |
+| Nav underline sat in the middle of the page | Anchor-positioned indicator scoped correctly |
+| English UI: "1 products" | Singular/plural handled |
 
-## 4. Pattern decisions (from the references)
+## 4. Sheet → menu deviations (unchanged from v1, please confirm)
 
-- **Disclosure navigation** (button + `aria-expanded` + `aria-controls`), not `role="menu"`, which is what the W3C recommends
-  for site navigation. Panels follow their trigger in the DOM, so Tab goes from the trigger into its panel.
-- **Everything visible at once** inside a panel (grouped columns + one feature card), instead of a hover rail with
-  hidden tabs. Fewer interactions, no "diagonal hover" problem, full-width panels.
-- **Feature card per panel** has a real job: a consultation CTA, a **warranty lookup** (after-sales) and a phone number (about).
-- English names are shown only where they help scanning (brands/products). Group headings get an English eyebrow.
-- Icons only at the top level, using the icons from the sheet (box, bulb, wrench, headset, cap, building, envelope).
-- Mobile: native `<details name>` accordions (exclusive, no JS, accessible), 44 px+ targets, CTA pinned at the bottom.
-- Carousels: no autoplay under `prefers-reduced-motion`; a pause control (WCAG 2.2.2); the CSS progress animation **is**
-  the timer, so the visible progress and the real timer can't drift; RTL swipe/arrow direction.
+1. «خدمات تخصصی» is listed twice under «توانمندی‌ها»; it is rendered once.
+2. «آموزش‌های ویدئویی» appears under two groups; both are kept, as in the sheet.
+3. G28/G29 English typos were fixed ("Hardening", "Network Device Hardening").
+4. «نرم‌افزارها و لایسنس‌ها» has no products yet, so it is shown as "coming soon".
+5. «ارتباط با ما» is a small dropdown. «مشاوره تخصصی» is the primary CTA.
+6. English labels for groups the sheet has only in Persian (after-sales, academy, about) are my translations. Please review them.
 
-## 5. Open items / risks
+## 5. Image sources (official vendor material)
 
-- **Font licence (action needed):** IRANSansX is a commercial font and this GitHub repo is **public**, so the woff2
-  files can be downloaded from the repo. Make the repo private, or keep fonts out of git and inject them at build time.
-- Copy in feature cards, slider texts and panel intros is **draft**. Replace it with Figma/client copy.
-- Product renders come from the old site (low resolution, some reused across sliders). Replace with Figma assets.
-- `isNew` links are proposed slugs. They need real pages + redirects in the Next.js site.
-- Font Awesome CSS includes all icon classes (~120 kB CSS, 30 kB gzip). For production, subset (or use the SVG core
-  with only the used icons).
-- Search is not part of the sheet, so it isn't included. Worth adding for a B2B product catalogue.
+| Product | Source |
+|---|---|
+| FortiGate (400G series) | Fortinet FortiGate 400G datasheet |
+| FortiWeb, FortiManager (410G), FortiAnalyzer (1000G) | Official Fortinet datasheets (fortinet.com) |
+| FortiMail | Older Fortinet datasheet (current datasheets have no hardware photo) |
+| Sophos XGS 6500 | Sophos product render via reseller Avanet (sophos.com blocks automated access) |
+| Synology DS1823xs+ | synology.com |
+| QNAP TS-h1290FX | qnap.com |
+| Kaspersky Endpoint Security for Business | kaspersky.com product emblem |
+
+Vendor marketing images are normally fine for authorised resellers. Confirm Manetco's partner status before launch.
+
+## 6. Open items
+
+- **Font licence:** IRANSansX is commercial and the GitHub repo is public, so the font files can be downloaded. Make the repo private.
+- Slider and card copy is draft. The Figma copy will replace it.
+- `isNew` links are proposed slugs. They need real pages and redirects.
+- Font Awesome ships every icon (~32 kB CSS gzip). Subset it for production.

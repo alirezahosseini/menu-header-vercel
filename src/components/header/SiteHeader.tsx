@@ -194,7 +194,7 @@ export default function SiteHeader() {
                         onPointerEnter={onPlainEnter}
                         className="nav-trigger flex h-full items-center px-3 text-[0.9rem] font-semibold"
                       >
-                        {t(item.label)}
+                        <span className="nav-label">{t(item.label)}</span>
                       </a>
                     </li>
                   );
@@ -231,8 +231,10 @@ export default function SiteHeader() {
                       onClick={() => onTriggerClick(item.id)}
                       className="nav-trigger flex h-full items-center gap-1.5 px-3 text-[0.9rem] font-semibold"
                     >
-                      {t(item.label)}
-                      <Icon name="fa-chevron-down" className="nav-chevron text-[0.55rem] opacity-60" />
+                      <span className="nav-label inline-flex items-center gap-1.5">
+                        {t(item.label)}
+                        <Icon name="fa-chevron-down" className="nav-chevron text-[0.55rem] opacity-60" />
+                      </span>
                     </button>
 
                     {item.type === "products" && <ProductsPanel item={item} open={isOpen} onNavigate={() => close()} />}
