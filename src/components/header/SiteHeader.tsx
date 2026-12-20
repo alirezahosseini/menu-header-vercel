@@ -199,7 +199,7 @@ export default function SiteHeader() {
                         data-top-item
                         onKeyDown={onTopKeyDown}
                         onPointerEnter={onPlainEnter}
-                        className="inline-flex h-10 items-center gap-2 rounded-full bg-okr-50 px-5 text-[0.88rem] font-bold text-storm-10 transition-colors hover:bg-okr-60 active:bg-okr-40"
+                        className="inline-flex h-10 items-center gap-2 rounded-full bg-okr-50 px-5 text-[0.88rem] font-bold text-storm-10 transition-colors hover:bg-okr-40 active:bg-okr-40"
                       >
                         <Icon name={item.icon} className="text-sm" />
                         {t(item.label)}
@@ -238,9 +238,9 @@ export default function SiteHeader() {
                               <a
                                 href={href(l.href)}
                                 onClick={() => close()}
-                                className="dropdown-item flex h-11 items-center gap-3 rounded-xl px-3 text-[0.9rem] hover:bg-storm-95 hover:text-storm-10"
+                                className="dropdown-item flex h-11 items-center gap-3 rounded-xl px-3 text-[0.9rem] hover:bg-storm-90 hover:text-storm-10"
                               >
-                                <span className="grid size-8 place-items-center rounded-lg bg-storm-95 text-[0.8rem] text-storm-40 ring-1 ring-storm-90">
+                                <span className="grid size-8 place-items-center rounded-lg bg-storm-90 text-[0.8rem] text-storm-40 ring-1 ring-storm-90">
                                   <Icon name={l.icon} />
                                 </span>
                                 {t(l.label)}
@@ -264,7 +264,7 @@ export default function SiteHeader() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
               onClick={() => setMobileOpen(true)}
-              className="grid size-10 place-items-center rounded-full border border-storm-90 bg-storm-95 text-lg text-storm-40 transition-colors hover:border-okr-50"
+              className="grid size-10 place-items-center rounded-full border border-storm-90 bg-storm-90 text-lg text-storm-40 transition-colors hover:border-okr-50"
             >
               <Icon name="fa-bars" label={t(ui.openMenu)} />
             </button>

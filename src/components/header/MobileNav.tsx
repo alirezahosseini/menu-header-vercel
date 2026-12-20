@@ -90,10 +90,10 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             {t(menu.find((m) => m.type === "cta")!.label)}
           </a>
           <a href={`tel:${site.phone.tel}`} className="flex h-11 items-center justify-center gap-2 text-sm text-storm-30">
-            <Icon name="fa-phone" className="text-xs text-okr-30" />
+            <Icon name="fa-phone" className="text-xs text-okr-40" />
             <span className="ltr font-bold">{t(site.phone.label)}</span>
           </a>
-          <SocialLinks className="flex-wrap justify-center text-storm-40" linkClassName="hover:bg-storm-95 hover:text-storm-10" />
+          <SocialLinks className="flex-wrap justify-center text-storm-40" linkClassName="hover:bg-storm-90 hover:text-storm-10" />
         </div>
       </div>
     </div>
@@ -106,7 +106,7 @@ function TopItem({ item }: { item: MenuItem }) {
   if (item.type === "link")
     return (
       <li>
-        <a href={href(item.href)} aria-current="page" className="flex min-h-12 items-center rounded-xl px-3 font-bold text-storm-40 hover:bg-storm-95">
+        <a href={href(item.href)} aria-current="page" className="flex min-h-12 items-center rounded-xl px-3 font-bold text-storm-40 hover:bg-storm-90">
           {t(item.label)}
         </a>
       </li>
@@ -114,13 +114,13 @@ function TopItem({ item }: { item: MenuItem }) {
 
   return (
     <li>
-      <details name="mnav" className="acc rounded-xl open:bg-storm-95">
+      <details name="mnav" className="acc rounded-xl open:bg-storm-90">
         <summary className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl px-3 font-bold text-storm-10">
-          <span className="grid size-8 place-items-center rounded-lg bg-storm-10 text-[0.8rem] text-okr-60">
+          <span className="grid size-8 place-items-center rounded-lg bg-storm-10 text-[0.8rem] text-okr-50">
             <Icon name={item.icon} />
           </span>
           <span className="flex-1">{t(item.label)}</span>
-          <Icon name="fa-chevron-down" className="acc-chevron text-xs text-storm-60" />
+          <Icon name="fa-chevron-down" className="acc-chevron text-xs text-storm-50" />
         </summary>
         <div className="px-2 pb-3">
           {item.type === "dropdown" &&
@@ -136,7 +136,7 @@ function TopItem({ item }: { item: MenuItem }) {
                     <summary className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 text-[0.9rem] font-bold text-storm-20 hover:bg-white">
                       <Icon name={c.icon} className="w-4 text-[0.8rem] text-storm-40" />
                       <span className="flex-1">{t(c.title)}</span>
-                      <Icon name="fa-plus" className="acc-chevron text-[0.65rem] text-storm-60" />
+                      <Icon name="fa-plus" className="acc-chevron text-[0.65rem] text-storm-50" />
                     </summary>
                     <ul className="grid gap-1.5 pb-2 pt-1">
                       {[...c.products, ...(c.sections?.flatMap((s) => s.products) ?? [])].map((p) => (
@@ -172,7 +172,7 @@ function TopItem({ item }: { item: MenuItem }) {
 function MProduct({ p }: { p: Product }) {
   const { t, href } = useLang();
   return (
-    <a href={href(p.href)} className="flex items-center gap-3 rounded-xl border border-storm-90 bg-white p-2 pe-3 active:bg-storm-95">
+    <a href={href(p.href)} className="flex items-center gap-3 rounded-xl border border-storm-90 bg-white p-2 pe-3 active:bg-storm-90">
       <span className="product-stage grid h-14 w-20 shrink-0 place-items-center overflow-hidden rounded-lg">
         <ProductImage id={p.image} className="max-h-[80%] w-[85%] object-contain" />
       </span>
@@ -180,7 +180,7 @@ function MProduct({ p }: { p: Product }) {
         <span className="latin block font-extrabold text-storm-10">{p.name}</span>
         <span className="block truncate text-xs text-muted">{t(p.desc)}</span>
       </span>
-      <DirIcon kind="chevron" className="text-[0.6rem] text-storm-60" />
+      <DirIcon kind="chevron" className="text-[0.6rem] text-storm-50" />
     </a>
   );
 }
@@ -192,9 +192,9 @@ function MGroup({ group }: { group: NavGroup }) {
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 text-[0.9rem] font-bold text-storm-20 hover:bg-white">
         <Icon name={group.icon} className="w-4 text-[0.8rem] text-storm-40" />
         <span className="flex-1">{t(group.title)}</span>
-        <Icon name="fa-plus" className="acc-chevron text-[0.65rem] text-storm-60" />
+        <Icon name="fa-plus" className="acc-chevron text-[0.65rem] text-storm-50" />
       </summary>
-      <ul className="mb-2 border-s-2 border-okr-70 ms-5 ps-1">
+      <ul className="mb-2 border-s-2 border-okr-90 ms-5 ps-1">
         {group.items.map((l) => (
           <li key={l.href + l.label.en}>
             <MLink href={href(l.href)} label={t(l.label)} />

@@ -11,7 +11,7 @@ export function FeatureCard({ feature, icon, idPrefix }: { feature: Feature; ico
       <div aria-hidden="true" className="bg-dots pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
       <Icon name={icon} className="pointer-events-none absolute -bottom-8 -end-6 text-[9rem] text-white/[0.04]" />
 
-      <span className="relative inline-flex items-center gap-2 text-xs font-bold text-okr-60">
+      <span className="relative inline-flex items-center gap-2 text-xs font-bold text-okr-50">
         <span className="size-1.5 rounded-full bg-okr-50 shadow-[0_0_10px_var(--color-okr-50)]" />
         {t(feature.eyebrow)}
       </span>
@@ -19,10 +19,10 @@ export function FeatureCard({ feature, icon, idPrefix }: { feature: Feature; ico
 
       {feature.kind === "cta" && (
         <>
-          <p className="relative mt-2 text-sm leading-7 text-storm-70">{t(feature.text)}</p>
+          <p className="relative mt-2 text-sm leading-7 text-storm-90/80">{t(feature.text)}</p>
           <a
             href={href(feature.cta.href)}
-            className="group relative mt-auto inline-flex h-11 items-center justify-center gap-2 self-start rounded-full bg-okr-50 px-5 text-sm font-bold text-storm-10 transition-colors hover:bg-okr-60"
+            className="group relative mt-auto inline-flex h-11 items-center justify-center gap-2 self-start rounded-full bg-okr-50 px-5 text-sm font-bold text-storm-10 transition-colors hover:bg-okr-40"
           >
             {t(feature.cta.label)}
             <DirIcon className="text-xs transition-transform group-hover:translate-x-[-3px] ltr:group-hover:translate-x-[3px]" />
@@ -32,7 +32,7 @@ export function FeatureCard({ feature, icon, idPrefix }: { feature: Feature; ico
 
       {feature.kind === "warranty" && (
         <form action={href(feature.action)} method="get" className="relative mt-auto pt-6">
-          <label htmlFor={`${idPrefix}-serial`} className="mb-2 block text-sm text-storm-70">
+          <label htmlFor={`${idPrefix}-serial`} className="mb-2 block text-sm text-storm-90/80">
             {t(feature.text)}
           </label>
           <div className="flex gap-2">
@@ -44,12 +44,12 @@ export function FeatureCard({ feature, icon, idPrefix }: { feature: Feature; ico
               autoComplete="off"
               spellCheck={false}
               placeholder="FG400GTK2400…"
-              className="latin h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-3 text-sm tracking-wide text-white placeholder:text-storm-60 focus:border-okr-50 focus:outline-none"
+              className="latin h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-3 text-sm tracking-wide text-white placeholder:text-storm-90/70 focus:border-okr-50 focus:outline-none"
             />
             <button
               type="submit"
               aria-label={t(ui.warrantyCheck)}
-              className="grid size-11 shrink-0 place-items-center rounded-xl bg-okr-50 text-storm-10 transition-colors hover:bg-okr-60"
+              className="grid size-11 shrink-0 place-items-center rounded-xl bg-okr-50 text-storm-10 transition-colors hover:bg-okr-40"
             >
               <Icon name="fa-magnifying-glass" />
             </button>
@@ -59,13 +59,13 @@ export function FeatureCard({ feature, icon, idPrefix }: { feature: Feature; ico
 
       {feature.kind === "contact" && (
         <div className="relative mt-auto space-y-3 pt-6">
-          <a href={`tel:${site.phone.tel}`} className="flex items-center gap-3 text-2xl font-bold text-white hover:text-okr-70">
-            <Icon name="fa-phone" className="text-base text-okr-60" />
+          <a href={`tel:${site.phone.tel}`} className="flex items-center gap-3 text-2xl font-bold text-white hover:text-okr-90">
+            <Icon name="fa-phone" className="text-base text-okr-50" />
             <span className="ltr">{t(site.phone.label)}</span>
           </a>
           <a
             href={href(feature.cta.href)}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-okr-50 px-5 text-sm font-bold text-storm-10 transition-colors hover:bg-okr-60"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-okr-50 px-5 text-sm font-bold text-storm-10 transition-colors hover:bg-okr-40"
           >
             {t(feature.cta.label)}
             <DirIcon className="text-xs" />

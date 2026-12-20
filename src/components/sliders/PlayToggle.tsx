@@ -12,7 +12,7 @@ export function PlayToggle({ c, dark = false }: { c: ReturnType<typeof useCarous
       type="button"
       onClick={c.togglePlay}
       className={`grid size-10 place-items-center rounded-full border text-sm transition-colors ${
-        dark ? "border-white/15 text-white hover:bg-white/10" : "border-storm-80 text-storm-30 hover:bg-white"
+        dark ? "border-white/15 text-white hover:bg-white/10" : "border-storm-90 text-storm-30 hover:bg-white"
       }`}
     >
       <Icon name={c.userPaused ? "fa-play" : "fa-pause"} label={t(c.userPaused ? ui.play : ui.pause)} />

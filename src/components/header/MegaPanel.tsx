@@ -33,7 +33,7 @@ export function MegaPanel({ item, open, onNavigate }: { item: Mega; open: boolea
             </div>
             <a
               href={href(item.all.href)}
-              className="group inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-storm-40 transition-colors hover:bg-okr-95"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-storm-40 transition-colors hover:bg-okr-90"
             >
               {t(item.all.label)}
               <DirIcon className="text-xs" />
@@ -58,7 +58,7 @@ function GroupBlock({ group, panelId }: { group: NavGroup; panelId: string }) {
   const id = `${panelId}-${group.title.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const heading = (
     <>
-      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-storm-95 text-[0.8rem] text-storm-40 ring-1 ring-storm-90 transition-colors group-hover/h:bg-okr-50 group-hover/h:text-storm-10 group-hover/h:ring-okr-50">
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-storm-90 text-[0.8rem] text-storm-40 ring-1 ring-storm-90 transition-colors group-hover/h:bg-okr-50 group-hover/h:text-storm-10 group-hover/h:ring-okr-50">
         <Icon name={group.icon} />
       </span>
       <span className="grid">

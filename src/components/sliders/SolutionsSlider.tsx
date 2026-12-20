@@ -19,7 +19,7 @@ export default function SolutionsSlider() {
   const num = (i: number) => (i + 1).toLocaleString(lang === "fa" ? "fa-IR" : "en-US", { minimumIntegerDigits: 2 });
 
   return (
-    <section aria-labelledby="solutions-title" className="bg-storm-95 py-16 lg:py-24">
+    <section aria-labelledby="solutions-title" className="bg-storm-90 py-16 lg:py-24">
       <div className="mx-auto max-w-[1360px] px-4 lg:px-6">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
@@ -59,7 +59,7 @@ export default function SolutionsSlider() {
                       active ? "bg-white shadow-card" : "hover:bg-white/70"
                     }`}
                   >
-                    <span className={`grid size-10 shrink-0 place-items-center rounded-xl transition-colors ${active ? "bg-storm-10 text-okr-60" : "bg-white text-storm-40 ring-1 ring-storm-80"}`}>
+                    <span className={`grid size-10 shrink-0 place-items-center rounded-xl transition-colors ${active ? "bg-storm-10 text-okr-50" : "bg-white text-storm-40 ring-1 ring-storm-90"}`}>
                       <Icon name={s.icon} />
                     </span>
                     <span className="min-w-0">
@@ -100,7 +100,7 @@ export default function SolutionsSlider() {
                             <li key={l.href}>
                               <a
                                 href={href(l.href)}
-                                className="inline-flex min-h-9 items-center rounded-full border border-storm-80 px-3.5 text-sm text-storm-30 transition-colors hover:border-okr-50 hover:bg-okr-95 hover:text-storm-10"
+                                className="inline-flex min-h-9 items-center rounded-full border border-storm-90 px-3.5 text-sm text-storm-30 transition-colors hover:border-okr-50 hover:bg-okr-90 hover:text-storm-10"
                               >
                                 {t(l.label)}
                               </a>
@@ -112,7 +112,7 @@ export default function SolutionsSlider() {
                           className="mt-8 inline-flex h-12 items-center gap-2 self-start rounded-xl bg-storm-10 px-6 font-bold text-white transition-colors hover:bg-storm-20"
                         >
                           {lang === "fa" ? "مشاهده راهکار" : "Explore the solution"}
-                          <DirIcon className="text-sm text-okr-60" />
+                          <DirIcon className="text-sm text-okr-50" />
                         </a>
                       </div>
 
@@ -150,10 +150,10 @@ export default function SolutionsSlider() {
               </p>
               <div className="flex items-center gap-1.5">
                 <PlayToggle c={c} />
-                <button type="button" onClick={c.prev} className="grid size-10 place-items-center rounded-full border border-storm-80 text-sm text-storm-30 hover:bg-white">
+                <button type="button" onClick={c.prev} className="grid size-10 place-items-center rounded-full border border-storm-90 text-sm text-storm-30 hover:bg-white">
                   <DirIcon to="back" kind="chevron" label={t(ui.prev)} />
                 </button>
-                <button type="button" onClick={c.next} className="grid size-10 place-items-center rounded-full border border-storm-80 text-sm text-storm-30 hover:bg-white">
+                <button type="button" onClick={c.next} className="grid size-10 place-items-center rounded-full border border-storm-90 text-sm text-storm-30 hover:bg-white">
                   <DirIcon kind="chevron" label={t(ui.next)} />
                 </button>
               </div>

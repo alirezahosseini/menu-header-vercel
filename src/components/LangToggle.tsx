@@ -20,8 +20,8 @@ export function LangToggle({ variant = "dark" }: { variant?: "dark" | "light" })
       }}
       className={`inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl border px-3 text-[0.8rem] font-bold transition-colors ${
         variant === "dark"
-          ? "border-white/15 text-white hover:border-okr-50 hover:text-okr-70"
-          : "border-storm-80 text-storm-20 hover:border-okr-50 hover:text-storm-40"
+          ? "border-white/15 text-white hover:border-okr-50 hover:text-okr-90"
+          : "border-storm-90 text-storm-20 hover:border-okr-50 hover:text-storm-40"
       }`}
     >
       <i className="fa-solid fa-globe text-[0.75rem] opacity-70" aria-hidden="true" />

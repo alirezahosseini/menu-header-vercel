@@ -38,41 +38,43 @@
 
   /* Designer's Figma palette ("Color Palettes", Manetco-Design 1405/09/28); same names and
      values as the real site's tokens. Okr Yellow = primary (backgrounds and accents only,
-     never text on white), Storm Blue = secondary, Neutral Gray, Error. */
+     never text on white), Storm Blue = secondary, Neutral Gray, Error.
+     Steps marked "est." are estimates, not yet read from Figma: components use only the
+     confirmed steps (okr 99/90/50/40, storm 90/50/40/30/20/10, danger 50). */
   --color-okr-99: #fffef0;
-  --color-okr-95: #fff9d9;
+  --color-okr-95: #fff9d9; /* est. */
   --color-okr-90: #fff6c2;
-  --color-okr-80: #fff099;
-  --color-okr-70: #ffe866;
-  --color-okr-60: #ffdf33;
+  --color-okr-80: #fff099; /* est. */
+  --color-okr-70: #ffe866; /* est. */
+  --color-okr-60: #ffdf33; /* est. */
   --color-okr-50: #ffd400; /* primary */
   --color-okr-40: #d1a000;
-  --color-okr-30: #a67d00;
-  --color-okr-20: #806000;
-  --color-okr-10: #594200;
+  --color-okr-30: #a67d00; /* est. */
+  --color-okr-20: #806000; /* est. */
+  --color-okr-10: #594200; /* est. */
 
-  --color-storm-99: #fcfdfe;
-  --color-storm-95: #f5f8fa;
+  --color-storm-99: #fcfdfe; /* est. */
+  --color-storm-95: #f5f8fa; /* est. */
   --color-storm-90: #eaf0f3;
-  --color-storm-80: #d2dde3;
-  --color-storm-70: #b5c5ce;
-  --color-storm-60: #8fa6b5;
+  --color-storm-80: #d2dde3; /* est. */
+  --color-storm-70: #b5c5ce; /* est. */
+  --color-storm-60: #8fa6b5; /* est. */
   --color-storm-50: #668397;
   --color-storm-40: #3f5f73; /* secondary */
   --color-storm-30: #2d4b5d;
   --color-storm-20: #203a49;
   --color-storm-10: #142631;
-  --color-storm-10: #0b151c;
+  --color-storm-0: #0b151c; /* est. */
 
-  --color-neutral-99: #fafafa;
-  --color-neutral-95: #f2f2f2;
-  --color-neutral-90: #e5e5e5;
-  --color-neutral-50: #909090;
-  --color-neutral-30: #606060;
-  --color-neutral-10: #353535;
+  --color-neutral-99: #fafafa; /* est. */
+  --color-neutral-95: #f2f2f2; /* est. */
+  --color-neutral-90: #e5e5e5; /* est. */
+  --color-neutral-50: #909090; /* est. */
+  --color-neutral-30: #606060; /* est. */
+  --color-neutral-10: #353535; /* est. */
 
   --color-danger-50: #d51d25;
-  --color-muted: var(--color-neutral-30); /* 6.3:1 on white */
+  --color-muted: var(--color-storm-40); /* 6.8:1 on white */
 
   --shadow-panel: 0 32px 64px -24px color-mix(in srgb, var(--color-storm-10) 35%, transparent), 0 2px 8px color-mix(in srgb, var(--color-storm-10) 8%, transparent);
   --shadow-card: 0 1px 2px color-mix(in srgb, var(--color-storm-10) 6%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--color-storm-10) 18%, transparent);
@@ -150,7 +152,7 @@
     z-index: -1;
     padding: 1px;
     border-radius: inherit;
-    background: conic-gradient(from var(--angle), transparent 0 55%, var(--color-okr-50) 70%, var(--color-storm-60) 82%, transparent 92%);
+    background: conic-gradient(from var(--angle), transparent 0 55%, var(--color-okr-50) 70%, var(--color-storm-50) 82%, transparent 92%);
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     animation: angle-spin 6s linear infinite;
     opacity: 0.85;
@@ -259,8 +261,8 @@
   .mega-link {
     @apply flex items-center gap-2 rounded-lg px-3 py-[7px] text-[0.9rem] leading-6 text-storm-20;
     transition: background-color 0.15s ease, color 0.15s ease;
-    & .mega-arrow { @apply text-[0.6rem] text-okr-30; opacity: 0; translate: 4px 0; transition: opacity 0.2s ease, translate 0.2s var(--ease-out-quart); }
-    &:hover, &:focus-visible { @apply bg-storm-95 text-storm-40; }
+    & .mega-arrow { @apply text-[0.6rem] text-okr-40; opacity: 0; translate: 4px 0; transition: opacity 0.2s ease, translate 0.2s var(--ease-out-quart); }
+    &:hover, &:focus-visible { @apply bg-storm-90 text-storm-40; }
     &:hover .mega-arrow, &:focus-visible .mega-arrow { opacity: 1; translate: 0 0; }
   }
   :dir(ltr) .mega-link .mega-arrow { translate: -4px 0; }
@@ -279,7 +281,7 @@
   .social-roll__btn {
     @apply grid size-8 place-items-center rounded-lg bg-okr-50 text-[0.8rem] text-storm-10;
     transition: background-color 0.15s ease, rotate 0.35s var(--ease-out-quart), box-shadow 0.2s ease;
-    &:hover { @apply bg-okr-60; }
+    &:hover { @apply bg-okr-40; }
   }
   .social-roll[data-open="true"] .social-roll__btn {
     rotate: -90deg;
@@ -317,9 +319,9 @@
     transition-delay: calc(var(--i) * 30ms + 60ms);
   }
   .social-roll__link {
-    @apply grid h-8 place-items-center rounded-md whitespace-nowrap text-okr-60;
+    @apply grid h-8 place-items-center rounded-md whitespace-nowrap text-okr-50;
     transition: background-color 0.15s ease, color 0.15s ease;
-    &:hover, &:focus-visible { @apply bg-okr-50/15 text-okr-70; }
+    &:hover, &:focus-visible { @apply bg-okr-50/15 text-okr-90; }
   }
   @media (prefers-reduced-motion: reduce) {
     .social-roll__btn, .social-roll__track, .social-roll__list > li { transition: none !important; }
@@ -344,7 +346,7 @@
   }
   .en-hint--row { position: absolute; inset-inline-start: 0; inset-block-start: calc(100% - 3px); }
   .mega-link:has(.en-hint) { padding-block: 4px 14px; }
-  .en-hint--swap { grid-area: 1 / 1; align-self: center; color: var(--color-storm-70); }
+  .en-hint--swap { grid-area: 1 / 1; align-self: center; color: var(--color-storm-90); }
   .hint-base { transition: opacity 0.2s ease; }
   .mega-link:focus-visible .en-hint,
   .mega-head:focus-visible .en-hint,
@@ -359,7 +361,7 @@
 
   /* ---------------- Product mega menu ---------------- */
   .cat-tab {
-    @apply relative flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start text-storm-80;
+    @apply relative flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start text-storm-90;
     transition: background-color 0.15s ease, color 0.15s ease;
     &:hover { @apply bg-white/5 text-white; }
     &[aria-selected="true"] { @apply bg-white/[0.08] text-white; }
@@ -388,7 +390,7 @@
   .product-grid { container-type: inline-size; }
   .product-card {
     transition: border-color 0.2s ease, box-shadow 0.25s ease, translate 0.25s var(--ease-out-quart), opacity 0.2s ease;
-    &:hover, &:focus-visible { @apply border-storm-80; box-shadow: var(--shadow-card); translate: 0 -2px; }
+    &:hover, &:focus-visible { @apply border-storm-90; box-shadow: var(--shadow-card); translate: 0 -2px; }
     & img { transition: scale 0.4s var(--ease-out-quart); }
     &:hover img { scale: 1.05; }
     & .card-arrow { opacity: 0; transition: opacity 0.2s ease, translate 0.2s var(--ease-out-quart); }
@@ -399,8 +401,8 @@
   /* "media" tile behind product renders: soft studio light */
   .product-stage {
     background:
-      radial-gradient(120% 90% at 50% 100%, color-mix(in oklch, var(--color-storm-80) 70%, white) 0%, transparent 60%),
-      linear-gradient(180deg, var(--color-storm-95), white);
+      radial-gradient(120% 90% at 50% 100%, color-mix(in oklch, var(--color-storm-90) 70%, white) 0%, transparent 60%),
+      linear-gradient(180deg, var(--color-storm-90), white);
   }
 
   /* ---------------- Mobile drawer ---------------- */
@@ -458,7 +460,7 @@
   .hero-glow {
     background:
       radial-gradient(40% 50% at 50% 55%, color-mix(in oklch, var(--color-okr-50) 28%, transparent), transparent 70%),
-      radial-gradient(60% 60% at 60% 40%, color-mix(in oklch, var(--color-storm-60) 18%, transparent), transparent 70%);
+      radial-gradient(60% 60% at 60% 40%, color-mix(in oklch, var(--color-storm-50) 18%, transparent), transparent 70%);
     filter: blur(10px);
   }
   /* Orbit rings on the solutions visual */
