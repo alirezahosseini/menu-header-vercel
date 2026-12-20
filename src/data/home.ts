@@ -19,36 +19,20 @@ export const values = {
   eyebrow: t("ارزش پیشنهادی", "Our value"),
   title: t("همراه مطمئن زیرساخت امن سازمان شما", "A reliable partner for your secure infrastructure"),
   items: [
-    { icon: "fa-certificate", title: t("تأمین اصل با گارانتی معتبر", "Genuine supply with valid warranty"), text: t("تجهیزات و لایسنس‌ها از مسیر رسمی و با گارانتی معتبر تأمین می‌شود.", "Equipment and licences come through official channels with a valid warranty.") },
+    { icon: "fa-certificate", title: t("تامین اصل با گارانتی معتبر", "Genuine supply with valid warranty"), text: t("تجهیزات و لایسنس‌ها از مسیر رسمی و با گارانتی معتبر تامین می‌شود.", "Equipment and licences come through official channels with a valid warranty.") },
     { icon: "fa-user-shield", title: t("تیم فنی متخصص", "Expert technical team"), text: t("مهندسان دارای گواهینامه، از انتخاب تجهیزات تا پیکربندی کنار شما هستند.", "Certified engineers help from product selection to configuration.") },
     { icon: "fa-headset", title: t("پشتیبانی پس از فروش", "After-sales support"), text: t("پشتیبانی فنی، گارانتی و به‌روزرسانی در طول عمر تجهیزات.", "Technical support, warranty and updates for the life of your equipment.") },
     { icon: "fa-truck-fast", title: t("توزیع در سراسر کشور", "Nationwide distribution"), text: t("ارسال و تحویل تجهیزات به سازمان‌ها در شهرهای مختلف کشور.", "Delivery to organisations in cities across the country.") },
   ],
-  /* The sheet leaves two options open: «نقشه تعاملی توزیع ؟» and «تایم لاین ؟» */
-  options: {
-    label: t("گزینه‌های در حال بررسی برای این بخش", "Options under review for this section"),
-    map: { tag: t("گزینه الف", "Option A"), title: t("نقشه تعاملی توزیع", "Interactive distribution map") },
-    timeline: { tag: t("گزینه ب", "Option B"), title: t("تایم لاین", "Timeline") },
-  },
+  /* The sheet left two options open («نقشه تعاملی توزیع ؟» / «تایم لاین ؟»); the map became the
+     hero's value-proposition slide at the client's request, the timeline stays here. */
+  timelineTitle: t("مسیر رشد مانتکو", "How Manetco grew"),
 };
-
-/** Sample distribution points (lon, lat): positions only, not confirmed offices */
-export const mapPoints = [
-  { id: "thr", name: t("تهران", "Tehran"), lon: 51.39, lat: 35.69, kind: t("دفتر مرکزی و انبار", "Head office & warehouse"), hub: true },
-  { id: "mhd", name: t("مشهد", "Mashhad"), lon: 59.6, lat: 36.3, kind: t("نماینده فروش", "Sales partner") },
-  { id: "tbz", name: t("تبریز", "Tabriz"), lon: 46.29, lat: 38.08, kind: t("نماینده فروش", "Sales partner") },
-  { id: "isf", name: t("اصفهان", "Isfahan"), lon: 51.67, lat: 32.65, kind: t("نماینده فروش و پشتیبانی", "Sales & support partner") },
-  { id: "shz", name: t("شیراز", "Shiraz"), lon: 52.53, lat: 29.59, kind: t("نماینده فروش", "Sales partner") },
-  { id: "ahv", name: t("اهواز", "Ahvaz"), lon: 48.67, lat: 31.32, kind: t("پشتیبانی صنایع نفت و گاز", "Oil & gas support") },
-  { id: "bnd", name: t("بندرعباس", "Bandar Abbas"), lon: 56.27, lat: 27.18, kind: t("نماینده فروش", "Sales partner") },
-  { id: "krm", name: t("کرمان", "Kerman"), lon: 57.08, lat: 30.28, kind: t("نماینده فروش", "Sales partner") },
-  { id: "rst", name: t("رشت", "Rasht"), lon: 49.58, lat: 37.28, kind: t("نماینده فروش", "Sales partner") },
-];
 
 /** Sample milestones: years and events are placeholders for the real company history */
 export const timeline = [
-  { year: t("۱۳۸۵", "2006"), title: t("آغاز فعالیت", "Company founded"), text: t("شروع تأمین تجهیزات شبکه برای سازمان‌ها.", "Started supplying network equipment to organisations.") },
-  { year: t("۱۳۹۰", "2011"), title: t("همکاری با برندهای امنیت شبکه", "Network security vendors"), text: t("تأمین فایروال و راهکارهای امنیت شبکه.", "Firewalls and network security solutions.") },
+  { year: t("۱۳۸۵", "2006"), title: t("آغاز فعالیت", "Company founded"), text: t("شروع تامین تجهیزات شبکه برای سازمان‌ها.", "Started supplying network equipment to organisations.") },
+  { year: t("۱۳۹۰", "2011"), title: t("همکاری با برندهای امنیت شبکه", "Network security vendors"), text: t("تامین فایروال و راهکارهای امنیت شبکه.", "Firewalls and network security solutions.") },
   { year: t("۱۳۹۵", "2016"), title: t("ذخیره‌سازی و مدیریت داده", "Storage & data"), text: t("افزودن ذخیره‌سازهای تحت شبکه و راهکارهای پشتیبان‌گیری.", "Added network storage and backup solutions.") },
   { year: t("۱۴۰۰", "2021"), title: t("خدمات تخصصی", "Professional services"), text: t("مشاوره، طراحی، پیاده‌سازی و پشتیبانی فنی.", "Consulting, design, implementation and support.") },
   { year: t("۱۴۰۵", "2026"), title: t("توزیع سراسری", "Nationwide distribution"), text: t("ارسال و پشتیبانی در شهرهای مختلف کشور.", "Delivery and support across the country.") },
@@ -151,7 +135,7 @@ export const problems = {
         },
         {
           text: t("برای توسعه یا راه‌اندازی شبکه جدید به طراحی اصولی نیاز داریم.", "We need a proper design to expand or build a network."),
-          solution: S("طراحی و توسعه زیرساخت شبکه", "Network Infrastructure Design & Deployment", "/solutions/network-infrastructure/design-deployment/", "طراحی، تأمین و راه‌اندازی شبکه متناسب با نیاز امروز و آینده.", "Design, supply and roll out a network sized for today and tomorrow."),
+          solution: S("طراحی و توسعه زیرساخت شبکه", "Network Infrastructure Design & Deployment", "/solutions/network-infrastructure/design-deployment/", "طراحی، تامین و راه‌اندازی شبکه متناسب با نیاز امروز و آینده.", "Design, supply and roll out a network sized for today and tomorrow."),
           products: ["fortigate", "sophos"],
         },
         {
@@ -240,7 +224,7 @@ export const projects = {
   ],
   items: [
     { id: "p1", industry: "banking", icon: "fa-shield-halved", title: t("یکپارچه‌سازی امنیت شعب یک بانک", "Unified security for a bank's branches"), text: t("استقرار فایروال نسل جدید در شعب و مدیریت متمرکز از ستاد.", "Next-generation firewalls in every branch, managed centrally from HQ."), tags: [t("امنیت شبکه", "Network security"), t("فورتی گیت", "FortiGate")] },
-    { id: "p2", industry: "banking", icon: "fa-envelope-circle-check", title: t("امنیت ایمیل یک مؤسسه مالی", "Email security for a financial institution"), text: t("کاهش ایمیل‌های فیشینگ با درگاه امن ایمیل.", "Fewer phishing emails with a secure email gateway."), tags: [t("امنیت ایمیل", "Email security")] },
+    { id: "p2", industry: "banking", icon: "fa-envelope-circle-check", title: t("امنیت ایمیل یک موسسه مالی", "Email security for a financial institution"), text: t("کاهش ایمیل‌های فیشینگ با درگاه امن ایمیل.", "Fewer phishing emails with a secure email gateway."), tags: [t("امنیت ایمیل", "Email security")] },
     { id: "p3", industry: "oil", icon: "fa-database", title: t("ذخیره‌سازی متمرکز یک مجتمع پتروشیمی", "Central storage for a petrochemical plant"), text: t("تجمیع داده‌های واحدها در ذخیره‌ساز تحت شبکه با پشتیبان‌گیری خودکار.", "Plant data consolidated on NAS with automatic backup."), tags: [t("ذخیره‌سازی", "Storage"), t("سینولوژی", "Synology")] },
     { id: "p4", industry: "oil", icon: "fa-network-wired", title: t("بازطراحی شبکه یک شرکت نفتی", "Network redesign for an oil company"), text: t("طراحی و پیاده‌سازی شبکه پایدار برای سایت‌های عملیاتی.", "A stable network designed and built for field sites."), tags: [t("زیرساخت شبکه", "Infrastructure")] },
     { id: "p5", industry: "health", icon: "fa-rotate", title: t("پشتیبان‌گیری و بازیابی یک بیمارستان", "Backup and recovery for a hospital"), text: t("طرح بازیابی پس از بحران برای سامانه‌های درمانی.", "A disaster-recovery plan for clinical systems."), tags: [t("تداوم کسب‌وکار", "Business continuity"), t("کیونپ", "QNAP")] },
@@ -251,14 +235,14 @@ export const projects = {
 /* ---------------- §7 Why Manetco ---------------- */
 export const why = {
   title: t("چرا مانتکو ؟", "Why Manetco?"),
-  text: t("دلایلی که سازمان‌ها برای تأمین و پشتیبانی زیرساخت به ما اعتماد می‌کنند.", "Why organisations trust us to supply and support their infrastructure."),
+  text: t("دلایلی که سازمان‌ها برای تامین و پشتیبانی زیرساخت به ما اعتماد می‌کنند.", "Why organisations trust us to supply and support their infrastructure."),
   cta: t("آشنایی بیشتر با مانتکو", "More about Manetco"),
   statsLabel: t("آمار (اعداد نمونه است)", "Figures (sample numbers)"),
   reasons: [
     { icon: "fa-award", title: t("نمایندگی برندهای معتبر", "Authorised partner of leading vendors"), text: t("همکاری مستقیم با برندهای امنیت شبکه و ذخیره‌سازی.", "Direct partnerships with security and storage vendors.") },
     { icon: "fa-people-group", title: t("مهندسان دارای گواهینامه", "Certified engineers"), text: t("تیم فنی با تجربه اجرای پروژه در صنایع مختلف.", "A technical team with project experience across industries.") },
-    { icon: "fa-route", title: t("یک مسیر از مشاوره تا پشتیبانی", "One path from advice to support"), text: t("مشاوره، تأمین، پیاده‌سازی و پشتیبانی با یک تیم.", "Advice, supply, implementation and support from one team.") },
-    { icon: "fa-box-open", title: t("موجودی و تحویل سریع", "Stock and fast delivery"), text: t("تأمین و ارسال تجهیزات به سراسر کشور.", "Supply and delivery across the country.") },
+    { icon: "fa-route", title: t("یک مسیر از مشاوره تا پشتیبانی", "One path from advice to support"), text: t("مشاوره، تامین، پیاده‌سازی و پشتیبانی با یک تیم.", "Advice, supply, implementation and support from one team.") },
+    { icon: "fa-box-open", title: t("موجودی و تحویل سریع", "Stock and fast delivery"), text: t("تامین و ارسال تجهیزات به سراسر کشور.", "Supply and delivery across the country.") },
   ],
   /* Sample figures: not company facts */
   stats: [

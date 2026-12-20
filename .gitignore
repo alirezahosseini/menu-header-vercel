@@ -3,3 +3,6 @@ dist
 .vercel
 *.log
 .DS_Store
+
+# downloaded map source (scripts/build-maps.mjs fetches it)
+scripts/map-src/

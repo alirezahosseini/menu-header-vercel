@@ -3,7 +3,7 @@ import { useLang } from "../../i18n";
 /**
  * English title revealed under a Persian menu label on hover/focus (desktop panels only).
  * The client asked to see the English names "for one or two menu levels". Never shifts layout:
- * - `row`: sits in the link's own bottom padding, sized to its text
+ * - `row`: a line under the link label, wrapping within the row (reserved, only fades in)
  * - `stack`: a reserved line under a heading
  * - `swap`: cross-fades with the secondary line it shares a slot with (product rail)
  * aria-hidden, so screen readers don't read every item twice. Persian UI only.
