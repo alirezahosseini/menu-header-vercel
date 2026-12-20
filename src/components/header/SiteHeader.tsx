@@ -4,6 +4,7 @@ import { ui, useLang } from "../../i18n";
 import { Icon } from "../Icon";
 import { LangToggle } from "../LangToggle";
 import { Logo } from "../Logo";
+import { SocialLinks, UtilityLinks } from "../SocialLinks";
 import { MegaPanel } from "./MegaPanel";
 import { MobileNav } from "./MobileNav";
 import { ProductsPanel } from "./ProductsPanel";
@@ -138,29 +139,19 @@ export default function SiteHeader() {
 
   return (
     <>
-      {/* ---------- Utility bar (scrolls away) ---------- */}
+      {/* ---------- Utility bar (scrolls away). Follows the designer's Figma header:
+            portal + compare at the start, phone + social/messengers at the end ---------- */}
       <div role="region" aria-label={t(ui.utility)} className="bg-storm-950 text-[0.8rem] text-storm-300">
-        <div className="mx-auto flex h-10 max-w-[1360px] items-center justify-between border-b border-white/[0.06] px-4 lg:px-6">
-          <a href={`tel:${site.phone.tel}`} className="flex items-center gap-2 transition-colors hover:text-white">
-            <Icon name="fa-phone" className="text-[0.7rem] text-brand-500" />
-            <span>{t(ui.callUs)}</span>
-            <span className="ltr font-bold text-white">{t(site.phone.label)}</span>
-          </a>
-          <ul className="flex items-center gap-0.5" aria-label={t(ui.social)}>
-            {site.social.map((s) => (
-              <li key={s.href}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t(s.label)}
-                  className="grid size-8 place-items-center rounded-md transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  <Icon name={s.icon} brand={!s.solid} />
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="mx-auto flex h-10 max-w-[1360px] items-center justify-between gap-4 border-b border-white/[0.06] px-4 lg:px-6">
+          <UtilityLinks linkClassName="hover:text-white" />
+          <div className="flex items-center gap-3">
+            <a href={`tel:${site.phone.tel}`} aria-label={`${t(ui.callUs)} ${t(site.phone.label)}`} className="flex items-center gap-2 transition-colors hover:text-white">
+              <Icon name="fa-phone" className="text-[0.7rem] text-brand-500" />
+              <span className="ltr font-bold text-white">{t(site.phone.label)}</span>
+            </a>
+            <span aria-hidden="true" className="hidden h-4 w-px bg-white/10 md:block" />
+            <SocialLinks className="hidden md:flex" linkClassName="hover:bg-white/10 hover:text-white" />
+          </div>
         </div>
       </div>
 

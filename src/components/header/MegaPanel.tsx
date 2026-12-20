@@ -1,6 +1,7 @@
 import type { MenuItem, NavGroup } from "../../data/menu";
 import { useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
+import { EnHint } from "./EnHint";
 import { FeatureCard } from "./FeatureCard";
 
 type Mega = Extract<MenuItem, { type: "mega" }>;
@@ -60,25 +61,31 @@ function GroupBlock({ group, panelId }: { group: NavGroup; panelId: string }) {
       <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-storm-50 text-[0.8rem] text-storm-500 ring-1 ring-storm-100 transition-colors group-hover/h:bg-brand-500 group-hover/h:text-storm-950 group-hover/h:ring-brand-500">
         <Icon name={group.icon} />
       </span>
-      <span className="text-[0.95rem] font-bold text-storm-900 transition-colors group-hover/h:text-brand-700">{t(group.title)}</span>
+      <span className="grid">
+        <span className="text-[0.95rem] font-bold text-storm-900 transition-colors group-hover/h:text-brand-700">{t(group.title)}</span>
+        <EnHint text={group.title.en} variant="stack" />
+      </span>
     </>
   );
   return (
     <section aria-labelledby={id}>
       <h3 id={id} className="mb-2">
         {group.href ? (
-          <a href={href(group.href)} data-new={group.isNew || undefined} className="group/h flex items-center gap-3 rounded-lg px-1 py-1">
+          <a href={href(group.href)} data-new={group.isNew || undefined} className="mega-head group/h flex items-center gap-3 rounded-lg px-1 py-1">
             {heading}
           </a>
         ) : (
-          <span className="flex items-center gap-3 px-1 py-1">{heading}</span>
+          <span className="mega-head flex items-center gap-3 px-1 py-1">{heading}</span>
         )}
       </h3>
       <ul className="group-list space-y-0.5 border-s border-storm-100 ms-5 ps-2">
         {group.items.map((l) => (
           <li key={l.href + l.label.en}>
             <a href={href(l.href)} data-new={l.isNew || undefined} className="mega-link">
-              <span className="flex-1">{t(l.label)}</span>
+              <span className="relative flex-1">
+                {t(l.label)}
+                <EnHint text={l.label.en} />
+              </span>
               <DirIcon kind="chevron" className="mega-arrow" />
             </a>
           </li>
