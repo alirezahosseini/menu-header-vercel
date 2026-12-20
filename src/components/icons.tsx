@@ -50,6 +50,49 @@ export const TicketIcon = (p: P) => (
   </svg>
 );
 
+export const UserIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="8" r="3.6" />
+    <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" />
+  </svg>
+);
+
+export const CompareIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M7 4v16M17 4v16M3 8h8M13 16h8" />
+  </svg>
+);
+
+/* Social glyphs: simple outline marks in the same stroke style (no brand artwork). */
+export const WhatsAppIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z" />
+    <path d="M9.3 9.2c.3 2.4 2 4.6 5.5 5.6l1-1.2-1.6-.9-.7.7c-1-.5-1.8-1.3-2.3-2.3l.7-.7-.9-1.6Z" strokeWidth={1.3} />
+  </svg>
+);
+
+export const TelegramIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="m20.5 4.5-17 6.6 5.4 2 2 6.4 3-3.6 4.6 3.4Z" />
+    <path d="m8.9 13.1 7.6-5.1-5.6 6.1" />
+  </svg>
+);
+
+export const InstagramIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="4" y="4" width="16" height="16" rx="4.5" />
+    <circle cx="12" cy="12" r="3.6" />
+    <circle cx="16.9" cy="7.1" r="0.6" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const LinkedInIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="4" y="4" width="16" height="16" rx="2.5" />
+    <path d="M8.5 10.5v5.5M8.5 7.9v.1M12 16v-5.5M12 13c0-1.5 1-2.5 2.2-2.5S16 11.3 16 12.8V16" />
+  </svg>
+);
+
 export const ShieldIcon = (p: P) => (
   <svg {...base} {...p}>
     <path d="M12 3 4.5 5.8v5.6c0 4.3 3.2 7.9 7.5 8.6 4.3-.7 7.5-4.3 7.5-8.6V5.8L12 3Z" />

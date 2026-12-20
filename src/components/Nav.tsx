@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type R
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "../utils/cn";
 import { MENUS, groupsOf, search, type L, type Menu, type Plate as PlateT } from "../data/menu";
-import { Arrow, Chevron, CloseIcon, MenuIcon, SearchIcon, TicketIcon } from "./icons";
+import { Arrow, Chevron, CloseIcon, CompareIcon, InstagramIcon, LinkedInIcon, MenuIcon, SearchIcon, TelegramIcon, UserIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./Logo";
 import { animateMenuItems, animateTabSwitch, animateSearchResults } from "../hooks/useAnime";
 
@@ -28,11 +28,14 @@ function Row({
   n,
   animated = true,
   onHover,
+  showEn = false,
 }: {
   l: L;
   n?: number;
   animated?: boolean;
   onHover?: (p: Preview) => void;
+  /** Desktop panels only: reveal the English title on hover/focus */
+  showEn?: boolean;
 }) {
   const show = () => onHover?.({ l, n: n ?? 0 });
   return (
@@ -47,6 +50,10 @@ function Row({
             <Roll text={l.t} />
           </span>
           {l.d && <span className="mm-link__desc">{l.d}</span>}
+          {showEn && l.en && (
+            // Revealed on hover/focus in the row's own padding, so nothing moves; hidden from screen readers to avoid reading every item twice.
+            <span className="mm-en mm-en--row" dir="ltr" aria-hidden="true">{l.en}</span>
+          )}
         </span>
         <Arrow className="mm-link__arrow" />
       </a>
@@ -55,12 +62,17 @@ function Row({
 }
 
 /** Column section header */
-function ColHead({ title, num, count }: { title?: string; num: number; count: number }) {
+function ColHead({ title, en, num, count }: { title?: string; en?: string; num: number; count: number }) {
   if (!title) return null;
   return (
     <div className="mm-colhead">
       <span className="num">{pad(num)}</span>
-      <span className="mm-colhead__title">{title}</span>
+      <span className="mm-colhead__title">
+        {title}
+        {en && (
+          <span className="mm-en" dir="ltr" aria-hidden="true">{en}</span>
+        )}
+      </span>
       <span className="mm-colhead__count num">({pad(count)})</span>
     </div>
   );
@@ -288,10 +300,10 @@ function IndexPanel({ menu, idx, setIdx }: { menu: Menu; idx: number; setIdx: (i
             <div className={cn("mt-6 grid gap-x-10 gap-y-7", tab.cols.length > 1 && "xl:grid-cols-2")}>
               {tab.cols.map((c, ci) => (
                 <div key={ci}>
-                  <ColHead title={c.title} num={ci + 1} count={c.links.length} />
+                  <ColHead title={c.title} en={c.en} num={ci + 1} count={c.links.length} />
                   <ul className="mm-list">
                     {c.links.map((l, li) => (
-                      <Row key={l.t + li} l={l} n={li + 1} onHover={setPreview} />
+                      <Row key={l.t + li} l={l} n={li + 1} onHover={setPreview} showEn />
                     ))}
                   </ul>
                 </div>
@@ -353,10 +365,10 @@ function GridPanel({ menu }: { menu: Menu }) {
         )}>
           {cols.map((c, ci) => (
             <div key={ci}>
-              <ColHead title={c.title} num={ci + 1} count={c.links.length} />
+              <ColHead title={c.title} en={c.en} num={ci + 1} count={c.links.length} />
               <ul className="mm-list">
                 {c.links.map((l, li) => (
-                  <Row key={l.t + li} l={l} n={li + 1} onHover={setPreview} />
+                  <Row key={l.t + li} l={l} n={li + 1} onHover={setPreview} showEn />
                 ))}
               </ul>
             </div>
@@ -457,6 +469,46 @@ function SearchPanel() {
    MAIN HEADER
    ================================================================ */
 
+/* ================================================================
+   SOCIAL + MESSENGER LINKS — order set by the client.
+   Bale, Eitaa, Rubika and Aparat have no icon set: shown as their name.
+   ================================================================ */
+
+type Social = { name: string; href: string; Icon?: (p: { className?: string }) => ReactNode };
+export const SOCIALS: Social[] = [
+  { name: "WhatsApp", href: "#", Icon: WhatsAppIcon },
+  { name: "Telegram", href: "https://t.me/manetco_ir", Icon: TelegramIcon },
+  { name: "بله", href: "#" },
+  { name: "ایتا", href: "#" },
+  { name: "روبیکا", href: "#" },
+  { name: "Instagram", href: "https://instagram.com/manetco.ir", Icon: InstagramIcon },
+  { name: "LinkedIn", href: "https://linkedin.com/company/manetco/", Icon: LinkedInIcon },
+  { name: "آپارات", href: "https://aparat.com/manetco" },
+];
+
+function SocialLinks({ className, linkClassName = "text-cream/55 hover:text-gold" }: { className?: string; linkClassName?: string }) {
+  return (
+    <ul className={cn("items-center gap-3", className)} aria-label="شبکه‌های اجتماعی و پیام‌رسان‌ها">
+      {SOCIALS.map(({ name, href, Icon }) => {
+        const external = href.startsWith("http");
+        return (
+          <li key={name}>
+            <a
+              href={href}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              aria-label={Icon ? name : undefined}
+              title={name}
+              className={cn("inline-flex items-center text-[10.5px] transition-colors", linkClassName)}
+            >
+              {Icon ? <Icon className="h-3.5 w-3.5" /> : name}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function Nav() {
   const reduce = !!useReducedMotion();
   const [open, setOpen] = useState<string | null>(null);
@@ -507,20 +559,26 @@ export default function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50">
-        {/* ── Utility strip ── */}
-        <div className="h-8 bg-chocolate text-cream/50 lg:h-9">
+        {/* ── Utility strip (follows the designer's Figma header) ── */}
+        <div className="h-8 bg-chocolate text-cream/60 lg:h-9">
           <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-5 px-4 lg:px-6">
             <div className="flex items-center gap-5 text-[11px]">
-              <a href="/support/tickets" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream">
-                <TicketIcon className="h-3.5 w-3.5" />
-                ثبت تیکت
+              <a href="/portal/" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream">
+                <UserIcon className="h-3.5 w-3.5" />
+                پرتال مشتری
               </a>
-              <a href="/support/warranty" className="hidden transition-colors hover:text-cream sm:inline">استعلام گارانتی</a>
-              <a href="/downloads" className="hidden transition-colors hover:text-cream md:inline">مرکز دانلود</a>
+              <a href="/compare/" className="hidden items-center gap-1.5 transition-colors hover:text-cream sm:inline-flex">
+                <CompareIcon className="h-3.5 w-3.5" />
+                مقایسه محصولات
+              </a>
             </div>
-            <a href="tel:02178374" className="num text-[11px] tracking-wider text-cream/70 transition-colors hover:text-gold">
-              021 - 78374
-            </a>
+            <div className="flex items-center gap-4">
+              <a href="tel:02178374" dir="ltr" className="text-[11.5px] font-medium tracking-wide text-cream/80 transition-colors hover:text-gold">
+                ۰۲۱-۷۸۳۷۴
+              </a>
+              <span aria-hidden="true" className="hidden h-3 w-px bg-cream/15 lg:block" />
+              <SocialLinks className="hidden lg:flex" />
+            </div>
           </div>
         </div>
 
@@ -804,7 +862,8 @@ function MobileDrawer({ open, onClose, reduce }: { open: boolean; onClose: () =>
                 </a>
               ))}
             </div>
-            <a href="tel:02178374" className="num mt-2 block text-center text-[11.5px] text-taupe">021 - 78374</a>
+            <a href="tel:02178374" dir="ltr" className="mt-2 block text-center text-[11.5px] text-taupe">۰۲۱-۷۸۳۷۴</a>
+            <SocialLinks className="mt-2.5 flex justify-center gap-4" linkClassName="text-mute hover:text-espresso" />
           </div>
         </motion.div>
       )}

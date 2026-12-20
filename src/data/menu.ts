@@ -2,8 +2,9 @@ import imgHero from "../assets/images/hero.jpg";
 import imgSecurity from "../assets/images/plate-security.jpg";
 import imgAcademy from "../assets/images/plate-academy.jpg";
 
-export type L = { t: string; d?: string; h: string };
-export type Col = { title?: string; links: L[] };
+/** en: English title, shown under the Persian on hover inside desktop panels (client Final sheet wording where it matches). */
+export type L = { t: string; en?: string; d?: string; h: string };
+export type Col = { title?: string; en?: string; links: L[] };
 export type Plate = {
   eyebrow: string;
   title: string;
@@ -155,9 +156,10 @@ const products: Menu = {
       cols: [
         {
           title: "لایسنس و اشتراک",
+          en: "Licenses",
           links: [
-            { t: "تمدید لایسنس", d: "FortiGuard، Sophos و Kaspersky", h: "/products/licenses" },
-            { t: "استعلام اصالت لایسنس", d: "بررسی وضعیت و تاریخ انقضا", h: "/support/license-check" },
+            { t: "تمدید لایسنس", en: "License Renewal", d: "FortiGuard، Sophos و Kaspersky", h: "/products/licenses" },
+            { t: "استعلام اصالت لایسنس", en: "License Authenticity Check", d: "بررسی وضعیت و تاریخ انقضا", h: "/support/license-check" },
           ],
         },
       ],
@@ -185,38 +187,41 @@ const solutions: Menu = {
   cols: [
     {
       title: "امنیت شبکه و اطلاعات",
+      en: "Network & Information Security",
       links: [
-        { t: "حفاظت از شبکه سازمانی", h: "/solutions/network-security" },
-        { t: "امنیت برنامه‌های وب", h: "/solutions/web-application-security" },
-        { t: "امنیت ایمیل", h: "/solutions/email-security" },
-        { t: "مدیریت و تحلیل امنیت", h: "/solutions/security-management" },
-        { t: "حفاظت از نقاط پایانی", h: "/solutions/endpoint-protection" },
+        { t: "حفاظت از شبکه سازمانی", en: "Enterprise Network Protection", h: "/solutions/network-security" },
+        { t: "امنیت برنامه‌های وب", en: "Web Application Security", h: "/solutions/web-application-security" },
+        { t: "امنیت ایمیل", en: "Email Security", h: "/solutions/email-security" },
+        { t: "مدیریت و تحلیل امنیت", en: "Security Management & Analytics", h: "/solutions/security-management" },
+        { t: "حفاظت از نقاط پایانی", en: "Endpoint Protection", h: "/solutions/endpoint-protection" },
       ],
     },
     {
       title: "ذخیره‌سازی و مدیریت داده",
+      en: "Data Storage & Management",
       links: [
-        { t: "ذخیره‌سازی متمرکز (NAS)", h: "/solutions/nas" },
-        { t: "ذخیره‌سازی سازمانی", h: "/solutions/enterprise-storage" },
-        { t: "توسعه ظرفیت ذخیره‌سازی", h: "/solutions/storage-expansion" },
-        { t: "مدیریت و دسترسی به داده", h: "/solutions/data-management" },
+        { t: "ذخیره‌سازی متمرکز (NAS)", en: "Centralized Data Storage (NAS)", h: "/solutions/nas" },
+        { t: "ذخیره‌سازی سازمانی", en: "Enterprise Storage", h: "/solutions/enterprise-storage" },
+        { t: "توسعه ظرفیت ذخیره‌سازی", en: "Storage Capacity Expansion", h: "/solutions/storage-expansion" },
+        { t: "مدیریت و دسترسی به داده", en: "Data Management & Access", h: "/solutions/data-management" },
       ],
     },
     {
       title: "حفاظت داده و تداوم کسب‌وکار",
+      en: "Data Protection & Business Continuity",
       links: [
-        { t: "پشتیبان‌گیری از اطلاعات", h: "/solutions/backup" },
-        { t: "بازیابی اطلاعات", h: "/solutions/data-recovery" },
-        { t: "بازیابی پس از بحران (DR)", h: "/solutions/disaster-recovery" },
-        { t: "تداوم خدمات IT", h: "/solutions/business-continuity" },
+        { t: "پشتیبان‌گیری از اطلاعات", en: "Data Backup", h: "/solutions/backup" },
+        { t: "بازیابی اطلاعات", en: "Data Recovery", h: "/solutions/data-recovery" },
+        { t: "بازیابی پس از بحران (DR)", en: "Disaster Recovery", h: "/solutions/disaster-recovery" },
+        { t: "تداوم خدمات IT", en: "IT Service & Business Continuity", h: "/solutions/business-continuity" },
       ],
     },
     {
       title: "زیرساخت شبکه",
+      en: "Network Infrastructure",
       links: [
-        { t: "طراحی و توسعه زیرساخت", h: "/solutions/infrastructure" },
-        { t: "سوئیچینگ و مسیریابی", h: "/solutions/switching-routing" },
-        { t: "بهینه‌سازی عملکرد شبکه", h: "/solutions/network-performance" },
+        { t: "طراحی و توسعه زیرساخت", en: "Network Infrastructure Design & Deployment", h: "/solutions/infrastructure" },
+        { t: "بهینه‌سازی عملکرد شبکه", en: "Network Performance Optimization", h: "/solutions/network-performance" },
       ],
     },
   ],
@@ -246,22 +251,24 @@ const services: Menu = {
   cols: [
     {
       title: "از مشاوره تا راه‌اندازی",
+      en: "From Consulting to Commissioning",
       links: [
-        { t: "مشاوره و نیازسنجی", h: "/services/consulting" },
-        { t: "طراحی معماری شبکه", h: "/services/network-design" },
-        { t: "تأمین تجهیزات", h: "/services/procurement" },
-        { t: "پیاده‌سازی و راه‌اندازی", h: "/services/deployment" },
-        { t: "پیکربندی و بهینه‌سازی", h: "/services/optimization" },
+        { t: "مشاوره و نیازسنجی", en: "Consulting & Needs Assessment", h: "/services/consulting" },
+        { t: "طراحی معماری شبکه", en: "Network Architecture Design", h: "/services/network-design" },
+        { t: "تأمین تجهیزات", en: "Enterprise IT Equipment Supply", h: "/services/procurement" },
+        { t: "پیاده‌سازی و راه‌اندازی", en: "Implementation & Commissioning", h: "/services/deployment" },
+        { t: "پیکربندی و بهینه‌سازی", en: "Configuration & Optimization", h: "/services/optimization" },
       ],
     },
     {
       title: "پشتیبانی و پس از فروش",
+      en: "Support & After-Sales",
       links: [
-        { t: "پشتیبانی فنی و آموزش", h: "/services/support" },
-        { t: "گارانتی و استعلام سریال", h: "/support/warranty" },
-        { t: "مرکز دانلود و فرم‌ور", h: "/downloads" },
-        { t: "ثبت شکایت", h: "/contact/complaint" },
-        { t: "نظرسنجی مشتریان", h: "/contact/feedback" },
+        { t: "پشتیبانی فنی و آموزش", en: "Support & Training", h: "/services/support" },
+        { t: "گارانتی و استعلام سریال", en: "Warranty Status Inquiry", h: "/support/warranty" },
+        { t: "مرکز دانلود و فرم‌ور", en: "Download Center", h: "/downloads" },
+        { t: "ثبت شکایت", en: "Complaints", h: "/contact/complaint" },
+        { t: "نظرسنجی مشتریان", en: "Surveys", h: "/contact/feedback" },
       ],
     },
   ],
@@ -303,10 +310,11 @@ const academy: Menu = {
       cols: [
         {
           title: "پاسخ‌ها و راهنماها",
+          en: "Knowledge Base",
           links: [
-            { t: "راهنماهای فنی", h: "/academy/knowledge-base" },
-            { t: "پرسش‌های متداول", h: "/academy/knowledge-base" },
-            { t: "عیب‌یابی رایج", h: "/academy/knowledge-base" },
+            { t: "راهنماهای فنی", en: "Technical Guides", h: "/academy/knowledge-base" },
+            { t: "پرسش‌های متداول", en: "FAQ", h: "/academy/knowledge-base" },
+            { t: "عیب‌یابی رایج", en: "Troubleshooting", h: "/academy/knowledge-base" },
           ],
         },
       ],
@@ -330,10 +338,11 @@ const academy: Menu = {
       cols: [
         {
           title: "سری آموزشی",
+          en: "Training Videos",
           links: [
-            { t: "آموزش نصب", h: "/academy/videos" },
-            { t: "آموزش پیکربندی", h: "/academy/videos" },
-            { t: "آموزش نگهداری", h: "/academy/videos" },
+            { t: "آموزش نصب", en: "Installation Tutorials", h: "/academy/videos" },
+            { t: "آموزش پیکربندی", en: "Configuration Tutorials", h: "/academy/videos" },
+            { t: "آموزش نگهداری", en: "Maintenance Tutorials", h: "/academy/videos" },
           ],
         },
       ],
@@ -357,10 +366,11 @@ const academy: Menu = {
       cols: [
         {
           title: "مستندات",
+          en: "Learning Resources",
           links: [
-            { t: "راهنمای محصولات", h: "/academy/resources" },
-            { t: "دیتاشیت‌ها", h: "/academy/resources" },
-            { t: "مستندات فنی", h: "/academy/resources" },
+            { t: "راهنمای محصولات", en: "Product Guides", h: "/academy/resources" },
+            { t: "دیتاشیت‌ها", en: "Datasheets", h: "/academy/resources" },
+            { t: "مستندات فنی", en: "Reference Documents", h: "/academy/resources" },
           ],
         },
       ],
@@ -384,10 +394,11 @@ const academy: Menu = {
       cols: [
         {
           title: "مطالعه",
+          en: "Library",
           links: [
-            { t: "مقاله‌های تخصصی", h: "/academy/library" },
-            { t: "بررسی مقایسه‌ای", h: "/academy/library" },
-            { t: "مطالعه بیشتر", h: "/academy/library" },
+            { t: "مقاله‌های تخصصی", en: "Articles", h: "/academy/library" },
+            { t: "بررسی مقایسه‌ای", en: "Comparative Reviews", h: "/academy/library" },
+            { t: "مطالعه بیشتر", en: "Reading Resources", h: "/academy/library" },
           ],
         },
       ],
@@ -411,10 +422,11 @@ const academy: Menu = {
       cols: [
         {
           title: "مجله",
+          en: "Manetco Magazine",
           links: [
-            { t: "آخرین مطالب", h: "/blog" },
-            { t: "تحلیل‌های تخصصی", h: "/blog" },
-            { t: "اخبار فناوری", h: "/blog" },
+            { t: "آخرین مطالب", en: "Latest Posts", h: "/blog" },
+            { t: "تحلیل‌های تخصصی", en: "Expert Analysis", h: "/blog" },
+            { t: "اخبار فناوری", en: "Technology News", h: "/blog" },
           ],
         },
       ],
@@ -455,10 +467,11 @@ const about: Menu = {
       cols: [
         {
           title: "نگاه ما",
+          en: "Brand Story",
           links: [
-            { t: "نگاه و ارزش‌ها", h: "/about" },
-            { t: "مسیر ما", h: "/about" },
-            { t: "داستان مانت", h: "/about" },
+            { t: "نگاه و ارزش‌ها", en: "Vision & Values", h: "/about" },
+            { t: "مسیر ما", en: "Timeline", h: "/about" },
+            { t: "داستان مانت", en: "Company Profile", h: "/about" },
           ],
         },
       ],
@@ -482,10 +495,11 @@ const about: Menu = {
       cols: [
         {
           title: "توانمندی",
+          en: "Capabilities",
           links: [
-            { t: "تخصص‌های فنی", h: "/about/capabilities" },
-            { t: "همکاری با برندها", h: "/about/capabilities" },
-            { t: "اکوسیستم فناوری", h: "/about/capabilities" },
+            { t: "تخصص‌های فنی", en: "Technical Expertise", h: "/about/capabilities" },
+            { t: "همکاری با برندها", en: "Brand Partnerships", h: "/about/capabilities" },
+            { t: "اکوسیستم فناوری", en: "Technology Ecosystem", h: "/about/capabilities" },
           ],
         },
       ],
@@ -509,10 +523,11 @@ const about: Menu = {
       cols: [
         {
           title: "کارنامه",
+          en: "Achievements",
           links: [
-            { t: "گواهی‌ها و افتخارها", h: "/about/achievements" },
-            { t: "نمایندگی‌ها", h: "/about/achievements" },
-            { t: "همکاری‌های ما", h: "/about/achievements" },
+            { t: "گواهی‌ها و افتخارها", en: "Certificates & Awards", h: "/about/achievements" },
+            { t: "نمایندگی‌ها", en: "Authorized Partnerships", h: "/about/achievements" },
+            { t: "همکاری‌های ما", en: "Projects & Experience", h: "/about/achievements" },
           ],
         },
       ],
@@ -536,10 +551,11 @@ const about: Menu = {
       cols: [
         {
           title: "به ما بپیوندید",
+          en: "Careers",
           links: [
-            { t: "فرصت‌های شغلی", h: "/careers" },
-            { t: "ارسال درخواست همکاری", h: "/careers" },
-            { t: "فرهنگ سازمانی", h: "/careers" },
+            { t: "فرصت‌های شغلی", en: "Job Openings", h: "/careers" },
+            { t: "ارسال درخواست همکاری", en: "Apply to Join", h: "/careers" },
+            { t: "فرهنگ سازمانی", en: "Company Culture", h: "/careers" },
           ],
         },
       ],

@@ -464,6 +464,43 @@
   .mm-link:focus-visible .mm-roll > span,
   .mm-link:focus-visible .mm-roll::after { translate: 0 -100%; }
 
+  /* English title on hover/focus (desktop panels). Never moves layout:
+     rows reveal it inside their own bottom padding; headings reserve one line.
+     Absolutely placed from the Persian start edge and sized to its text, so long
+     titles run into the empty gutter instead of being cut off. */
+  .mm-en {
+    position: absolute;
+    inset-inline-start: 0;
+    inline-size: max-content;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 13px;
+    letter-spacing: 0.01em;
+    color: var(--color-mute);
+    white-space: nowrap;
+    opacity: 0;
+    translate: 0 -3px;
+    transition: opacity 0.3s var(--mm-ease, ease), translate 0.3s var(--mm-ease, ease);
+    pointer-events: none;
+  }
+  .mm-link__text { position: relative; }
+  .mm-en--row { inset-block-start: calc(100% + 1px); }
+  .mm-colhead__title:has(.mm-en) {
+    position: relative;
+    padding-block-end: 15px;   /* the reserved English line */
+  }
+  .mm-colhead__title .mm-en { inset-block-end: 0; }
+  .mm-colhead:has(.mm-en) { align-items: baseline; }
+  .mm-link:focus-visible .mm-en { opacity: 1; translate: 0 0; }
+  @media (hover: hover) {
+    .mm-link:hover .mm-en,
+    .mm-colhead:hover .mm-en { opacity: 1; translate: 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mm-en { translate: none; transition: opacity 0.15s linear; }
+  }
+
   .mm-colhead__count {
     margin-inline-start: auto;
     font-size: 10px;
