@@ -1,7 +1,7 @@
 import { timeline, values } from "../../data/home";
 import { useLang } from "../../i18n";
 import { Icon } from "../Icon";
-import { SampleTag, SectionHead, container } from "./Section";
+import { SectionHead, container } from "./Section";
 
 /** Home Page sheet §2: Value Proposition. 4 value cards and the timeline («تایم لاین ؟»).
  *  The other open option («نقشه تعاملی توزیع ؟») is now the hero's first slide. */
@@ -35,14 +35,13 @@ export default function ValueSection() {
   );
 }
 
-/* ---------- Company timeline (sample years) ---------- */
+/* ---------- Company timeline ---------- */
 function Timeline() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg font-extrabold text-storm-10">{t(values.timelineTitle)}</h3>
-        <SampleTag />
       </div>
       <ol className="relative mt-6 grid gap-6 md:grid-cols-5 md:gap-4">
         <span aria-hidden="true" className="absolute inset-y-0 start-[9px] w-0.5 bg-storm-90 md:inset-x-0 md:top-[9px] md:bottom-auto md:h-0.5 md:w-auto" />
@@ -60,9 +59,6 @@ function Timeline() {
           </li>
         ))}
       </ol>
-      <p className="mt-6 text-xs text-storm-40">
-        {lang === "fa" ? "سال‌ها و رویدادها نمونه است و با تاریخچه واقعی شرکت جایگزین می‌شود." : "Years and events are samples, to be replaced with the real company history."}
-      </p>
     </div>
   );
 }

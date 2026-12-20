@@ -72,7 +72,6 @@ export default function ProductsSection() {
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm text-storm-40">
           <p role="status">{t(catalog.count(digits(shown.length, lang)))}</p>
-          <p>{t(catalog.note)}</p>
         </div>
 
         {shown.length > 0 ? (

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { why } from "../../data/home";
 import { useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
-import { SampleTag, SectionHead, btn, container, digits } from "./Section";
+import { SectionHead, btn, container, digits } from "./Section";
 
 /** Counts up once when scrolled into view; static with prefers-reduced-motion. */
 function Counter({ value, suffix }: { value: number; suffix: string }) {
@@ -44,7 +44,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
-/** Home Page sheet §7: «چرا مانتکو ؟» reasons, a stats row (sample numbers) and brands. */
+/** Home Page sheet §7: «چرا مانتکو ؟» reasons, a stats row and brands. */
 export default function WhySection() {
   const { t, href, lang } = useLang();
   return (
@@ -76,7 +76,6 @@ export default function WhySection() {
           <div aria-hidden="true" className="absolute -top-24 end-0 size-72 rounded-full bg-okr-50/10 blur-3xl" />
           <div className="relative flex items-center justify-between gap-3">
             <h3 className="text-sm font-bold text-storm-90/80">{t(why.statsLabel)}</h3>
-            <SampleTag dark />
           </div>
           <dl className="relative mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
             {why.stats.map((s) => (
