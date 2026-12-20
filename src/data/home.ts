@@ -24,26 +24,10 @@ export const values = {
     { icon: "fa-headset", title: t("پشتیبانی پس از فروش", "After-sales support"), text: t("پشتیبانی فنی، گارانتی و به‌روزرسانی در طول عمر تجهیزات.", "Technical support, warranty and updates for the life of your equipment.") },
     { icon: "fa-truck-fast", title: t("توزیع در سراسر کشور", "Nationwide distribution"), text: t("ارسال و تحویل تجهیزات به سازمان‌ها در شهرهای مختلف کشور.", "Delivery to organisations in cities across the country.") },
   ],
-  /* The sheet leaves two options open: «نقشه تعاملی توزیع ؟» and «تایم لاین ؟» */
-  options: {
-    label: t("گزینه‌های در حال بررسی برای این بخش", "Options under review for this section"),
-    map: { tag: t("گزینه الف", "Option A"), title: t("نقشه تعاملی توزیع", "Interactive distribution map") },
-    timeline: { tag: t("گزینه ب", "Option B"), title: t("تایم لاین", "Timeline") },
-  },
+  /* The sheet left two options open («نقشه تعاملی توزیع ؟» / «تایم لاین ؟»); the map became the
+     hero's value-proposition slide at the client's request, the timeline stays here. */
+  timelineTitle: t("مسیر رشد مانتکو", "How Manetco grew"),
 };
-
-/** Sample distribution points (lon, lat): positions only, not confirmed offices */
-export const mapPoints = [
-  { id: "thr", name: t("تهران", "Tehran"), lon: 51.39, lat: 35.69, kind: t("دفتر مرکزی و انبار", "Head office & warehouse"), hub: true },
-  { id: "mhd", name: t("مشهد", "Mashhad"), lon: 59.6, lat: 36.3, kind: t("نماینده فروش", "Sales partner") },
-  { id: "tbz", name: t("تبریز", "Tabriz"), lon: 46.29, lat: 38.08, kind: t("نماینده فروش", "Sales partner") },
-  { id: "isf", name: t("اصفهان", "Isfahan"), lon: 51.67, lat: 32.65, kind: t("نماینده فروش و پشتیبانی", "Sales & support partner") },
-  { id: "shz", name: t("شیراز", "Shiraz"), lon: 52.53, lat: 29.59, kind: t("نماینده فروش", "Sales partner") },
-  { id: "ahv", name: t("اهواز", "Ahvaz"), lon: 48.67, lat: 31.32, kind: t("پشتیبانی صنایع نفت و گاز", "Oil & gas support") },
-  { id: "bnd", name: t("بندرعباس", "Bandar Abbas"), lon: 56.27, lat: 27.18, kind: t("نماینده فروش", "Sales partner") },
-  { id: "krm", name: t("کرمان", "Kerman"), lon: 57.08, lat: 30.28, kind: t("نماینده فروش", "Sales partner") },
-  { id: "rst", name: t("رشت", "Rasht"), lon: 49.58, lat: 37.28, kind: t("نماینده فروش", "Sales partner") },
-];
 
 /** Sample milestones: years and events are placeholders for the real company history */
 export const timeline = [

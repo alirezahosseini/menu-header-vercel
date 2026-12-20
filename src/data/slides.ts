@@ -18,11 +18,32 @@ export type HeroSlide = {
   secondary?: Cta;
   image?: { src: string; alt: T };
   steps?: { icon: string; label: T }[];
+  /** value-proposition slide: animated brand origin → Iran map (components/sliders/BrandMap) */
+  map?: boolean;
+  /** autoplay time for this slide, ms (default: the slider interval) */
+  duration?: number;
 };
 
-/* Home Page sheet: «Slider 1 of 3». Slide 1 follows the designer's Figma hero; Figma marks the
-   slider copy as decorative, so all three are placeholders for the final copy. */
+/* Home Page sheet: «Slider 1 of 3», plus the client's value-proposition map slide in front.
+   The Figma hero is slide 2; Figma marks the slider copy as decorative, so the copy of slides 2–4
+   is a placeholder for the final text. */
 export const heroSlides: HeroSlide[] = [
+  {
+    /* Client (Manetco): "the interactive map is really a value proposition": brands imported
+       from their home countries, then distributed across Iran from Tehran and Fars. */
+    id: "brands",
+    eyebrow: t("تأمین‌کننده اصلی برندهای سبد مانتکو", "Main supplier of the brands in Manetco's portfolio"),
+    title: t("از مبدأ برند تا سراسر ایران", "From the brand's home country to all of Iran"),
+    subtitle: t("واردات از مبدأ، توزیع از تهران و شیراز", "Imported at source, distributed from Tehran and Shiraz"),
+    text: t(
+      "برندهای سبد مانتکو از کشور سازنده تأمین و از دفتر مرکزی تهران و مرکز جنوب در شیراز به سازمان‌ها در سراسر کشور می‌رسند.",
+      "The brands in Manetco's portfolio are sourced from their home countries and reach organisations across the country from our Tehran head office and our southern base in Shiraz.",
+    ),
+    primary: { label: t("مشاهده برندها", "View brands"), href: "/brands/" },
+    secondary: { label: t("درخواست مشاوره", "Request a consultation"), href: "/consulting/", consult: true },
+    map: true,
+    duration: 16000,
+  },
   {
     id: "security",
     eyebrow: t("امنیت . اعتماد . مشتری‌مداری", "Security · Trust · Customer focus"),

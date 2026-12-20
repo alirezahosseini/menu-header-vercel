@@ -19,9 +19,15 @@ import {
  *   pause button (WCAG 2.2.2). The explicit pause is sticky.
  * - No autoplay at all with `prefers-reduced-motion: reduce`.
  * - Direction-aware: in RTL ArrowLeft / swipe-right go to the NEXT slide, mirrored in LTR.
+ * - `durations[i]` overrides the interval per slide (e.g. a slide with its own animation), and
+ *   `restart()` starts the current slide's timer again.
  */
-export function useCarousel(count: number, { interval = 6500, dir = "rtl" as "rtl" | "ltr" } = {}) {
+export function useCarousel(
+  count: number,
+  { interval = 6500, dir = "rtl" as "rtl" | "ltr", durations = [] as (number | undefined)[] } = {},
+) {
   const [index, setIndex] = useState(0);
+  const [run, setRun] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
@@ -53,7 +59,7 @@ export function useCarousel(count: number, { interval = 6500, dir = "rtl" as "rt
   const rootProps = {
     "data-autoplay": autoplay ? "on" : "off",
     "data-paused": paused ? "" : undefined,
-    style: { "--carousel-interval": `${interval}ms` } as CSSProperties,
+    style: { "--carousel-interval": `${durations[index] ?? interval}ms` } as CSSProperties,
     onPointerEnter: (e: PointerEvent) => {
       if (e.pointerType === "mouse") setHover(true);
     },
@@ -112,6 +118,9 @@ export function useCarousel(count: number, { interval = 6500, dir = "rtl" as "rt
     playing,
     userPaused,
     togglePlay: () => setUserPaused((p) => !p),
+    /** restart the current slide's timer (use `run` as the progress element's key) */
+    restart: () => setRun((r) => r + 1),
+    run,
     rootProps,
     swipeProps,
     /** spread on the active progress-fill element */

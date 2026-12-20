@@ -546,3 +546,41 @@
 @media (prefers-reduced-motion: reduce) {
   .consult-dialog[open], .consult-dialog[open]::backdrop { animation: none; }
 }
+
+/* ---------------- Hero: brand origin → Iran map (BrandMap.tsx) ---------------- */
+@layer components {
+  .brand-map {
+    --bm-scene: 1.1s;
+    & .bm-scene { transition: opacity var(--bm-scene) ease, scale var(--bm-scene) var(--ease-out-quart), visibility 0s linear var(--bm-scene); }
+    & .bm-zoom { transition: scale 1.3s cubic-bezier(0.6, 0, 0.3, 1), opacity 1s ease; transform-box: view-box; }
+    & .bm-iran { opacity: 0; scale: 0.9; visibility: hidden; }
+    &[data-scene="2"] {
+      & .bm-world { opacity: 0; visibility: hidden; }
+      & .bm-zoom { scale: 4.5; }
+      & .bm-iran { opacity: 1; scale: 1; visibility: visible; transition-delay: 0.25s, 0.25s, 0s; }
+    }
+
+    /* scene 1: arcs draw in, dots fly along them */
+    & .bm-arc { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    &[data-drawn] .bm-arc { stroke-dashoffset: 0; }
+    & .bm-dot { opacity: 0; }
+    & .is-flying .bm-dot, & .is-flying.bm-dot { opacity: 1; }
+    & .bm-country { transition: fill 0.2s ease; }
+    & .bm-country.is-on { fill: var(--color-storm-50); }
+
+    /* scene 2: distribution lines fan out from the hubs, capitals light up, then the total */
+    & .bm-line { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; opacity: 0.85; transition: stroke-dashoffset 0.9s ease-out; }
+    & .bm-cap { opacity: 0; transition: opacity 0.3s ease; }
+    & .bm-total { opacity: 0; translate: 0 8px; pointer-events: none; transition: opacity 0.5s ease, translate 0.6s var(--ease-out-quart); }
+    &[data-scene="2"][data-drawn] {
+      & .bm-line { stroke-dashoffset: 0; }
+      & .bm-cap { opacity: 1; }
+    }
+    &[data-scene="2"][data-drawn] .bm-total { opacity: 1; translate: 0 0; }
+
+    & .bm-chip--below { top: 12px; left: 0; translate: -50% 0; }
+    & .bm-chip--above { bottom: 12px; left: 0; translate: -50% 0; }
+    & .bm-chip--start { right: 12px; top: 0; translate: 0 -50%; }
+    & .bm-chip--end { left: 12px; top: 0; translate: 0 -50%; }
+  }
+}

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { heroSlides } from "../../data/slides";
 import { useCarousel } from "../../hooks/useCarousel";
 import { ui, useLang } from "../../i18n";
@@ -5,11 +6,14 @@ import { DirIcon, Icon } from "../Icon";
 import { ProductImage } from "../ProductImage";
 import { PlayToggle } from "./PlayToggle";
 
-/** Home Page sheet §1: hero slider, 3 slides (security, storage, services). Dots + arrows,
+/* the map (and its geometry) loads after the hero copy has painted */
+const BrandMap = lazy(() => import("./BrandMap"));
+
+/** Home Page sheet §1: hero slider: brand map (value proposition), security, storage, services. Dots + arrows,
  *  autoplay that pauses on hover/focus and is off with prefers-reduced-motion. */
 export default function HeroSlider() {
   const { t, href, dir, lang } = useLang();
-  const c = useCarousel(heroSlides.length, { interval: 7000, dir });
+  const c = useCarousel(heroSlides.length, { interval: 7000, dir, durations: heroSlides.map((s) => s.duration) });
   const n = heroSlides.length;
   const num = (i: number) => (i + 1).toLocaleString(lang === "fa" ? "fa-IR" : "en-US", { minimumIntegerDigits: 2 });
 
@@ -76,8 +80,12 @@ export default function HeroSlider() {
                 </div>
               </div>
 
-              <div className={`slide-media relative ${s.image ? "order-first lg:order-none" : "hidden lg:block"}`}>
-                {s.image ? (
+              <div className={`slide-media relative ${s.map ? "" : s.image ? "order-first lg:order-none" : "hidden lg:block"}`}>
+                {s.map ? (
+                  <Suspense fallback={<div className="aspect-[7/5] w-full rounded-3xl border border-white/[0.07] bg-storm-10/50" />}>
+                    <BrandMap active={active} onReplay={c.restart} />
+                  </Suspense>
+                ) : s.image ? (
                   <div className="relative grid h-40 place-items-center sm:h-56 lg:aspect-[16/11] lg:h-auto">
                     <div aria-hidden="true" className="hero-glow absolute inset-[6%]" />
                     {/* "floor" reflection line */}
@@ -85,7 +93,7 @@ export default function HeroSlider() {
                     <ProductImage
                       id={s.image.src}
                       alt={t(s.image.alt)}
-                      eager={i === 0}
+                      eager={i === heroSlides.findIndex((x) => x.image)}
                       className="relative max-h-[78%] w-[92%] object-contain drop-shadow-[0_40px_50px_rgb(0_0_0/0.55)]"
                     />
                   </div>
@@ -127,7 +135,7 @@ export default function HeroSlider() {
                     className="group grid h-11 place-items-center px-1"
                   >
                     <span className={`block h-2 overflow-hidden rounded-full transition-[width,background-color] duration-300 ${active ? "w-10 bg-white/20" : "w-2 bg-white/35 group-hover:bg-white/60"}`}>
-                      {active && <span className="progress-fill block h-full rounded-full bg-okr-50" onAnimationEnd={c.onProgressEnd} />}
+                      {active && <span key={c.run} className="progress-fill block h-full rounded-full bg-okr-50" onAnimationEnd={c.onProgressEnd} />}
                     </span>
                   </button>
                 </li>
