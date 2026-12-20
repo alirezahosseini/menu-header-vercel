@@ -82,8 +82,8 @@ function GroupBlock({ group, panelId }: { group: NavGroup; panelId: string }) {
         {group.items.map((l) => (
           <li key={l.href + l.label.en}>
             <a href={href(l.href)} data-new={l.isNew || undefined} className="mega-link">
-              <span className="relative flex-1">
-                {t(l.label)}
+              <span className="min-w-0 flex-1">
+                <span className="block">{t(l.label)}</span>
                 <EnHint text={l.label.en} />
               </span>
               <DirIcon kind="chevron" className="mega-arrow" />

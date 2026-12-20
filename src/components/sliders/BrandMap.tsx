@@ -243,7 +243,7 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
                       onMouseLeave={() => setTip((x) => (x === p.id ? null : x))}
                       onFocus={() => setTip(p.id)}
                       onBlur={() => setTip((x) => (x === p.id ? null : x))}
-                      className="bm-pin absolute grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
+                      className="bm-pin absolute left-0 top-0 grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
                     >
                       <span className="sr-only">
                         {p.brands.map((b) => b.name).join("، ")}: {t(p.country)}
@@ -306,7 +306,7 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
                       onMouseLeave={() => setTip((x) => (x === h.id ? null : x))}
                       onFocus={() => setTip(h.id)}
                       onBlur={() => setTip((x) => (x === h.id ? null : x))}
-                      className="absolute grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
+                      className="absolute left-0 top-0 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
                     >
                       <span className="sr-only">
                         {t(h.city)}: {t(h.role)}
