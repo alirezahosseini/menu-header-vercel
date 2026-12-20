@@ -46,11 +46,11 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
         if ((e.target as HTMLElement).closest("a")) onNavigate();
       }}
     >
-      <div className="panel-card mx-auto grid max-h-[calc(100dvh-120px)] max-w-[1312px] grid-cols-[300px_minmax(0,1fr)] overflow-y-auto overscroll-contain rounded-3xl bg-white text-storm-800 shadow-panel ring-1 ring-white/10">
+      <div className="panel-card mx-auto grid max-h-[calc(100dvh-120px)] max-w-[1312px] grid-cols-[300px_minmax(0,1fr)] overflow-y-auto overscroll-contain rounded-3xl bg-white text-storm-20 shadow-panel ring-1 ring-white/10">
         {/* ---------- Category rail ---------- */}
-        <div className="relative flex flex-col overflow-hidden bg-storm-900 px-4 pb-5 pt-6 text-white">
+        <div className="relative flex flex-col overflow-hidden bg-storm-20 px-4 pb-5 pt-6 text-white on-dark">
           <div aria-hidden="true" className="bg-tech-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(120%_80%_at_0%_0%,black,transparent_70%)]" />
-          <p className="relative mb-3 px-3 text-xs font-bold text-storm-400">{t(item.intro)}</p>
+          <p className="relative mb-3 px-3 text-xs font-bold text-storm-60">{t(item.intro)}</p>
 
           <div role="tablist" aria-orientation="vertical" aria-label={t(item.label)} className="relative space-y-1" onKeyDown={onTabKey}>
             {tabs.map((c) => {
@@ -72,19 +72,19 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
                   onFocus={() => setActive(c.id)}
                   className="cat-tab"
                 >
-                  <span className="cat-icon grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-[0.85rem] text-brand-400 transition-colors">
+                  <span className="cat-icon grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-[0.85rem] text-okr-60 transition-colors">
                     <Icon name={c.icon} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[0.9rem] font-bold leading-6">{t(c.title)}</span>
                     <span className="grid">
-                      <span className="hint-base block text-xs text-storm-400 [grid-area:1/1]">
+                      <span className="hint-base block text-xs text-storm-60 [grid-area:1/1]">
                         {count(c).toLocaleString(lang === "fa" ? "fa-IR" : "en-US")} {lang === "en" && count(c) === 1 ? "product" : t(ui.products)}
                       </span>
                       <EnHint text={c.title.en} variant="swap" />
                     </span>
                   </span>
-                  <DirIcon kind="chevron" className={`text-[0.6rem] transition-opacity ${selected ? "opacity-100 text-brand-400" : "opacity-0"}`} />
+                  <DirIcon kind="chevron" className={`text-[0.6rem] transition-opacity ${selected ? "opacity-100 text-okr-60" : "opacity-0"}`} />
                 </button>
               );
             })}
@@ -96,17 +96,17 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
               {links.map((c) => (
                 <li key={c.id}>
                   <a href={href(c.href)} data-new={c.isNew || undefined} className="cat-tab">
-                    <span className="cat-icon grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-[0.85rem] text-storm-300">
+                    <span className="cat-icon grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-[0.85rem] text-storm-70">
                       <Icon name={c.icon} />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[0.9rem] font-bold leading-6">{t(c.title)}</span>
                       <span className="grid">
-                        <span className="hint-base block text-xs text-storm-400 [grid-area:1/1]">{t(ui.comingSoon)}</span>
+                        <span className="hint-base block text-xs text-storm-60 [grid-area:1/1]">{t(ui.comingSoon)}</span>
                         <EnHint text={c.title.en} variant="swap" />
                       </span>
                     </span>
-                    <DirIcon className="text-[0.65rem] text-storm-400" />
+                    <DirIcon className="text-[0.65rem] text-storm-60" />
                   </a>
                 </li>
               ))}
@@ -116,11 +116,11 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
           {/* Sizing-advice spotlight, kept in the rail so products get the full width */}
           {item.feature.kind === "cta" && (
             <div className="glow-border relative mt-auto rounded-2xl bg-white/[0.04] p-4">
-              <p className="text-xs font-bold text-brand-400">{t(item.feature.eyebrow)}</p>
+              <p className="text-xs font-bold text-okr-60">{t(item.feature.eyebrow)}</p>
               <p className="mt-1.5 text-[0.9rem] font-bold leading-7">{t(item.feature.title)}</p>
               <a
                 href={href(item.feature.cta.href)}
-                className="mt-3 inline-flex h-10 items-center gap-2 rounded-xl bg-brand-500 px-4 text-[0.82rem] font-bold text-storm-950 transition-colors hover:bg-brand-400"
+                className="mt-3 inline-flex h-10 items-center gap-2 rounded-xl bg-okr-50 px-4 text-[0.82rem] font-bold text-storm-10 transition-colors hover:bg-okr-60"
               >
                 {t(item.feature.cta.label)}
                 <DirIcon className="text-[0.7rem]" />
@@ -131,7 +131,7 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
           <div className="relative pt-3">
             <a
               href={href(item.all.href)}
-              className="group flex h-11 items-center justify-between rounded-xl border border-white/15 px-4 text-sm font-bold text-white transition-colors hover:border-brand-500 hover:text-brand-300"
+              className="group flex h-11 items-center justify-between rounded-xl border border-white/15 px-4 text-sm font-bold text-white transition-colors hover:border-okr-50 hover:text-okr-70"
             >
               {t(item.all.label)}
               <DirIcon className="text-xs" />
@@ -150,12 +150,12 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
           >
             <div className="mb-5 flex items-end justify-between gap-6">
               <div>
-                <h2 className="text-[1.15rem] font-extrabold text-storm-900">{t(cat.title)}</h2>
+                <h2 className="text-[1.15rem] font-extrabold text-storm-10">{t(cat.title)}</h2>
                 <p className="mt-1 max-w-xl text-sm leading-6 text-muted">{t(cat.summary)}</p>
               </div>
               <a
                 href={href(cat.href)}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-brand-700 transition-colors hover:bg-brand-50"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-storm-40 transition-colors hover:bg-okr-95"
               >
                 {t(ui.viewCategory)}
                 <DirIcon className="text-xs" />
@@ -175,7 +175,7 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
                 {cat.sections.map((s) => (
                   <section key={s.title.en} aria-label={t(s.title)}>
                     <h3 className="mb-2 flex items-center gap-2 text-xs font-bold text-muted">
-                      <span className="h-px w-4 bg-storm-200" />
+                      <span className="h-px w-4 bg-storm-80" />
                       {t(s.title)}
                     </h3>
                     <ul className="product-grid grid gap-3">
@@ -194,14 +194,14 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
           </div>
 
           {/* Value strip: why buy through Manetco (same in every category, pinned to the bottom) */}
-          <ul className="mt-auto grid grid-cols-3 gap-3 border-t border-storm-100 pt-5">
+          <ul className="mt-auto grid grid-cols-3 gap-3 border-t border-storm-90 pt-5">
             {VALUE.map((v) => (
               <li key={v.icon} className="flex items-center gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-[0.8rem] text-brand-700">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-okr-95 text-[0.8rem] text-storm-40">
                   <Icon name={v.icon} />
                 </span>
                 <span className="text-[0.82rem] leading-6">
-                  <span className="block font-bold text-storm-900">{t(v.title)}</span>
+                  <span className="block font-bold text-storm-10">{t(v.title)}</span>
                   <span className="block text-muted">{t(v.text)}</span>
                 </span>
               </li>
@@ -236,7 +236,7 @@ function RelatedSolutions({ catId }: { catId: string }) {
   return (
     <div className="mt-6">
       <h3 className="mb-3 flex items-center gap-2 text-xs font-bold text-muted">
-        <span className="h-px w-4 bg-storm-200" />
+        <span className="h-px w-4 bg-storm-80" />
         {lang === "fa" ? "راهکارهای مرتبط" : "Related solutions"}
       </h3>
       <ul className="flex flex-wrap gap-2">
@@ -244,9 +244,9 @@ function RelatedSolutions({ catId }: { catId: string }) {
           <li key={l.href}>
             <a
               href={href(l.href)}
-              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-storm-200 px-3.5 text-[0.82rem] text-storm-700 transition-colors hover:border-brand-500 hover:bg-brand-50 hover:text-storm-900"
+              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-storm-80 px-3.5 text-[0.82rem] text-storm-30 transition-colors hover:border-okr-50 hover:bg-okr-95 hover:text-storm-10"
             >
-              <Icon name="fa-lightbulb" className="text-[0.7rem] text-brand-600" />
+              <Icon name="fa-lightbulb" className="text-[0.7rem] text-okr-30" />
               {t(l.label)}
             </a>
           </li>
@@ -267,7 +267,7 @@ function ProductCard({ p, layout = "stack", size = "md" }: { p: Product; layout?
     <a
       href={href(p.href)}
       data-new={p.isNew || undefined}
-      className={`product-card group flex h-full flex-col overflow-hidden rounded-2xl border border-storm-100 bg-white ${row ? "@xs:flex-row @xs:items-stretch" : ""}`}
+      className={`product-card group flex h-full flex-col overflow-hidden rounded-2xl border border-storm-90 bg-white ${row ? "@xs:flex-row @xs:items-stretch" : ""}`}
     >
       <span
         className={`product-stage relative grid shrink-0 place-items-center overflow-hidden ${
@@ -275,13 +275,13 @@ function ProductCard({ p, layout = "stack", size = "md" }: { p: Product; layout?
         }`}
       >
         <ProductImage id={p.image} className="max-h-[78%] w-[86%] object-contain drop-shadow-[0_10px_12px_rgb(13_23_29/0.18)]" />
-        <span className="card-arrow absolute end-3 top-3 grid size-7 place-items-center rounded-full bg-brand-500 text-[0.6rem] text-storm-950">
+        <span className="card-arrow absolute end-3 top-3 grid size-7 place-items-center rounded-full bg-okr-50 text-[0.6rem] text-storm-10">
           <DirIcon />
         </span>
       </span>
       <span className="flex flex-1 p-4 @xs:self-center">
         <span className="min-w-0">
-          <span className={`latin block font-extrabold text-storm-900 ${size === "sm" ? "text-base" : "text-[1.05rem]"}`}>{p.name}</span>
+          <span className={`latin block font-extrabold text-storm-10 ${size === "sm" ? "text-base" : "text-[1.05rem]"}`}>{p.name}</span>
           <span className="mt-1 block text-[0.82rem] leading-6 text-muted">{t(p.desc)}</span>
         </span>
       </span>

@@ -130,7 +130,7 @@ export function UtilityLinks({ className = "", linkClassName = "" }: { className
       {site.utility.map((u) => (
         <li key={u.href}>
           <a href={href(u.href)} className={`inline-flex items-center gap-1.5 transition-colors ${linkClassName}`}>
-            <Icon name={u.icon} className="text-[0.7rem] text-brand-500" />
+            <Icon name={u.icon} className="text-[0.7rem] text-okr-50" />
             {t(u.label)}
           </a>
         </li>

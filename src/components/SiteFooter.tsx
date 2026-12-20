@@ -6,11 +6,11 @@ import { SocialLinks, UtilityLinks } from "./SocialLinks";
 export default function SiteFooter() {
   const { t } = useLang();
   return (
-    <footer className="bg-storm-950 text-storm-300">
+    <footer className="on-dark bg-storm-20 text-storm-90">
       <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm lg:px-6">
         <p>{t(ui.footer)}</p>
         <a href={`tel:${site.phone.tel}`} className="inline-flex items-center gap-2 hover:text-white">
-          <Icon name="fa-phone" className="text-xs text-brand-500" />
+          <Icon name="fa-phone" className="text-xs text-okr-50" />
           <span className="ltr font-bold">{t(site.phone.label)}</span>
         </a>
       </div>

@@ -10,7 +10,7 @@ function Page() {
     <>
       <a
         href="#main"
-        className="sr-only z-[100] rounded-lg bg-brand-500 px-4 py-2 font-bold text-storm-950 focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+        className="sr-only z-[100] rounded-lg bg-okr-50 px-4 py-2 font-bold text-storm-10 focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
       >
         {t(ui.skip)}
       </a>
