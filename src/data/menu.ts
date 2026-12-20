@@ -95,7 +95,7 @@ const P = {
   },
   fortianalyzer: {
     id: "fortianalyzer", name: "FortiAnalyzer", vendor: "Fortinet", href: URL.fortianalyzer, image: "fortianalyzer",
-    desc: t("تحلیل و ثبت رویدادهای امنیتی", "Security analytics & logging"),
+    desc: t("تحلیل و ثبت رویدادهای امنیتی", "Security Analytics & Logging"),
   },
   kaspersky: {
     id: "kaspersky", name: "Kaspersky", vendor: "Kaspersky", href: URL.kaspersky, image: "kaspersky",
@@ -173,7 +173,7 @@ export const menu: MenuItem[] = [
     label: t("محصولات", "Products"),
     icon: "fa-box-open",
     intro: t("تجهیزات امنیت شبکه و ذخیره‌سازی از برندهای معتبر", "Security and storage from leading vendors"),
-    all: { label: t("همه محصولات", "All products"), href: "/products/" },
+    all: { label: t("همه محصولات", "All Products"), href: "/products/" },
     categories: productCategories,
     feature: {
       kind: "cta",
@@ -210,7 +210,7 @@ export const menu: MenuItem[] = [
         ],
       },
       {
-        title: t("ذخیره‌سازی و مدیریت داده", "Data Storage & Management"),
+        title: t("ذخیره‌سازی و مدیریت داده", "Storage & Data Management"),
         icon: "fa-database",
         href: "/solutions/data-storage/",
         isNew: true,
@@ -241,7 +241,7 @@ export const menu: MenuItem[] = [
         href: "/solutions/network-infrastructure/",
         isNew: true,
         items: [
-          L("طراحی و توسعه زیرساخت شبکه", "Infrastructure Design & Deployment", "/solutions/network-infrastructure/design-deployment/"),
+          L("طراحی و توسعه زیرساخت شبکه", "Network Infrastructure Design & Deployment", "/solutions/network-infrastructure/design-deployment/"),
           L("بهینه‌سازی عملکرد شبکه", "Network Performance Optimization", "/solutions/network-infrastructure/performance-optimization/"),
         ],
       },
@@ -337,7 +337,7 @@ export const menu: MenuItem[] = [
           L("بهینه‌سازی عملکرد", "Performance Optimization", "/services/configuration/performance/"),
           L("تنظیم و بهینه‌سازی سیستم‌ها", "System Tuning", "/services/configuration/system-tuning/"),
           L("مقاوم سازی فایروال", "Firewall Hardening", "/services/configuration/firewall-hardening/"),
-          L("مقاوم سازی تجهیزات شبکه", "Network Device Hardening", "/services/configuration/network-hardening/"),
+          L("مقاوم سازی تجهیزات شبکه", "Network Equipment Hardening", "/services/configuration/network-hardening/"),
         ],
       },
       {
@@ -379,8 +379,8 @@ export const menu: MenuItem[] = [
         icon: "fa-certificate",
         href: URL.guarantee,
         items: [
-          L("شرایط و ضوابط گارانتی", "Warranty Terms & Conditions", URL.guarantee, false),
-          L("استعلام وضعیت گارانتی", "Warranty Status Check", "/guarantee/status/"),
+          L("شرایط و ضوابط گارانتی", "Warranty Terms", URL.guarantee, false),
+          L("استعلام وضعیت گارانتی", "Warranty Status Inquiry", "/guarantee/status/"),
           L("ثبت درخواست خدمات گارانتی", "Warranty Service Request", "/guarantee/request/"),
         ],
       },
@@ -391,8 +391,8 @@ export const menu: MenuItem[] = [
         isNew: true,
         items: [
           L("فریمور", "Firmware", "/downloads/firmware/"),
-          L("نرم‌افزارها و ابزارهای کاربردی", "Software & Utilities", "/downloads/software-tools/"),
-          L("مستندات و راهنماها", "Documentation & Guides", "/downloads/documents/"),
+          L("نرم‌افزارها و ابزارهای کاربردی", "Software & Tools", "/downloads/software-tools/"),
+          L("مستندات و راهنماها", "Documents & Guides", "/downloads/documents/"),
         ],
       },
       {
@@ -409,7 +409,7 @@ export const menu: MenuItem[] = [
         icon: "fa-comment-dots",
         href: URL.complaints,
         items: [
-          L("ثبت شکایت جدید", "Submit a Complaint", URL.complaints, false),
+          L("ثبت شکایت جدید", "New Complaint", URL.complaints, false),
           L("پیگیری شکایت", "Track a Complaint", "/complaints/track/"),
         ],
       },
@@ -417,7 +417,7 @@ export const menu: MenuItem[] = [
     feature: {
       kind: "warranty",
       eyebrow: t("دسترسی سریع", "Quick access"),
-      title: t("استعلام وضعیت گارانتی", "Check warranty status"),
+      title: t("استعلام وضعیت گارانتی", "Warranty Status Inquiry"),
       text: t("شماره سریال دستگاه", "Device serial number"),
       action: "/guarantee/status/",
     },
@@ -438,7 +438,7 @@ export const menu: MenuItem[] = [
         href: "/academy/knowledge-base/",
         isNew: true,
         items: [
-          L("مقالات تخصصی", "Technical Articles", URL.blog, false),
+          L("مقالات تخصصی", "Articles", URL.blog, false),
           L("راهنماهای فنی", "Technical Guides", "/academy/knowledge-base/guides/"),
           L("پرسش‌های متداول (FAQ)", "FAQ", "/academy/knowledge-base/faq/"),
         ],
@@ -449,9 +449,9 @@ export const menu: MenuItem[] = [
         href: "/academy/library/",
         isNew: true,
         items: [
-          L("کتاب‌های تخصصی", "Technical Books", "/academy/library/books/"),
-          L("مقالات و مستندات مرجع", "Reference Papers & Documents", "/academy/library/references/"),
-          L("منابع مطالعاتی", "Study Resources", "/academy/library/resources/"),
+          L("کتاب‌های تخصصی", "Books", "/academy/library/books/"),
+          L("مقالات و مستندات مرجع", "Reference Documents", "/academy/library/references/"),
+          L("منابع مطالعاتی", "Reading Resources", "/academy/library/resources/"),
         ],
       },
       {
@@ -461,9 +461,9 @@ export const menu: MenuItem[] = [
         isNew: true,
         items: [
           L("آموزش‌های امنیت شبکه", "Network Security Training", "/academy/courses/network-security/"),
-          L("آموزش ذخیره‌سازی و مدیریت داده", "Storage & Data Training", "/academy/courses/storage/"),
+          L("آموزش ذخیره‌سازی و مدیریت داده", "Storage & Data Management Training", "/academy/courses/storage/"),
           L("آموزش زیرساخت شبکه", "Network Infrastructure Training", "/academy/courses/network-infrastructure/"),
-          L("آموزش‌های ویدئویی", "Video Courses", "/academy/courses/video/"),
+          L("آموزش‌های ویدئویی", "Video Tutorials", "/academy/courses/video/"),
         ],
       },
       {
@@ -500,22 +500,22 @@ export const menu: MenuItem[] = [
     all: { label: t("درباره ماهان شبکه جنوب", "About Manetco"), href: URL.about },
     groups: [
       {
-        title: t("داستان برند", "Our Story"),
+        title: t("داستان برند", "Brand Story"),
         icon: "fa-flag",
         href: URL.about,
         items: [
-          L("معرفی شرکت", "Company Overview", URL.about, false),
+          L("معرفی شرکت", "Company Profile", URL.about, false),
           L("تایم لاین", "Timeline", "/about-us/timeline/"),
         ],
       },
       {
-        title: t("توانمندی‌ها و تخصص‌ها", "Capabilities & Expertise"),
+        title: t("توانمندی‌ها و تخصص‌ها", "Capabilities"),
         icon: "fa-microchip",
         href: "/about-us/capabilities/",
         isNew: true,
         items: [
           L("امنیت شبکه و اطلاعات", "Network & Information Security", "/about-us/capabilities/network-security/"),
-          L("ذخیره‌سازی و مدیریت داده", "Data Storage & Management", "/about-us/capabilities/data-storage/"),
+          L("ذخیره‌سازی و مدیریت داده", "Storage & Data Management", "/about-us/capabilities/data-storage/"),
           L("زیرساخت شبکه", "Network Infrastructure", "/about-us/capabilities/network-infrastructure/"),
           L("خدمات تخصصی", "Professional Services", "/about-us/capabilities/services/"),
         ],
@@ -526,7 +526,7 @@ export const menu: MenuItem[] = [
         href: "/about-us/achievements/",
         isNew: true,
         items: [
-          L("گواهینامه‌ها و تأییدیه‌ها", "Certifications", "/about-us/achievements/certificates/"),
+          L("گواهینامه‌ها و تأییدیه‌ها", "Certificates", "/about-us/achievements/certificates/"),
           L("افتخارات و جوایز", "Honors & Awards", "/about-us/achievements/awards/"),
         ],
       },
@@ -538,7 +538,7 @@ export const menu: MenuItem[] = [
         items: [
           L("پروژه‌های امنیت شبکه", "Network Security Projects", "/about-us/projects/network-security/"),
           L("پروژه‌های ذخیره‌سازی", "Storage Projects", "/about-us/projects/storage/"),
-          L("پروژه‌های زیرساخت شبکه", "Infrastructure Projects", "/about-us/projects/network-infrastructure/"),
+          L("پروژه‌های زیرساخت شبکه", "Network Infrastructure Projects", "/about-us/projects/network-infrastructure/"),
         ],
       },
     ],
@@ -546,7 +546,7 @@ export const menu: MenuItem[] = [
       kind: "contact",
       eyebrow: t("در تماس باشیم", "Get in touch"),
       title: t("با کارشناسان ما صحبت کنید", "Talk to our specialists"),
-      cta: { label: t("فرم تماس با ما", "Contact form"), href: URL.contact },
+      cta: { label: t("فرم تماس با ما", "Contact Form"), href: URL.contact },
     },
   },
 
@@ -568,11 +568,21 @@ export const menu: MenuItem[] = [
 export const site = {
   name: t("ماهان شبکه جنوب", "Manetco"),
   phone: { label: t("۰۲۱-۷۸۳۷۴", "+98 21 78374"), tel: "+982178374" },
-  /* Social links taken from the live contact page */
+  /* Top-bar links (designer's Figma header, right side) */
+  utility: [
+    { label: t("پرتال مشتری", "Customer Portal"), icon: "fa-user", href: "/portal/" },
+    { label: t("مقایسه محصولات", "Compare Products"), icon: "fa-code-compare", href: "/compare/" },
+  ],
+  /* Social + messenger links, in the client's order. Bale, Eitaa, Rubika and Aparat have no
+     Font Awesome icon: shown as their name. "#" = address not known yet. */
   social: [
+    { label: t("واتس‌اپ", "WhatsApp"), icon: "fa-whatsapp", href: "#" },
+    { label: t("تلگرام", "Telegram"), icon: "fa-telegram", href: "https://t.me/manetco_ir" },
+    { label: t("بله", "Bale"), href: "#" },
+    { label: t("ایتا", "Eitaa"), href: "#" },
+    { label: t("روبیکا", "Rubika"), href: "#" },
     { label: t("اینستاگرام", "Instagram"), icon: "fa-instagram", href: "https://instagram.com/manetco.ir" },
     { label: t("لینکدین", "LinkedIn"), icon: "fa-linkedin-in", href: "https://linkedin.com/company/manetco/" },
-    { label: t("تلگرام", "Telegram"), icon: "fa-telegram", href: "https://t.me/manetco_ir" },
-    { label: t("آپارات", "Aparat"), icon: "fa-circle-play", solid: true, href: "https://www.aparat.com/manetco" },
-  ],
+    { label: t("آپارات", "Aparat"), href: "https://www.aparat.com/manetco" },
+  ] as { label: T; icon?: string; href: string }[],
 };

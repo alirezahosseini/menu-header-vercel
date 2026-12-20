@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { menu, site, type MenuItem, type NavGroup, type Product } from "../../data/menu";
 import { ui, useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
+import { SocialLinks } from "../SocialLinks";
 import { LangToggle } from "../LangToggle";
 import { Logo } from "../Logo";
 import { ProductImage } from "../ProductImage";
@@ -92,6 +93,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             <Icon name="fa-phone" className="text-xs text-brand-600" />
             <span className="ltr font-bold">{t(site.phone.label)}</span>
           </a>
+          <SocialLinks className="flex-wrap justify-center text-storm-500" linkClassName="hover:bg-storm-50 hover:text-storm-900" />
         </div>
       </div>
     </div>

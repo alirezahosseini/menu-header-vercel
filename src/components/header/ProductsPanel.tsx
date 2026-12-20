@@ -4,6 +4,7 @@ import { menu } from "../../data/menu";
 import { ui, useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
 import { ProductImage } from "../ProductImage";
+import { EnHint } from "./EnHint";
 
 type Products = Extract<MenuItem, { type: "products" }>;
 
@@ -76,8 +77,11 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[0.9rem] font-bold leading-6">{t(c.title)}</span>
-                    <span className="block text-xs text-storm-400">
-                      {count(c).toLocaleString(lang === "fa" ? "fa-IR" : "en-US")} {lang === "en" && count(c) === 1 ? "product" : t(ui.products)}
+                    <span className="grid">
+                      <span className="hint-base block text-xs text-storm-400 [grid-area:1/1]">
+                        {count(c).toLocaleString(lang === "fa" ? "fa-IR" : "en-US")} {lang === "en" && count(c) === 1 ? "product" : t(ui.products)}
+                      </span>
+                      <EnHint text={c.title.en} variant="swap" />
                     </span>
                   </span>
                   <DirIcon kind="chevron" className={`text-[0.6rem] transition-opacity ${selected ? "opacity-100 text-brand-400" : "opacity-0"}`} />
@@ -97,7 +101,10 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[0.9rem] font-bold leading-6">{t(c.title)}</span>
-                      <span className="block text-xs text-storm-400">{t(ui.comingSoon)}</span>
+                      <span className="grid">
+                        <span className="hint-base block text-xs text-storm-400 [grid-area:1/1]">{t(ui.comingSoon)}</span>
+                        <EnHint text={c.title.en} variant="swap" />
+                      </span>
                     </span>
                     <DirIcon className="text-[0.65rem] text-storm-400" />
                   </a>

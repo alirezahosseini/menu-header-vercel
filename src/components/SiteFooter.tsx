@@ -1,6 +1,7 @@
 import { site } from "../data/menu";
 import { ui, useLang } from "../i18n";
 import { Icon } from "./Icon";
+import { SocialLinks, UtilityLinks } from "./SocialLinks";
 
 export default function SiteFooter() {
   const { t } = useLang();
@@ -12,6 +13,11 @@ export default function SiteFooter() {
           <Icon name="fa-phone" className="text-xs text-brand-500" />
           <span className="ltr font-bold">{t(site.phone.label)}</span>
         </a>
+      </div>
+      {/* Repeats the top bar while the client decides between top bar and footer */}
+      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] px-4 py-4 text-[0.8rem] lg:px-6">
+        <UtilityLinks linkClassName="hover:text-white" />
+        <SocialLinks className="flex-wrap" linkClassName="hover:bg-white/10 hover:text-white" />
       </div>
     </footer>
   );
