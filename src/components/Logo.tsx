@@ -1,8 +1,8 @@
-/** Manetco lockup (ماهان شبکه / MANETCO) on the brand-orange tile. */
+/** Manetco lockup (ماهان شبکه / MANETCO) on the Okr Yellow tile. */
 export function Logo({ size = "md" }: { size?: "md" | "sm" }) {
   const h = size === "md" ? "h-12 px-4" : "h-11 px-3.5";
   return (
-    <span className={`flex ${h} items-center rounded-2xl rounded-es-[26px] bg-brand-500 shadow-[inset_0_-2px_0_rgb(0_0_0/0.1)]`}>
+    <span className={`flex ${h} items-center rounded-2xl rounded-es-[26px] bg-okr-50 shadow-[inset_0_-2px_0_rgb(0_0_0/0.1)]`}>
       <img
         src="/images/manetco-logo-ink.png"
         alt=""

@@ -24,16 +24,16 @@ export function MegaPanel({ item, open, onNavigate }: { item: Mega; open: boolea
         if ((e.target as HTMLElement).closest("a")) onNavigate();
       }}
     >
-      <div className="panel-card mx-auto grid max-h-[calc(100dvh-120px)] max-w-[1312px] grid-cols-[minmax(0,1fr)_300px] gap-10 overflow-y-auto overscroll-contain rounded-3xl bg-white p-7 text-storm-800 shadow-panel ring-1 ring-white/10">
+      <div className="panel-card mx-auto grid max-h-[calc(100dvh-120px)] max-w-[1312px] grid-cols-[minmax(0,1fr)_300px] gap-10 overflow-y-auto overscroll-contain rounded-3xl bg-white p-7 text-storm-20 shadow-panel ring-1 ring-white/10">
         <div>
-          <div className="mb-6 flex items-end justify-between gap-6 border-b border-storm-100 pb-5">
+          <div className="mb-6 flex items-end justify-between gap-6 border-b border-storm-90 pb-5">
             <div>
-              <h2 className="text-[1.15rem] font-extrabold text-storm-900">{t(item.label)}</h2>
+              <h2 className="text-[1.15rem] font-extrabold text-storm-10">{t(item.label)}</h2>
               <p className="mt-1 text-sm text-muted">{t(item.intro)}</p>
             </div>
             <a
               href={href(item.all.href)}
-              className="group inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-brand-700 transition-colors hover:bg-brand-50"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-storm-40 transition-colors hover:bg-okr-90"
             >
               {t(item.all.label)}
               <DirIcon className="text-xs" />
@@ -58,11 +58,11 @@ function GroupBlock({ group, panelId }: { group: NavGroup; panelId: string }) {
   const id = `${panelId}-${group.title.en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const heading = (
     <>
-      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-storm-50 text-[0.8rem] text-storm-500 ring-1 ring-storm-100 transition-colors group-hover/h:bg-brand-500 group-hover/h:text-storm-950 group-hover/h:ring-brand-500">
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-storm-90 text-[0.8rem] text-storm-40 ring-1 ring-storm-90 transition-colors group-hover/h:bg-okr-50 group-hover/h:text-storm-10 group-hover/h:ring-okr-50">
         <Icon name={group.icon} />
       </span>
       <span className="grid">
-        <span className="text-[0.95rem] font-bold text-storm-900 transition-colors group-hover/h:text-brand-700">{t(group.title)}</span>
+        <span className="text-[0.95rem] font-bold text-storm-30 transition-colors group-hover/h:text-storm-40">{t(group.title)}</span>
         <EnHint text={group.title.en} variant="stack" />
       </span>
     </>
@@ -78,7 +78,7 @@ function GroupBlock({ group, panelId }: { group: NavGroup; panelId: string }) {
           <span className="mega-head flex items-center gap-3 px-1 py-1">{heading}</span>
         )}
       </h3>
-      <ul className="group-list space-y-0.5 border-s border-storm-100 ms-5 ps-2">
+      <ul className="group-list space-y-0.5 border-s border-storm-90 ms-5 ps-2">
         {group.items.map((l) => (
           <li key={l.href + l.label.en}>
             <a href={href(l.href)} data-new={l.isNew || undefined} className="mega-link">

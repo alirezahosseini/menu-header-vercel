@@ -16,7 +16,7 @@ export default function HeroSlider() {
     <section
       aria-roledescription="carousel"
       aria-label={lang === "fa" ? "معرفی محصولات و خدمات" : "Featured products and services"}
-      className="relative isolate overflow-hidden bg-storm-950 text-white"
+      className="on-dark relative isolate overflow-hidden bg-storm-10 text-white"
       {...c.rootProps}
     >
       <h1 className="sr-only">
@@ -27,9 +27,9 @@ export default function HeroSlider() {
 
       {/* Background layers: data-centre photo, tech grid, brand glows */}
       <img src="/images/hero-datacenter.webp" alt="" width={1370} height={1148} fetchPriority="high" className="absolute inset-0 -z-30 h-full w-full object-cover opacity-30" />
-      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-linear-to-l from-storm-950 via-storm-950/90 to-storm-950/50 ltr:bg-linear-to-r" />
+      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-linear-to-l from-storm-10 via-storm-10/90 to-storm-10/50 ltr:bg-linear-to-r" />
       <div aria-hidden="true" className="bg-tech-grid absolute inset-0 -z-10 [mask-image:radial-gradient(80%_70%_at_70%_40%,black,transparent)]" />
-      <div aria-hidden="true" className="absolute -top-40 end-[-10%] -z-10 size-[640px] rounded-full bg-brand-500/10 blur-3xl" />
+      <div aria-hidden="true" className="absolute -top-40 end-[-10%] -z-10 size-[640px] rounded-full bg-okr-50/10 blur-3xl" />
 
       <div className="mx-auto grid max-w-[1360px] px-4 lg:px-6" aria-live={c.playing ? "off" : "polite"} {...c.swipeProps}>
         {heroSlides.map((s, i) => {
@@ -45,33 +45,34 @@ export default function HeroSlider() {
               className="slide col-start-1 row-start-1 grid items-center gap-8 pb-40 pt-12 sm:pb-36 lg:min-h-[620px] lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pb-32 lg:pt-14"
             >
               <div className="slide-copy max-w-xl">
-                <span className="inline-flex h-8 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 text-xs font-bold text-storm-200 backdrop-blur">
+                <span className="inline-flex h-8 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 text-xs font-bold text-storm-90 backdrop-blur">
                   <span className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-500 opacity-60" />
-                    <span className="relative inline-flex size-2 rounded-full bg-brand-500" />
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-okr-50 opacity-60" />
+                    <span className="relative inline-flex size-2 rounded-full bg-okr-50" />
                   </span>
                   <span className={/[A-Za-z]/.test(t(s.eyebrow)) ? "latin" : ""}>{t(s.eyebrow)}</span>
                 </span>
                 <h2 className="mt-5 text-[1.85rem] font-extrabold leading-[1.45] sm:text-4xl sm:leading-[1.4] lg:text-[2.85rem] lg:leading-[1.3]">
                   {t(s.title)}
                 </h2>
-                <p className="mt-4 text-base leading-8 text-storm-300 lg:text-[1.05rem] lg:leading-9">{t(s.text)}</p>
+                <span aria-hidden="true" className="mt-5 block h-1 w-16 rounded-full bg-okr-50" />
+                <p className="mt-4 text-base leading-8 text-storm-90/80 lg:text-[1.05rem] lg:leading-9">{t(s.text)}</p>
                 {s.points.length > 0 && (
-                  <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-storm-200">
+                  <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-storm-90">
                     {s.points.map((p) => (
                       <li key={p.en} className="flex items-center gap-2">
-                        <Icon name="fa-circle-check" className="text-brand-500" />
+                        <Icon name="fa-circle-check" className="text-okr-50" />
                         {t(p)}
                       </li>
                     ))}
                   </ul>
                 )}
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a href={href(s.primary.href)} className="group inline-flex h-12 items-center gap-2 rounded-xl bg-brand-500 px-6 font-bold text-storm-950 transition-colors hover:bg-brand-400">
+                  <a href={href(s.primary.href)} className="group inline-flex h-12 items-center gap-2 rounded-full bg-okr-50 px-6 font-bold text-storm-10 transition-colors hover:bg-okr-40">
                     {t(s.primary.label)}
                     <DirIcon className="text-sm" />
                   </a>
-                  <a href={href(s.secondary.href)} className="inline-flex h-12 items-center rounded-xl border border-white/20 px-6 font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5">
+                  <a href={href(s.secondary.href)} className="inline-flex h-12 items-center rounded-full border border-white/20 px-6 font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5">
                     {t(s.secondary.label)}
                   </a>
                 </div>
@@ -93,12 +94,12 @@ export default function HeroSlider() {
                 ) : (
                   <ol className="grid grid-cols-2 gap-3">
                     {s.steps?.map((st, k) => (
-                      <li key={st.label.en} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-sm transition-colors hover:border-brand-500/40">
-                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-400 ring-1 ring-brand-500/25">
+                      <li key={st.label.en} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-sm transition-colors hover:border-okr-50/40">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-okr-50/10 text-okr-50 ring-1 ring-okr-50/25">
                           <Icon name={st.icon} />
                         </span>
                         <span>
-                          <span className="block text-xs font-bold text-storm-400">{num(k)}</span>
+                          <span className="block text-xs font-bold text-storm-90/70">{num(k)}</span>
                           <span className="block text-[0.95rem] font-semibold leading-7">{t(st.label)}</span>
                         </span>
                       </li>
@@ -112,7 +113,7 @@ export default function HeroSlider() {
       </div>
 
       {/* Controls: titled progress tabs + pause + prev/next */}
-      <div className="absolute inset-x-0 bottom-0 border-t border-white/[0.06] bg-storm-950/40 backdrop-blur-sm">
+      <div className="absolute inset-x-0 bottom-0 border-t border-white/[0.06] bg-storm-10/40 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1360px] items-center gap-4 px-4 py-4 lg:px-6">
           <ul className="grid flex-1 grid-cols-4 gap-2 sm:gap-5">
             {heroSlides.map((s, i) => {
@@ -127,12 +128,12 @@ export default function HeroSlider() {
                     data-active-dot={active || undefined}
                     className="group flex min-h-11 w-full flex-col justify-center gap-2 text-start"
                   >
-                    <span className={`hidden items-baseline gap-2 truncate text-[0.8rem] font-semibold transition-colors sm:flex ${active ? "text-white" : "text-storm-400 group-hover:text-white"}`}>
-                      <span className={active ? "text-brand-400" : ""}>{num(i)}</span>
+                    <span className={`hidden items-baseline gap-2 truncate text-[0.8rem] font-semibold transition-colors sm:flex ${active ? "text-white" : "text-storm-90/70 group-hover:text-white"}`}>
+                      <span className={active ? "text-okr-50" : ""}>{num(i)}</span>
                       <span className={`truncate ${/[A-Za-z]/.test(t(s.eyebrow)) ? "latin" : ""}`}>{t(s.eyebrow)}</span>
                     </span>
                     <span className="block h-[3px] overflow-hidden rounded-full bg-white/15">
-                      <span className="progress-fill block h-full rounded-full bg-brand-500" onAnimationEnd={active ? c.onProgressEnd : undefined} />
+                      <span className="progress-fill block h-full rounded-full bg-okr-50" onAnimationEnd={active ? c.onProgressEnd : undefined} />
                     </span>
                   </button>
                 </li>

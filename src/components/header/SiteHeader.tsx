@@ -141,13 +141,13 @@ export default function SiteHeader() {
     <>
       {/* ---------- Utility bar (scrolls away). Follows the designer's Figma header:
             portal + compare at the start, phone + social/messengers at the end ---------- */}
-      <div role="region" aria-label={t(ui.utility)} className="bg-storm-950 text-[0.8rem] text-storm-300">
+      <div role="region" aria-label={t(ui.utility)} className="on-dark bg-storm-20 text-[0.8rem] text-storm-90">
         <div className="mx-auto flex h-10 max-w-[1360px] items-center justify-between gap-4 border-b border-white/[0.06] px-4 lg:px-6">
           <UtilityLinks linkClassName="hover:text-white" />
           <div className="flex items-center gap-3">
             <a href={`tel:${site.phone.tel}`} aria-label={`${t(ui.callUs)} ${t(site.phone.label)}`} className="flex items-center gap-2 transition-colors hover:text-white">
-              <Icon name="fa-phone" className="text-[0.7rem] text-brand-500" />
-              <span className="ltr font-bold text-white">{t(site.phone.label)}</span>
+              <Icon name="fa-phone" className="text-[0.7rem] text-okr-50" />
+              <span className="ltr font-bold">{t(site.phone.label)}</span>
             </a>
             <span aria-hidden="true" className="hidden h-4 w-px bg-white/10 md:block" />
             <SocialRoll className="hidden md:flex" />
@@ -156,9 +156,9 @@ export default function SiteHeader() {
       </div>
 
       {/* Dims + blurs the page while a desktop panel is open */}
-      <div aria-hidden="true" data-state={openId ? "open" : "closed"} className="nav-backdrop fixed inset-0 z-40 bg-storm-950/40" onClick={() => close()} />
+      <div aria-hidden="true" data-state={openId ? "open" : "closed"} className="nav-backdrop fixed inset-0 z-40 bg-storm-10/40" onClick={() => close()} />
 
-      <header ref={headerRef} className="site-header sticky top-0 z-50 text-white">
+      <header ref={headerRef} className="site-header sticky top-0 z-50 text-storm-20">
         <div
           className="mx-auto flex h-[76px] max-w-[1360px] items-center gap-5 px-4 lg:px-6"
           onPointerEnter={onZoneEnter}
@@ -193,13 +193,13 @@ export default function SiteHeader() {
                 if (item.type === "cta")
                   return (
                     <li key={item.id} className="ms-auto flex items-center gap-2">
-                      <LangToggle />
+                      <LangToggle variant="light" />
                       <a
                         href={href(item.href)}
                         data-top-item
                         onKeyDown={onTopKeyDown}
                         onPointerEnter={onPlainEnter}
-                        className="glow-border inline-flex h-10 items-center gap-2 rounded-xl bg-brand-500 px-5 text-[0.88rem] font-bold text-storm-950 transition-colors hover:bg-brand-400"
+                        className="inline-flex h-10 items-center gap-2 rounded-full bg-okr-50 px-5 text-[0.88rem] font-bold text-storm-10 transition-colors hover:bg-okr-40 active:bg-okr-40"
                       >
                         <Icon name={item.icon} className="text-sm" />
                         {t(item.label)}
@@ -224,7 +224,7 @@ export default function SiteHeader() {
                     >
                       <span className="nav-label inline-flex items-center gap-1.5">
                         {t(item.label)}
-                        <Icon name="fa-chevron-down" className="nav-chevron text-[0.55rem] opacity-60" />
+                        <Icon name="fa-chevron-down" className="nav-chevron text-[0.55rem] text-storm-50" />
                       </span>
                     </button>
 
@@ -232,15 +232,15 @@ export default function SiteHeader() {
                     {item.type === "mega" && <MegaPanel item={item} open={isOpen} onNavigate={() => close()} />}
                     {item.type === "dropdown" && (
                       <div id={`panel-${item.id}`} data-state={isOpen ? "open" : "closed"} className="nav-panel absolute start-0 top-full w-64 pt-2">
-                        <ul className="panel-card rounded-2xl border border-storm-100 bg-white p-2 text-storm-800 shadow-panel">
+                        <ul className="panel-card rounded-2xl border border-storm-90 bg-white p-2 text-storm-20 shadow-panel">
                           {item.items.map((l) => (
                             <li key={l.href}>
                               <a
                                 href={href(l.href)}
                                 onClick={() => close()}
-                                className="dropdown-item flex h-11 items-center gap-3 rounded-xl px-3 text-[0.9rem] hover:bg-storm-50 hover:text-storm-950"
+                                className="dropdown-item flex h-11 items-center gap-3 rounded-xl px-3 text-[0.9rem] hover:bg-storm-90 hover:text-storm-10"
                               >
-                                <span className="grid size-8 place-items-center rounded-lg bg-storm-50 text-[0.8rem] text-storm-500 ring-1 ring-storm-100">
+                                <span className="grid size-8 place-items-center rounded-lg bg-storm-90 text-[0.8rem] text-storm-40 ring-1 ring-storm-90">
                                   <Icon name={l.icon} />
                                 </span>
                                 {t(l.label)}
@@ -258,13 +258,13 @@ export default function SiteHeader() {
 
           {/* < xl: language + compact CTA + menu button */}
           <div className="ms-auto flex items-center gap-2 xl:hidden">
-            <LangToggle />
+            <LangToggle variant="light" />
             <button
               type="button"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
               onClick={() => setMobileOpen(true)}
-              className="grid size-10 place-items-center rounded-xl border border-white/15 text-lg text-white transition-colors hover:border-brand-500"
+              className="grid size-10 place-items-center rounded-full border border-storm-90 bg-storm-90 text-lg text-storm-40 transition-colors hover:border-okr-50"
             >
               <Icon name="fa-bars" label={t(ui.openMenu)} />
             </button>
