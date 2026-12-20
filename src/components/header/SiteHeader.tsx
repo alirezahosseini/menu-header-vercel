@@ -4,7 +4,7 @@ import { ui, useLang } from "../../i18n";
 import { Icon } from "../Icon";
 import { LangToggle } from "../LangToggle";
 import { Logo } from "../Logo";
-import { SocialLinks, UtilityLinks } from "../SocialLinks";
+import { SocialRoll, UtilityLinks } from "../SocialLinks";
 import { MegaPanel } from "./MegaPanel";
 import { MobileNav } from "./MobileNav";
 import { ProductsPanel } from "./ProductsPanel";
@@ -150,7 +150,7 @@ export default function SiteHeader() {
               <span className="ltr font-bold text-white">{t(site.phone.label)}</span>
             </a>
             <span aria-hidden="true" className="hidden h-4 w-px bg-white/10 md:block" />
-            <SocialLinks className="hidden md:flex" linkClassName="hover:bg-white/10 hover:text-white" />
+            <SocialRoll className="hidden md:flex" />
           </div>
         </div>
       </div>
