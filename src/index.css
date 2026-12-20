@@ -255,6 +255,63 @@
   .group-list:has(.mega-link:hover) .mega-link:not(:hover) { opacity: 0.6; }
   .group-list .mega-link { transition: opacity 0.2s ease, background-color 0.15s ease, color 0.15s ease; }
 
+  /* ---------------- Top bar: social roll-out ----------------
+     One brand-yellow button; the links roll out beside it (towards the inline end). */
+  .social-roll {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .social-roll__btn {
+    @apply grid size-8 place-items-center rounded-lg bg-brand-500 text-[0.8rem] text-storm-950;
+    transition: background-color 0.15s ease, rotate 0.35s var(--ease-out-quart), box-shadow 0.2s ease;
+    &:hover { @apply bg-brand-400; }
+  }
+  .social-roll[data-open="true"] .social-roll__btn {
+    rotate: -90deg;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-brand-500) 25%, transparent);
+  }
+  :dir(ltr) .social-roll[data-open="true"] .social-roll__btn { rotate: 90deg; }
+  .social-roll__track {
+    display: grid;
+    grid-template-columns: 0fr;
+    visibility: hidden;
+    transition: grid-template-columns 0.4s var(--ease-out-quart), visibility 0s linear 0.4s;
+  }
+  .social-roll[data-open="true"] .social-roll__track {
+    grid-template-columns: 1fr;
+    visibility: visible;
+    transition: grid-template-columns 0.4s var(--ease-out-quart), visibility 0s;
+  }
+  .social-roll__list {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    min-width: 0;
+    overflow: hidden;
+    padding-inline: 0.25rem;
+  }
+  .social-roll__list > li {
+    opacity: 0;
+    translate: calc(var(--roll-dir, 1) * 8px) 0;
+    transition: opacity 0.15s ease, translate 0.25s var(--ease-out-quart);
+  }
+  :dir(ltr) .social-roll__list > li { --roll-dir: -1; }
+  .social-roll[data-open="true"] .social-roll__list > li {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(var(--i) * 30ms + 60ms);
+  }
+  .social-roll__link {
+    @apply grid h-8 place-items-center rounded-md whitespace-nowrap text-brand-400;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    &:hover, &:focus-visible { @apply bg-brand-500/15 text-brand-300; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .social-roll__btn, .social-roll__track, .social-roll__list > li { transition: none !important; }
+    .social-roll[data-open="true"] .social-roll__btn { rotate: none; }
+  }
+
   /* ---------------- English title on hover (Persian UI, desktop panels) ----------------
      Never shifts layout: rows use their own bottom padding, headings reserve a line,
      the product rail cross-fades it with the product count. */
