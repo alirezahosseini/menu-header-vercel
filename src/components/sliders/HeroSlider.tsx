@@ -5,7 +5,8 @@ import { DirIcon, Icon } from "../Icon";
 import { ProductImage } from "../ProductImage";
 import { PlayToggle } from "./PlayToggle";
 
-/** Slider 1: hero (4 slides): FortiGate, Sophos XGS, NAS storage, professional services. */
+/** Home Page sheet §1: hero slider, 3 slides (security, storage, services). Dots + arrows,
+ *  autoplay that pauses on hover/focus and is off with prefers-reduced-motion. */
 export default function HeroSlider() {
   const { t, href, dir, lang } = useLang();
   const c = useCarousel(heroSlides.length, { interval: 7000, dir });
@@ -53,28 +54,25 @@ export default function HeroSlider() {
                   <span className={/[A-Za-z]/.test(t(s.eyebrow)) ? "latin" : ""}>{t(s.eyebrow)}</span>
                 </span>
                 <h2 className="mt-5 text-[1.85rem] font-extrabold leading-[1.45] sm:text-4xl sm:leading-[1.4] lg:text-[2.85rem] lg:leading-[1.3]">
-                  {t(s.title)}
+                  {t(s.title)}{" "}
+                  <span className="mt-2 block text-[1.35rem] font-bold text-okr-50 sm:text-2xl lg:text-[1.9rem]">{t(s.subtitle)}</span>
                 </h2>
                 <span aria-hidden="true" className="mt-5 block h-1 w-16 rounded-full bg-okr-50" />
                 <p className="mt-4 text-base leading-8 text-storm-90/80 lg:text-[1.05rem] lg:leading-9">{t(s.text)}</p>
-                {s.points.length > 0 && (
-                  <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-storm-90">
-                    {s.points.map((p) => (
-                      <li key={p.en} className="flex items-center gap-2">
-                        <Icon name="fa-circle-check" className="text-okr-50" />
-                        {t(p)}
-                      </li>
-                    ))}
-                  </ul>
-                )}
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a href={href(s.primary.href)} className="group inline-flex h-12 items-center gap-2 rounded-full bg-okr-50 px-6 font-bold text-storm-10 transition-colors hover:bg-okr-40">
                     {t(s.primary.label)}
                     <DirIcon className="text-sm" />
                   </a>
-                  <a href={href(s.secondary.href)} className="inline-flex h-12 items-center rounded-full border border-white/20 px-6 font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5">
-                    {t(s.secondary.label)}
-                  </a>
+                  {s.secondary && (
+                    <a
+                      href={href(s.secondary.href)}
+                      data-consult={s.secondary.consult || undefined}
+                      className="inline-flex h-12 items-center rounded-full border border-white/20 px-6 font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5"
+                    >
+                      {t(s.secondary.label)}
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -112,10 +110,10 @@ export default function HeroSlider() {
         })}
       </div>
 
-      {/* Controls: titled progress tabs + pause + prev/next */}
+      {/* Controls: dots (the active one fills as the autoplay timer) + pause + prev/next */}
       <div className="absolute inset-x-0 bottom-0 border-t border-white/[0.06] bg-storm-10/40 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1360px] items-center gap-4 px-4 py-4 lg:px-6">
-          <ul className="grid flex-1 grid-cols-4 gap-2 sm:gap-5">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-4 lg:px-6">
+          <ul className="flex items-center gap-2">
             {heroSlides.map((s, i) => {
               const active = i === c.index;
               return (
@@ -126,19 +124,18 @@ export default function HeroSlider() {
                     aria-label={`${t(ui.show)} ${t(ui.slide)} ${num(i)}: ${t(s.title)}`}
                     aria-current={active || undefined}
                     data-active-dot={active || undefined}
-                    className="group flex min-h-11 w-full flex-col justify-center gap-2 text-start"
+                    className="group grid h-11 place-items-center px-1"
                   >
-                    <span className={`hidden items-baseline gap-2 truncate text-[0.8rem] font-semibold transition-colors sm:flex ${active ? "text-white" : "text-storm-90/70 group-hover:text-white"}`}>
-                      <span className={active ? "text-okr-50" : ""}>{num(i)}</span>
-                      <span className={`truncate ${/[A-Za-z]/.test(t(s.eyebrow)) ? "latin" : ""}`}>{t(s.eyebrow)}</span>
-                    </span>
-                    <span className="block h-[3px] overflow-hidden rounded-full bg-white/15">
-                      <span className="progress-fill block h-full rounded-full bg-okr-50" onAnimationEnd={active ? c.onProgressEnd : undefined} />
+                    <span className={`block h-2 overflow-hidden rounded-full transition-[width,background-color] duration-300 ${active ? "w-10 bg-white/20" : "w-2 bg-white/35 group-hover:bg-white/60"}`}>
+                      {active && <span className="progress-fill block h-full rounded-full bg-okr-50" onAnimationEnd={c.onProgressEnd} />}
                     </span>
                   </button>
                 </li>
               );
             })}
+            <li aria-hidden="true" className="ms-2 text-xs font-semibold text-storm-90/70">
+              {num(c.index)} / {num(n - 1)}
+            </li>
           </ul>
           <div className="flex shrink-0 items-center gap-1.5">
             <PlayToggle c={c} dark />
