@@ -3,9 +3,9 @@ import { contact } from "../../data/home";
 import { site } from "../../data/menu";
 import { useLang } from "../../i18n";
 import { Icon } from "../Icon";
-import { SampleTag, container } from "./Section";
+import { container } from "./Section";
 
-/** Home Page sheet A139 (phone / email / office address) + the header sheet's newsletter
+/** Home Page sheet A139 (phone / email / office address, from the site's WordPress settings) + the header sheet's newsletter
  *  («با تازه‌ترین‌های مانتکو همراه باشید.»). Demo only: the form sends nothing. */
 export default function ContactStrip() {
   const { t } = useLang();
@@ -28,10 +28,7 @@ export default function ContactStrip() {
       icon: "fa-envelope",
       label: contact.email,
       value: (
-        <span className="flex flex-wrap items-center gap-2">
-          <a href={`mailto:${contact.emailValue}`} className="latin font-bold hover:underline">{contact.emailValue}</a>
-          <SampleTag dark />
-        </span>
+<a href={`mailto:${contact.emailValue}`} className="latin font-bold hover:underline">{contact.emailValue}</a>
       ),
     },
     { icon: "fa-location-dot", label: contact.address, value: <span className="font-bold">{t(contact.addressValue)}</span> },

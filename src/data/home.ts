@@ -277,7 +277,10 @@ export const contact = {
   email: t("ایمیل سازمانی", "Company email"),
   emailValue: "info@manetco.ir",
   address: t("نشانی دفاتر مرکزی", "Head office address"),
-  addressValue: t("تهران، نشانی دفتر مرکزی (در انتظار متن نهایی)", "Tehran, head office (final address to come)"),
+  addressValue: t(
+    "تهران، بلوار نلسون ماندلا، خیابان عاطفی غربی، پلاک ۱۱۲، واحد ۲",
+    "Unit 2, No. 112, West Atefi St., Nelson Mandela Blvd., Tehran",
+  ),
   newsletter: t("با تازه‌ترین‌های مانتکو همراه باشید.", "Stay up to date with Manetco."),
   newsletterHint: t("خبرها، مقاله‌ها و رویدادهای آموزشی، حداکثر یک ایمیل در ماه.", "News, articles and training events, at most one email a month."),
   emailField: t("ایمیل", "Email"),
