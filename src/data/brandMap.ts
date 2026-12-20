@@ -43,7 +43,7 @@ export const brands: Brand[] = [
     name: "OfflineGuard",
     origin: null,
     products: t("نرم‌افزار پشتیبان‌گیری آفلاین", "Offline backup software"),
-    note: t("کشور مبدأ: ؟ (در انتظار پاسخ مانتکو)", "Country of origin: ? (waiting for Manetco)"),
+    note: t("کشور مبدا: ؟ (در انتظار پاسخ مانتکو)", "Country of origin: ? (waiting for Manetco)"),
   },
 ];
 
@@ -103,7 +103,7 @@ export const seas: { name: T; at: [number, number] }[] = [
 ];
 
 export const mapCopy = {
-  scene1: t("واردات از کشور مبدأ", "Imported from the brand's home country"),
+  scene1: t("واردات از کشور مبدا", "Imported from the brand's home country"),
   scene2: t("توزیع در سراسر ایران", "Distributed across Iran"),
   scene1Short: t("واردات", "Import"),
   scene2Short: t("توزیع", "Distribution"),
@@ -112,7 +112,7 @@ export const mapCopy = {
   products: t("محصولات", "Products"),
   hubLabel: t("مراکز توزیع", "Distribution hubs"),
   /* text alternative */
-  srTitle: t("مسیر تأمین برندها", "How the brands reach customers"),
+  srTitle: t("مسیر تامین برندها", "How the brands reach customers"),
   srImport: t("وارد ایران می‌شود", "is imported to Iran"),
   srDistribute: t(
     "از تهران (دفتر مرکزی) و شیراز در استان فارس در سراسر ایران توزیع می‌شود.",

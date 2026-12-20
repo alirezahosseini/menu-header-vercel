@@ -32,11 +32,11 @@ export const heroSlides: HeroSlide[] = [
     /* Client (Manetco): "the interactive map is really a value proposition": brands imported
        from their home countries, then distributed across Iran from Tehran and Fars. */
     id: "brands",
-    eyebrow: t("تأمین‌کننده اصلی برندهای سبد مانتکو", "Main supplier of the brands in Manetco's portfolio"),
-    title: t("از مبدأ برند تا سراسر ایران", "From the brand's home country to all of Iran"),
-    subtitle: t("واردات از مبدأ، توزیع از تهران و شیراز", "Imported at source, distributed from Tehran and Shiraz"),
+    eyebrow: t("تامین‌کننده اصلی برندهای سبد مانتکو", "Main supplier of the brands in Manetco's portfolio"),
+    title: t("از مبدا برند تا سراسر ایران", "From the brand's home country to all of Iran"),
+    subtitle: t("واردات از مبدا، توزیع از تهران و شیراز", "Imported at source, distributed from Tehran and Shiraz"),
     text: t(
-      "برندهای سبد مانتکو از کشور سازنده تأمین و از دفتر مرکزی تهران و مرکز جنوب در شیراز به سازمان‌ها در سراسر کشور می‌رسند.",
+      "برندهای سبد مانتکو از کشور سازنده تامین و از دفتر مرکزی تهران و مرکز جنوب در شیراز به سازمان‌ها در سراسر کشور می‌رسند.",
       "The brands in Manetco's portfolio are sourced from their home countries and reach organisations across the country from our Tehran head office and our southern base in Shiraz.",
     ),
     primary: { label: t("مشاهده برندها", "View brands"), href: "/brands/" },
@@ -50,7 +50,7 @@ export const heroSlides: HeroSlide[] = [
     title: t("تجهیزات امنیتی شبکه", "Network security equipment"),
     subtitle: t("بزرگترین توزیع کننده کشور", "The country's largest distributor"),
     text: t(
-      "تأمین فایروال و تجهیزات امنیت شبکه از برندهای معتبر، همراه با مشاوره انتخاب، پیکربندی و پشتیبانی تخصصی.",
+      "تامین فایروال و تجهیزات امنیت شبکه از برندهای معتبر، همراه با مشاوره انتخاب، پیکربندی و پشتیبانی تخصصی.",
       "Firewalls and network security equipment from leading vendors, with selection advice, configuration and expert support.",
     ),
     primary: { label: t("مشاهده محصولات", "View products"), href: "/products/" },
@@ -76,7 +76,7 @@ export const heroSlides: HeroSlide[] = [
     title: t("خدمات تخصصی شبکه", "Professional network services"),
     subtitle: t("از ارزیابی تا پشتیبانی", "From assessment to support"),
     text: t(
-      "یک مسیر روشن برای هر پروژه: مشاوره، طراحی، تأمین، پیاده‌سازی، پیکربندی و پشتیبانی.",
+      "یک مسیر روشن برای هر پروژه: مشاوره، طراحی، تامین، پیاده‌سازی، پیکربندی و پشتیبانی.",
       "One clear path for every project: consulting, design, supply, implementation, configuration and support.",
     ),
     primary: { label: t("مشاهده خدمات تخصصی", "View services"), href: "/services/" },
@@ -85,7 +85,7 @@ export const heroSlides: HeroSlide[] = [
     steps: [
       { icon: "fa-clipboard-check", label: t("مشاوره و ارزیابی", "Consulting & assessment") },
       { icon: "fa-diagram-project", label: t("طراحی و معماری", "Design & architecture") },
-      { icon: "fa-truck-fast", label: t("تأمین و استقرار", "Procurement & deployment") },
+      { icon: "fa-truck-fast", label: t("تامین و استقرار", "Procurement & deployment") },
       { icon: "fa-plug-circle-check", label: t("پیاده‌سازی", "Implementation") },
       { icon: "fa-sliders", label: t("پیکربندی و بهینه‌سازی", "Configuration & tuning") },
       { icon: "fa-user-gear", label: t("پشتیبانی و آموزش", "Support & training") },

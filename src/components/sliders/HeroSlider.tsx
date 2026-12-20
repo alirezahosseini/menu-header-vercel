@@ -26,7 +26,7 @@ export default function HeroSlider() {
     >
       <h1 className="sr-only">
         {lang === "fa"
-          ? "ماهان شبکه جنوب؛ تأمین تجهیزات و راهکارهای امنیت شبکه و ذخیره‌سازی"
+          ? "ماهان شبکه جنوب؛ تامین تجهیزات و راهکارهای امنیت شبکه و ذخیره‌سازی"
           : "Manetco: network security and storage products, solutions and services"}
       </h1>
 

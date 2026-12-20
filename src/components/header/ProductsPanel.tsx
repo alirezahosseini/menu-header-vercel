@@ -214,7 +214,7 @@ export function ProductsPanel({ item, open, onNavigate }: { item: Products; open
 }
 
 const VALUE = [
-  { icon: "fa-certificate", title: { fa: "تأمین اصل با گارانتی", en: "Genuine, with warranty" }, text: { fa: "از مسیر رسمی و معتبر", en: "Sourced through official channels" } },
+  { icon: "fa-certificate", title: { fa: "تامین اصل با گارانتی", en: "Genuine, with warranty" }, text: { fa: "از مسیر رسمی و معتبر", en: "Sourced through official channels" } },
   { icon: "fa-screwdriver-wrench", title: { fa: "نصب و پیکربندی", en: "Installation & setup" }, text: { fa: "راه‌اندازی توسط کارشناسان", en: "Commissioned by our engineers" } },
   { icon: "fa-headset", title: { fa: "پشتیبانی فنی", en: "Technical support" }, text: { fa: "همراه شما پس از خرید", en: "With you after the sale" } },
 ];
