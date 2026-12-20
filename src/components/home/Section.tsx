@@ -1,5 +1,4 @@
 import type { KeyboardEvent, ReactNode } from "react";
-import { sample } from "../../data/home";
 import type { T } from "../../i18n";
 import { useLang } from "../../i18n";
 
@@ -38,20 +37,6 @@ export function SectionHead({
       </div>
       {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
     </div>
-  );
-}
-
-/** «نمونه» badge for sample numbers / projects / map points */
-export function SampleTag({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
-  const { t } = useLang();
-  return (
-    <span
-      className={`inline-flex h-6 items-center rounded-full border border-dashed px-2.5 text-[0.7rem] font-bold ${
-        dark ? "border-okr-50/60 text-okr-50" : "border-storm-50 text-storm-40"
-      } ${className}`}
-    >
-      {t(sample)}
-    </span>
   );
 }
 

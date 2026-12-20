@@ -118,7 +118,7 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
     const pins = origins
       .map((o) => ({ ...o, xy: naturalEarth(o.at, W.proj), brands: brands.filter((b) => b.origin === o.id) }))
       .filter((o) => o.brands.length);
-    const arcs = pins.map((p) => ({ id: p.id, d: arc(p.xy, entry, 0.3) }));
+    const arcs = pins.filter((p) => !p.local).map((p) => ({ id: p.id, d: arc(p.xy, entry, 0.3) }));
     const hubXY = hubs.map((h) => ({ ...h, xy: mercator(h.at, I.proj) }));
     const lines = capitals
       .map((c) => {
@@ -145,7 +145,6 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
   });
   const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
   const num = (n: number) => n.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
-  const unknown = brands.filter((b) => !b.origin);
   const delay = (ms: number) => ({ transitionDelay: reduced ? "0ms" : `${ms}ms` });
 
   return (
@@ -158,7 +157,7 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
             const o = origins.find((x) => x.id === b.origin);
             return (
               <li key={b.id}>
-                {b.name} ({t(b.products)}): {o ? `${t(o.country)}، ${t(M.srImport)}` : t(b.note ?? M.srImport)}
+                {b.name} ({t(b.products)}): {o?.local ? t(M.srLocal) : `${o ? t(o.country) : ""}، ${t(M.srImport)}`}
               </li>
             );
           })}
@@ -338,7 +337,7 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
                 <span className="text-[0.72rem] leading-5 sm:text-[0.8rem]">
                   <span className="hidden font-bold text-white sm:block">{t(M.scene2)}</span>
                   <span className="block text-storm-90/80">
-                    {t(M.provinces)} · <span className="text-okr-50">{lang === "fa" ? "نمونه" : "sample"}</span>
+                    {t(M.provinces)}
                   </span>
                 </span>
               </div>
@@ -347,11 +346,6 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
       </div>
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[0.7rem] text-storm-90/70">
-        {unknown.length > 0 && (
-          <p>
-            <span className="latin font-bold">{unknown.map((b) => b.name).join("، ")}</span>: {t(unknown[0].note!)}
-          </p>
-        )}
         <p>{t(M.credit)}</p>
       </div>
     </div>

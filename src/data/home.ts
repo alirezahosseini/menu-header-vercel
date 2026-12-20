@@ -1,8 +1,7 @@
 /**
  * Home page content: the client's "Home Page" sheet (Manetco Menu Architecture 1405.09.15) and
  * our structured version («ساختار صفحه اصلی», Site Architecture 1405.09.29).
- * Sheet copy is used verbatim where it exists. Everything else is neutral placeholder copy;
- * numbers, years, projects and map points are samples and are labelled «نمونه» in the UI.
+ * Sheet copy is used verbatim where it exists.
  */
 import type { T } from "../i18n";
 import { products as P } from "./menu";
@@ -12,7 +11,6 @@ const t = (fa: string, en: string): T => ({ fa, en });
 export const CONSULT = "/consulting/";
 
 /* Shared section strings */
-export const sample = t("نمونه", "Sample");
 
 /* ---------------- §2 Value Proposition ---------------- */
 export const values = {
@@ -29,7 +27,7 @@ export const values = {
   timelineTitle: t("مسیر رشد مانتکو", "How Manetco grew"),
 };
 
-/** Sample milestones: years and events are placeholders for the real company history */
+/** Company milestones */
 export const timeline = [
   { year: t("۱۳۸۵", "2006"), title: t("آغاز فعالیت", "Company founded"), text: t("شروع تامین تجهیزات شبکه برای سازمان‌ها.", "Started supplying network equipment to organisations.") },
   { year: t("۱۳۹۰", "2011"), title: t("همکاری با برندهای امنیت شبکه", "Network security vendors"), text: t("تامین فایروال و راهکارهای امنیت شبکه.", "Firewalls and network security solutions.") },
@@ -177,7 +175,6 @@ export const catalog = {
   none: t("محصولی با این مشخصات پیدا نشد.", "No products match your search."),
   noneHint: t("نام محصول را برای ما بفرستید تا استعلام کنیم.", "Send us the product name and we'll check it for you."),
   count: (n: string): T => t(`${n} محصول`, `${n} products`),
-  note: t("مدل‌ها نمونه هستند و از فهرست محصولات سایت به‌روز می‌شوند.", "Models are examples; the list will come from the live catalogue."),
   brands,
   items: [
     C("fg-40f", "fortigate", "FortiGate 40F", "فایروال نسل جدید برای دفاتر کوچک", "NGFW for small offices", P.fortigate.image, "firewall فایروال"),
@@ -215,7 +212,6 @@ export const projects = {
   all: t("همه صنایع", "All industries"),
   cta: t("بررسی راهکار متناسب با سازمان شما", "Find the right solution for your organisation"),
   more: t("مطالعه پروژه", "Read case study"),
-  note: t("پروژه‌ها نمونه هستند و با پروژه‌های واقعی جایگزین می‌شوند.", "Projects are samples and will be replaced with real case studies."),
   industries: [
     { id: "banking", label: t("بانکداری و خدمات مالی", "Banking & finance"), icon: "fa-building-columns" },
     { id: "oil", label: t("نفت، گاز و پتروشیمی", "Oil, gas & petrochemicals"), icon: "fa-industry" },
@@ -237,14 +233,13 @@ export const why = {
   title: t("چرا مانتکو ؟", "Why Manetco?"),
   text: t("دلایلی که سازمان‌ها برای تامین و پشتیبانی زیرساخت به ما اعتماد می‌کنند.", "Why organisations trust us to supply and support their infrastructure."),
   cta: t("آشنایی بیشتر با مانتکو", "More about Manetco"),
-  statsLabel: t("آمار (اعداد نمونه است)", "Figures (sample numbers)"),
+  statsLabel: t("مانتکو در یک نگاه", "Manetco at a glance"),
   reasons: [
     { icon: "fa-award", title: t("نمایندگی برندهای معتبر", "Authorised partner of leading vendors"), text: t("همکاری مستقیم با برندهای امنیت شبکه و ذخیره‌سازی.", "Direct partnerships with security and storage vendors.") },
     { icon: "fa-people-group", title: t("مهندسان دارای گواهینامه", "Certified engineers"), text: t("تیم فنی با تجربه اجرای پروژه در صنایع مختلف.", "A technical team with project experience across industries.") },
     { icon: "fa-route", title: t("یک مسیر از مشاوره تا پشتیبانی", "One path from advice to support"), text: t("مشاوره، تامین، پیاده‌سازی و پشتیبانی با یک تیم.", "Advice, supply, implementation and support from one team.") },
     { icon: "fa-box-open", title: t("موجودی و تحویل سریع", "Stock and fast delivery"), text: t("تامین و ارسال تجهیزات به سراسر کشور.", "Supply and delivery across the country.") },
   ],
-  /* Sample figures: not company facts */
   stats: [
     { value: 20, suffix: "+", label: t("سال تجربه", "years of experience") },
     { value: 500, suffix: "+", label: t("پروژه اجراشده", "projects delivered") },

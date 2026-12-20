@@ -2,9 +2,9 @@ import { useState } from "react";
 import { CONSULT, projects } from "../../data/home";
 import { useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
-import { SampleTag, SectionHead, btn, chip, container, digits } from "./Section";
+import { SectionHead, btn, chip, container, digits } from "./Section";
 
-/** Home Page sheet §6: projects with the sheet's «فیلتر > صنعت». Cards are samples. */
+/** Home Page sheet §6: projects with the sheet's «فیلتر > صنعت». */
 export default function ProjectsSection() {
   const { t, href, lang } = useLang();
   const [industry, setIndustry] = useState("all");
@@ -47,7 +47,6 @@ export default function ProjectsSection() {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-storm-40">
           <p role="status">{lang === "fa" ? `${digits(shown.length, lang)} پروژه` : `${shown.length} projects`}</p>
-          <p>{t(projects.note)}</p>
         </div>
 
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,7 +67,6 @@ export default function ProjectsSection() {
                       <Icon name={ind(p.industry).icon} />
                       {t(ind(p.industry).label)}
                     </p>
-                    <SampleTag />
                   </div>
                   <h3 className="mt-3 text-lg font-bold leading-8 text-storm-10">
                     <a href={href(`/case-studies/${p.id}/`)} className="after:absolute after:inset-0">

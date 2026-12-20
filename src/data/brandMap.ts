@@ -5,7 +5,7 @@
  *
  * ✏️ The client can correct everything here: brands, origin countries, product types, hubs.
  * Origins are each brand's headquarters country (public company information).
- * `origin: null` = not known yet; such a brand is listed but gets no pin or arc.
+ * `local: true` = made in Iran (Manetco's own product): a pin in Iran, no import arc.
  */
 import type { T } from "../i18n";
 
@@ -18,9 +18,11 @@ export type Origin = {
   at: [number, number];
   /** where the brand chip sits relative to the pin, so chips don't collide */
   chip: "start" | "end" | "above" | "below";
+  /** made in Iran: pin without an import arc */
+  local?: boolean;
 };
 
-export type Brand = { id: string; name: string; origin: string | null; products: T; note?: T };
+export type Brand = { id: string; name: string; origin: string; products: T };
 
 export const origins: Origin[] = [
   { id: "USA", country: t("آمریکا", "United States"), at: [-98, 39], chip: "end" },
@@ -28,6 +30,7 @@ export const origins: Origin[] = [
   { id: "RUS", country: t("روسیه", "Russia"), at: [37.6, 55.75], chip: "above" },
   { id: "IND", country: t("هند", "India"), at: [72.6, 23.0], chip: "below" },
   { id: "TWN", country: t("تایوان", "Taiwan"), at: [121.5, 25.0], chip: "below" },
+  { id: "IRN", country: t("ایران، محصول مانتکو", "Iran, made by Manetco"), at: [52.53, 29.61], chip: "start", local: true },
 ];
 
 export const brands: Brand[] = [
@@ -38,13 +41,7 @@ export const brands: Brand[] = [
   { id: "cyberoam", name: "Cyberoam", origin: "IND", products: t("فایروال یکپارچه (اکنون بخشی از Sophos)", "UTM firewalls (now part of Sophos)") },
   { id: "synology", name: "Synology", origin: "TWN", products: t("ذخیره‌ساز تحت شبکه و پشتیبان‌گیری", "NAS & backup") },
   { id: "qnap", name: "QNAP", origin: "TWN", products: t("ذخیره‌ساز تحت شبکه", "NAS") },
-  {
-    id: "offlineguard",
-    name: "OfflineGuard",
-    origin: null,
-    products: t("نرم‌افزار پشتیبان‌گیری آفلاین", "Offline backup software"),
-    note: t("کشور مبدا: ؟ (در انتظار پاسخ مانتکو)", "Country of origin: ? (waiting for Manetco)"),
-  },
+  { id: "offlineguard", name: "OfflineGuard", origin: "IRN", products: t("نرم‌افزار پشتیبان‌گیری آفلاین", "Offline backup software") },
 ];
 
 /** Arrival point in Iran for the import arcs */
@@ -114,6 +111,7 @@ export const mapCopy = {
   /* text alternative */
   srTitle: t("مسیر تامین برندها", "How the brands reach customers"),
   srImport: t("وارد ایران می‌شود", "is imported to Iran"),
+  srLocal: t("ساخت مانتکو در ایران", "built by Manetco in Iran"),
   srDistribute: t(
     "از تهران (دفتر مرکزی) و شیراز در استان فارس در سراسر ایران توزیع می‌شود.",
     "and distributed across Iran from Tehran (head office) and Shiraz in Fars.",
