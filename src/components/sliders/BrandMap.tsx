@@ -343,11 +343,17 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
               </div>
           </>
         )}
+        {/* Licence credit (ODbL): small, in the corner opposite the total */}
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="latin ltr absolute bottom-1.5 right-2.5 z-10 text-[10px] leading-4 text-storm-90/70 hover:text-white"
+        >
+          {t(M.credit)}
+        </a>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[0.7rem] text-storm-90/70">
-        <p>{t(M.credit)}</p>
-      </div>
     </div>
   );
 }

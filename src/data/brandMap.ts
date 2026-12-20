@@ -116,9 +116,8 @@ export const mapCopy = {
     "از تهران (دفتر مرکزی) و شیراز در استان فارس در سراسر ایران توزیع می‌شود.",
     "and distributed across Iran from Tehran (head office) and Shiraz in Fars.",
   ),
-  credit: t(
-    "داده نقشه: Natural Earth؛ استان‌ها: geoBoundaries / © مشارکت‌کنندگان OpenStreetMap",
-    "Map data: Natural Earth; provinces: geoBoundaries / © OpenStreetMap contributors",
-  ),
+  /* Province borders are OpenStreetMap data (ODbL): this credit must stay visible.
+     World map: Natural Earth (public domain, no credit needed). */
+  credit: t("© OpenStreetMap", "© OpenStreetMap"),
   loading: t("در حال بارگذاری نقشه", "Loading map"),
 };
