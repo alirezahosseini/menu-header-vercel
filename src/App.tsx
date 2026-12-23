@@ -2,7 +2,6 @@ import SiteHeader from "./components/header/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import HeroSlider from "./components/sliders/HeroSlider";
 import ConsultModal from "./components/home/ConsultModal";
-import ContactStrip from "./components/home/ContactStrip";
 import ProblemSection from "./components/home/ProblemSection";
 import ProductsSection from "./components/home/ProductsSection";
 import ProjectsSection from "./components/home/ProjectsSection";
@@ -35,7 +34,6 @@ function Page() {
         <ProjectsSection />
         <WhySection />
         <HistorySection />
-        <ContactStrip />
       </main>
       <SiteFooter />
       <ConsultModal />

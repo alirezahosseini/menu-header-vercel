@@ -232,17 +232,20 @@ export const history = {
   icons: ["fa-flag", "fa-boxes-stacked", "fa-file-signature", "fa-building", "fa-handshake", "fa-shield-halved", "fa-globe", "fa-truck-fast", "fa-database", "fa-sitemap", "fa-location-dot", "fa-arrows-rotate"],
 };
 
-/* ---------------- §8 Contact strip + newsletter ---------------- */
+/* ---------------- §8 Contact + newsletter (in the footer) ---------------- */
 export const contact = {
-  title: t("ارتباط با مانتکو", "Contact Manetco"),
-  phone: t("شماره تماس شرکت", "Company phone"),
+  title: t("ایستگاه بعدی، پروژه شماست", "Next stop: your project"),
+  text: t("نیازتان را بگویید تا کارشناسان ما مسیر مناسب را با شما بررسی کنند.", "Tell us what you need and our specialists will work out the right route with you."),
+  siteMap: t("نقشه سایت", "Site map"),
   email: t("ایمیل سازمانی", "Company email"),
   emailValue: "info@manetco.ir",
-  address: t("نشانی دفاتر مرکزی", "Head office address"),
-  addressValue: t(
-    "تهران، بلوار نلسون ماندلا، خیابان عاطفی غربی، پلاک ۱۱۲، واحد ۲",
-    "Unit 2, No. 112, West Atefi St., Nelson Mandela Blvd., Tehran",
-  ),
+  offices: [
+    {
+      title: t("دفتر مرکزی", "Head office"),
+      address: t("تهران، بلوار نلسون ماندلا، خیابان عاطفی غربی، پلاک ۱۱۲، واحد ۲", "Unit 2, No. 112, West Atefi St., Nelson Mandela Blvd., Tehran"),
+    },
+    { title: t("دفتر جنوب کشور", "Southern office"), address: t("شیراز", "Shiraz") },
+  ],
   newsletter: t("با تازه‌ترین‌های مانتکو همراه باشید.", "Stay up to date with Manetco."),
   newsletterHint: t("خبرها، مقاله‌ها و رویدادهای آموزشی، حداکثر یک ایمیل در ماه.", "News, articles and training events, at most one email a month."),
   emailField: t("ایمیل", "Email"),

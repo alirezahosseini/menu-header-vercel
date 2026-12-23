@@ -691,6 +691,16 @@
     .road-year { font-size: 3rem; }
   }
 
+  /* Footer phone number: as wide as the page, yellow copy clipped to a water surface */
+  .call-box { container-type: inline-size; }
+  .call {
+    position: relative; display: block; width: fit-content; margin-inline: auto;
+    font-size: 19.1cqi; font-weight: 900; line-height: 1.25; white-space: nowrap; color: white;
+    touch-action: manipulation; user-select: none;
+    &[data-lang="en"] { font-size: 16.4cqi; }
+    & .call-fill { position: absolute; inset: 0; color: var(--color-okr-50); clip-path: inset(100% 0 0); }
+  }
+
   /* Size guide: tiers step up in order when a brand is chosen */
   @media (prefers-reduced-motion: no-preference) {
     .guide-steps > li { animation: guide-rise 0.45s var(--ease-out-quart) both; }
