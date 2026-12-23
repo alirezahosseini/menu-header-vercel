@@ -30,12 +30,6 @@ export default function ProblemSection() {
           id="problems-title"
           title={problems.title}
           text={problems.text}
-          actions={
-            <a href={href(CONSULT)} data-consult className={btn.dark}>
-              <Icon name="fa-comments" className="text-okr-50" />
-              {t(problems.cta)}
-            </a>
-          }
         />
 
         <div role="tablist" aria-labelledby="problems-title" className="-mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">

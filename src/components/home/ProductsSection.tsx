@@ -4,7 +4,7 @@ import { useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
 import { Mixed } from "../Mixed";
 import { Rail, RailButtons, RailProgress, useRail } from "../Rail";
-import { ScoopCard } from "../ScoopCard";
+import { LiquidCard } from "../LiquidCard";
 import { SectionHead, btn, container, sectionY } from "./Section";
 
 /** «محصولات و تکنولوژی‌های مانتکو»: one scrolling row, a random mix from every category. */
@@ -33,7 +33,7 @@ export default function ProductsSection() {
       <Rail rail={rail} id="products-rail" labelledBy="products-title" className="mt-10 sm:mt-14">
         {items.map((p) => (
           <li key={p.id} className="w-[min(78vw,19.5rem)]">
-            <ScoopCard corner={corner} badge={<DirIcon />} className="product-card group">
+            <LiquidCard corner={corner} icon={<DirIcon />}>
               <a href={href(p.href)} className="flex h-full flex-col p-5 sm:p-6">
                 <span className="relative grid h-44 place-items-center">
                   {p.image ? (
@@ -54,7 +54,7 @@ export default function ProductsSection() {
                 <h3 className="latin mt-1 text-start text-xl font-extrabold leading-8 text-storm-10">{p.model}</h3>
                 <span className="mt-2 line-clamp-4 min-h-21 pe-16 text-[0.92rem] leading-7 text-storm-30"><Mixed>{t(p.text)}</Mixed></span>
               </a>
-            </ScoopCard>
+            </LiquidCard>
           </li>
         ))}
         <li className="w-[min(78vw,19.5rem)]">
