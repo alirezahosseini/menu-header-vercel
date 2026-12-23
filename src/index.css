@@ -654,6 +654,38 @@
   .scoop img { transition: scale 0.6s var(--ease-out-quart); }
   .scoop[data-lit] img { scale: 1.04; }
 
+  /* Certificates on a desk. Positions are in cqi of the desk, measured from its centre. The photos
+     are only ~240px wide (all the catalogue has), so the chosen one stops near its natural size. */
+  .desk-box { container-type: inline-size; max-width: 42rem; }
+  @media (max-width: 63.99rem) and (min-height: 40rem) { /* stays in view above the names */
+    .desk-box { position: sticky; top: 76px; z-index: 10; max-width: min(42rem, 52svh); padding-block: 0.75rem; }
+    .desk-box::before { content: ""; position: absolute; inset: 0 -50vw; background: white; }
+  }
+  .desk { position: relative; height: 90cqi; border-radius: 2rem; background: var(--color-storm-90); overflow: clip; }
+  .desk-pool { position: absolute; inset: 0; filter: url(#desk-goo); }
+  .desk-pool > i {
+    position: absolute; left: 50%; top: 50%; width: 58cqi; height: 58cqi; margin: -29cqi; border-radius: 50%; background: var(--color-okr-50);
+    translate: calc(var(--x) * 1cqi) calc(var(--y) * 1cqi);
+    transition: translate 0.7s cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+  .desk-pool > i + i { width: 34cqi; height: 34cqi; margin: -17cqi; transition: translate 1.15s cubic-bezier(0.45, 0, 0.2, 1); }
+  .paper {
+    position: absolute; left: 50%; top: 50%; width: calc(var(--w) * 1cqi); transform: translate(-50%, -50%); transform-origin: 0 0; /* = the paper's centre once moved */
+    translate: calc(var(--x) * 1cqi) calc(var(--y) * 1cqi); rotate: var(--r); cursor: pointer;
+    transition: translate 0.8s var(--ease-out-quart), rotate 0.8s var(--ease-out-quart), scale 0.6s var(--ease-spring), box-shadow 0.4s ease;
+    transition-delay: var(--d, 0s);
+    box-shadow: 0 1px 2px rgb(20 38 49 / 0.18), 0 10px 22px -12px rgb(20 38 49 / 0.4);
+    & img { display: block; width: 100%; height: auto; }
+    &[data-on] { z-index: 2; scale: 1.7; box-shadow: 0 1px 2px rgb(20 38 49 / 0.2), 0 18px 30px -14px rgb(20 38 49 / 0.55); }
+  }
+  @media (min-width: 40rem) { .paper[data-on] { scale: 1.2; } }
+  .cert {
+    display: grid; grid-template-columns: 1.5rem 1fr; align-items: center; width: 100%; padding-block: 1.1rem; text-align: start; cursor: pointer;
+    & .cert-dot { width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--color-okr-50); scale: 0; transition: scale 0.45s var(--ease-spring); }
+    & .cert-text { translate: calc(var(--dir) * -1.5rem) 0; transition: translate 0.45s var(--ease-out-quart); }
+    &[aria-pressed="true"] { & .cert-dot { scale: 1; } & .cert-text { translate: 0 0; } }
+  }
+
   /* History road: one column, then two and four, each row running back the other way */
   .road { position: relative; }
   .road-map {
