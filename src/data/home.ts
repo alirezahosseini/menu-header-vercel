@@ -222,7 +222,14 @@ export const why = {
   title: t("چرا مانتکو؟", "Why Manetco?"),
   text: t("گواهینامه‌ها و مجوزهایی که پشتوانه کار ما هستند.", "The certificates and licences behind our work."),
   cta: t("آشنایی بیشتر با مانتکو", "More about Manetco"),
-  historyTitle: t("مانتکو از ۱۳۸۷ تا امروز", "Manetco from 2008 to today"),
+};
+
+/* ---------------- Company history (catalogue timeline: src/data/company.json) ---------------- */
+export const history = {
+  title: t("مانتکو از ۱۳۸۷ تا امروز", "Manetco from 2008 to today"),
+  text: t("از شکل‌گیری کسب‌وکار تا تحول سازمانی، در دوازده ایستگاه.", "From the start of the business to a new organisation, in twelve stops."),
+  // one per milestone, in the timeline's order
+  icons: ["fa-flag", "fa-boxes-stacked", "fa-file-signature", "fa-building", "fa-handshake", "fa-shield-halved", "fa-globe", "fa-truck-fast", "fa-database", "fa-sitemap", "fa-location-dot", "fa-arrows-rotate"],
 };
 
 /* ---------------- §8 Contact strip + newsletter ---------------- */

@@ -36,7 +36,7 @@ export default function ContactStrip() {
 
   return (
     <section aria-labelledby="contact-title" className="on-dark border-b border-white/[0.06] bg-storm-10 py-12 text-white">
-      <div className={`${container} grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center`}>
+      <div className={`${container} grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center`}>
         <div>
           <h2 id="contact-title" className="sr-only">{t(contact.title)}</h2>
           <ul className="grid gap-6 sm:grid-cols-3">
