@@ -6,5 +6,5 @@ const LATIN = /((?:[A-Za-zÀ-ɏ0-9+/&-]|\.(?=\d))*[A-Za-zÀ-ɏ](?:[A-Za-zÀ-ɏ0-
 
 /** Persian text whose Latin model names keep Latin digits and their own direction. */
 export function Mixed({ children }: { children: string }) {
-  return children.split(LATIN).map((part, i) => (i % 2 ? <span key={i} className="latin">{part}</span> : <Fragment key={i}>{part}</Fragment>));
+  return children.split(LATIN).map((part, i) => (i % 2 ? <span key={i} className="latin ltr">{part}</span> : <Fragment key={i}>{part}</Fragment>));
 }
