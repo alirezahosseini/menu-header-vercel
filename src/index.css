@@ -466,13 +466,32 @@
   [data-paused] [data-active-dot] .progress-fill { animation-play-state: paused; }
   @keyframes carousel-progress { to { scale: 1 1; } }
 
-  /* Hero product glow */
-  .hero-glow {
-    background:
-      radial-gradient(40% 50% at 50% 55%, color-mix(in oklch, var(--color-okr-50) 28%, transparent), transparent 70%),
-      radial-gradient(60% 60% at 60% 40%, color-mix(in oklch, var(--color-storm-50) 18%, transparent), transparent 70%);
-    filter: blur(10px);
+  /* Hero: pictures on the yellow liquid */
+  .hero-stage {
+    --hero-media: 19rem; /* phones and tablets: every slide's picture has one height, so the liquid's edge fits all */
+    @media (min-width: 40rem) { --hero-media: 25rem; }
+    & .slide { grid-template-rows: var(--hero-media) 1fr; }
+    & .slide-media { display: grid; place-items: center; height: var(--hero-media); }
+    @media (min-width: 64rem) {
+      & .slide { grid-template-rows: none; min-height: clamp(35rem, 100svh - 13rem, 46rem); }
+      & .slide-media { height: 100%; padding-inline-start: min(3rem, 3.2vw); } /* room for the liquid's edge */
+    }
+    & .brand-map { width: 100%; max-width: min(100%, calc((var(--hero-media) - 3rem) * 1.4)); }
+    @media (min-width: 64rem) { & .brand-map { max-width: 100%; } }
   }
+  .hero-product { width: 92%; max-height: 80%; object-fit: contain; filter: drop-shadow(0 26px 22px rgb(89 66 0 / 0.38)); }
+  .hero-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 0.5rem; width: 100%; max-width: 38rem; }
+  .hero-step { display: grid; justify-items: center; gap: 0.75rem; text-align: center; color: var(--color-storm-10); border-radius: 1rem; }
+  .on-dark .slide-media :focus-visible { outline: 3px solid var(--color-storm-10); outline-offset: 3px; }
+  .hero-step-icon {
+    display: grid; place-items: center; width: clamp(4.25rem, 9.5vw, 8.5rem); aspect-ratio: 1; border-radius: 50%; color: var(--color-okr-50); background: var(--color-storm-10);
+    font-size: clamp(1.4rem, 3vw, 2.6rem); scale: 0; transition: scale 0.6s var(--ease-spring), color 0.25s ease, background-color 0.25s ease;
+    .slide[data-active] & { scale: 1; }
+    .slide[data-active] li:not(:hover) & { transition-delay: calc(0.15s + var(--i) * 90ms), 0s, 0s; }
+    .hero-step:hover & { scale: 1.07; color: var(--color-storm-10); background: white; }
+  }
+  @media (min-width: 64rem) { .hero-steps { gap: 2.5rem 1rem; } }
+
   /* Orbit rings on the solutions visual */
   .orbit { border: 1px dashed color-mix(in oklch, white 14%, transparent); border-radius: 9999px; }
   .orbit-spin { animation: var(--animate-spin-slow); animation-duration: 40s; }
@@ -575,8 +594,13 @@
     &[data-drawn] .bm-arc { stroke-dashoffset: 0; }
     & .bm-dot { opacity: 0; }
     & .is-flying .bm-dot, & .is-flying.bm-dot { opacity: 1; }
-    & .bm-country { transition: fill 0.2s ease; }
-    & .bm-country.is-on { fill: var(--color-storm-50); }
+    /* two-tone on the liquid: land in darker yellow, everything that matters in ink */
+    & .bm-land { fill: color-mix(in srgb, var(--color-okr-40) 55%, var(--color-okr-50)); stroke: var(--color-okr-50); stroke-width: 0.6; }
+    & .bm-country { fill: var(--color-okr-40); stroke: var(--color-okr-50); stroke-width: 0.8; transition: fill 0.2s ease; }
+    & .bm-country.is-on { fill: white; }
+    & .bm-world { mask-image: linear-gradient(black 78%, transparent); }
+    & .bm-province { fill: color-mix(in srgb, var(--color-okr-40) 45%, var(--color-okr-50)); stroke: var(--color-okr-50); stroke-width: 1.2; }
+    & .bm-province.is-hub { fill: white; }
 
     /* scene 2: distribution lines fan out from the hubs, capitals light up, then the total */
     & .bm-line { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; opacity: 0.85; transition: stroke-dashoffset 0.9s ease-out; }

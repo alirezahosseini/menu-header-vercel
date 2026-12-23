@@ -9,6 +9,8 @@ const t = (fa: string, en: string): T => ({ fa, en });
 export type Cta = { label: T; href: string; consult?: boolean };
 export type HeroSlide = {
   id: string;
+  /** short name on the slider's tab */
+  tab: T;
   eyebrow: T;
   title: T;
   /** yellow line under the title (Figma) */
@@ -17,7 +19,7 @@ export type HeroSlide = {
   primary: Cta;
   secondary?: Cta;
   image?: { src: string; alt: T };
-  steps?: { icon: string; label: T }[];
+  steps?: { icon: string; label: T; href: string }[];
   /** value-proposition slide: animated brand origin → Iran map (components/sliders/BrandMap) */
   map?: boolean;
   /** autoplay time for this slide, ms (default: the slider interval) */
@@ -32,6 +34,7 @@ export const heroSlides: HeroSlide[] = [
     /* Client (Manetco): "the interactive map is really a value proposition": brands imported
        from their home countries, then distributed across Iran from Tehran and Fars. */
     id: "brands",
+    tab: t("از مبدا تا ایران", "From source to Iran"),
     eyebrow: t("تامین‌کننده اصلی برندهای سبد مانتکو", "Main supplier of the brands in Manetco's portfolio"),
     title: t("از مبدا برند تا سراسر ایران", "From the brand's home country to all of Iran"),
     subtitle: t("واردات از مبدا، توزیع از تهران و شیراز", "Imported at source, distributed from Tehran and Shiraz"),
@@ -46,6 +49,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "security",
+    tab: t("امنیت شبکه", "Network security"),
     eyebrow: t("امنیت . اعتماد . مشتری‌مداری", "Security · Trust · Customer focus"),
     title: t("تجهیزات امنیتی شبکه", "Network security equipment"),
     subtitle: t("بزرگترین توزیع کننده کشور", "The country's largest distributor"),
@@ -59,6 +63,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "storage",
+    tab: t("ذخیره‌سازی داده", "Data storage"),
     eyebrow: t("ذخیره‌سازی . پشتیبان‌گیری . بازیابی", "Storage · Backup · Recovery"),
     title: t("ذخیره‌سازی و مدیریت داده", "Storage & data management"),
     subtitle: t("سینولوژی و کیونپ", "Synology and QNAP"),
@@ -72,6 +77,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "services",
+    tab: t("خدمات تخصصی", "Services"),
     eyebrow: t("مشاوره . اجرا . پشتیبانی", "Consulting · Delivery · Support"),
     title: t("خدمات تخصصی شبکه", "Professional network services"),
     subtitle: t("از ارزیابی تا پشتیبانی", "From assessment to support"),
@@ -83,12 +89,12 @@ export const heroSlides: HeroSlide[] = [
     secondary: { label: t("درخواست مشاوره", "Request a consultation"), href: "/consulting/", consult: true },
     // The six service groups of the header sheet, column G
     steps: [
-      { icon: "fa-clipboard-check", label: t("مشاوره و ارزیابی", "Consulting & assessment") },
-      { icon: "fa-diagram-project", label: t("طراحی و معماری", "Design & architecture") },
-      { icon: "fa-truck-fast", label: t("تامین و استقرار", "Procurement & deployment") },
-      { icon: "fa-plug-circle-check", label: t("پیاده‌سازی", "Implementation") },
-      { icon: "fa-sliders", label: t("پیکربندی و بهینه‌سازی", "Configuration & tuning") },
-      { icon: "fa-user-gear", label: t("پشتیبانی و آموزش", "Support & training") },
+      { icon: "fa-clipboard-check", label: t("مشاوره و ارزیابی", "Consulting & assessment"), href: "/services/consulting/" },
+      { icon: "fa-diagram-project", label: t("طراحی و معماری", "Design & architecture"), href: "/services/design/" },
+      { icon: "fa-truck-fast", label: t("تامین و استقرار", "Procurement & deployment"), href: "/services/procurement/" },
+      { icon: "fa-plug-circle-check", label: t("پیاده‌سازی", "Implementation"), href: "/services/implementation/" },
+      { icon: "fa-sliders", label: t("پیکربندی و بهینه‌سازی", "Configuration & tuning"), href: "/services/configuration/" },
+      { icon: "fa-user-gear", label: t("پشتیبانی و آموزش", "Support & training"), href: "/services/support/" },
     ],
   },
 ];
