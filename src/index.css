@@ -654,6 +654,46 @@
   .scoop img { transition: scale 0.6s var(--ease-out-quart); }
   .scoop[data-lit] img { scale: 1.04; }
 
+  /* Industry choices: rings on yellow; one drop of dark ink sits in the chosen ring and a smaller
+     one buds off towards the ring under the mouse. --x/--y/--hx/--hy/--ring are set by the component. */
+  .industries { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
+  .industry { position: relative; display: grid; align-content: start; justify-items: center; gap: 1rem; cursor: pointer; text-align: center; color: var(--color-storm-10); }
+  .industry-ring {
+    display: grid; place-items: center; width: clamp(7.5rem, 15vw, 12rem); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / 0.38);
+    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    & > i { position: relative; z-index: 2; transition: color 0.2s ease 0.16s, scale 0.45s var(--ease-spring); }
+  }
+  .industry:has(:checked) .industry-ring > i { color: var(--color-okr-50); }
+  .industry:has(:focus-visible) .industry-ring { outline: 3px solid var(--color-storm-10); outline-offset: 5px; }
+  .industry-ink {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none; filter: url(#ink-goo);
+    & > i {
+      position: absolute; left: 0; top: 0; width: var(--ring); height: var(--ring); margin: calc(var(--ring) / -2); border-radius: 50%; background: var(--color-storm-10);
+      translate: var(--x) var(--y); transition: translate 0.7s cubic-bezier(0.4, 0.9, 0.45, 1.04);
+    }
+    /* a shrinking tail: each drop a little later than the one before, so the ink stretches */
+    & > :nth-child(2) { scale: 0.8; transition: translate 0.72s cubic-bezier(0.42, 0.62, 0.45, 1); }
+    & > :nth-child(3) { scale: 0.64; transition: translate 0.74s cubic-bezier(0.44, 0.4, 0.45, 1); }
+    & > :nth-child(4) { scale: 0.52; translate: var(--hx) var(--hy); transition: translate 0.76s cubic-bezier(0.46, 0.22, 0.45, 1); }
+  }
+  @media (hover: hover) {
+    .industry:hover .industry-ring > i { color: var(--color-okr-50); transition-delay: 0.3s, 0s; scale: 1.08; }
+  }
+  .industries[data-still] .industry-ink > i { transition: none; }
+  @media (min-width: 48rem) { .industries { grid-template-columns: repeat(4, 1fr); } }
+  .need {
+    position: relative; display: inline-flex; align-items: center; min-height: 3rem; padding-inline: 1.25rem; border-radius: 1.5rem; cursor: pointer;
+    font-weight: 700; color: var(--color-storm-10); background: rgb(255 255 255 / 0.38); transition: background-color 0.25s ease, color 0.25s ease;
+    &:hover { background: rgb(255 255 255 / 0.7); }
+    &:has(:checked) { color: white; background: var(--color-storm-10); }
+    &:has(:focus-visible) { outline: 3px solid var(--color-storm-10); outline-offset: 3px; }
+  }
+  .brief { font-size: clamp(1.5rem, 1rem + 1.8vw, 2.25rem); font-weight: 800; line-height: 1.95; color: var(--color-storm-10); }
+  .brief-word {
+    display: inline-block; max-width: 100%; margin-block: 0.12em; padding: 0.15em 0.5em 0.25em; border-radius: 0.5em; line-height: 1.4;
+    color: var(--color-okr-50); background: var(--color-storm-10);
+  }
+
   /* Certificates on a desk. Positions are in cqi of the desk, measured from its centre. The photos
      are only ~240px wide (all the catalogue has), so the chosen one stops near its natural size. */
   .desk-box { container-type: inline-size; max-width: 42rem; }

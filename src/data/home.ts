@@ -215,6 +215,17 @@ export const projects = {
     { id: "health", label: t("سلامت و درمان", "Healthcare"), icon: "fa-hospital" },
     { id: "edu", label: t("آموزش و دانشگاه", "Education"), icon: "fa-graduation-cap" },
   ],
+  needsTitle: t("به چه چیزی نیاز دارید؟", "What do you need?"),
+  // The solutions menu's four areas; product/challenge = the matching options (index) in consultForm
+  needs: [
+    { id: "security", label: t("امنیت شبکه و اطلاعات", "Network & information security"), product: 0, challenge: 0 },
+    { id: "storage", label: t("ذخیره‌سازی و مدیریت داده", "Storage & data management"), product: 1 },
+    { id: "continuity", label: t("حفاظت از داده و تداوم کسب‌وکار", "Data protection & business continuity"), challenge: 1 },
+    { id: "network", label: t("زیرساخت شبکه و ارتباطات", "Network infrastructure"), product: 2 },
+  ] as { id: string; label: T; product?: number; challenge?: number }[],
+  // {industry} and {need} are replaced by the choices
+  sentence: t("سازمان ما در حوزه {industry} فعال است و برای {need} مشاوره می‌خواهد.", "We work in {industry} and want advice on {need}."),
+  cta: t("ادامه در فرم مشاوره", "Continue to the form"),
 };
 
 /* ---------------- §7 Why Manetco ---------------- */
