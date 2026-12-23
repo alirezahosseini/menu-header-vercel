@@ -1,54 +1,16 @@
-import { useEffect, useRef, useState } from "react";
-import { why } from "../../data/home";
+import { company, why } from "../../data/home";
 import { useLang } from "../../i18n";
-import { DirIcon, Icon } from "../Icon";
-import { SectionHead, btn, container, digits } from "./Section";
+import { DirIcon } from "../Icon";
+import { Mixed } from "../Mixed";
+import { Rail, RailButtons, RailProgress, useRail } from "../Rail";
+import { SectionHead, btn, container, sectionY } from "./Section";
 
-/** Counts up once when scrolled into view; static with prefers-reduced-motion. */
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const { lang } = useLang();
-  const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(value);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    setN(0);
-    let raf = 0;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - t0) / 1400);
-          setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.6 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {digits(n, lang)}
-      {suffix}
-    </span>
-  );
-}
-
-/** Home Page sheet §7: «چرا مانتکو ؟» reasons, a stats row and brands. */
+/** Home Page sheet §7: «چرا مانتکو؟». Evidence only: certificates and the company's history. */
 export default function WhySection() {
-  const { t, href, lang } = useLang();
+  const { t, href } = useLang();
+  const rail = useRail();
   return (
-    <section aria-labelledby="why-title" className="bg-white py-16 sm:py-20">
+    <section aria-labelledby="why-title" className={`overflow-x-clip bg-white ${sectionY}`}>
       <div className={container}>
         <SectionHead
           id="why-title"
@@ -61,44 +23,39 @@ export default function WhySection() {
             </a>
           }
         />
-
-        <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-          {why.reasons.map((r) => (
-            <li key={r.title.en} className="border-s-2 border-okr-50 ps-5">
-              <Icon name={r.icon} className="text-xl text-storm-40" />
-              <h3 className="mt-3 font-bold text-storm-10">{t(r.title)}</h3>
-              <p className="mt-1.5 text-[0.92rem] leading-7 text-storm-40">{t(r.text)}</p>
+        <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {company.certificates.map((c) => (
+            <li key={c.image} className="flex items-center gap-5">
+              <span className="grid h-28 w-32 shrink-0 place-items-center rounded-2xl bg-storm-90 p-3">
+                <img src={`/images/catalogue/${c.image}.webp`} alt="" loading="lazy" decoding="async" className="max-h-22 max-w-26 object-contain" />
+              </span>
+              <span>
+                <span className="block font-bold leading-7 text-storm-10"><Mixed>{t(c.title)}</Mixed></span>
+                {c.issuer && <span className="latin mt-1 block text-sm text-storm-40">{c.issuer}</span>}
+              </span>
             </li>
           ))}
         </ul>
 
-        <div className="on-dark relative mt-12 overflow-hidden rounded-3xl bg-storm-20 px-6 py-8 text-white sm:px-10">
-          <div aria-hidden="true" className="absolute -top-24 end-0 size-72 rounded-full bg-okr-50/10 blur-3xl" />
-          <div className="relative flex items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-storm-90/80">{t(why.statsLabel)}</h3>
-          </div>
-          <dl className="relative mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
-            {why.stats.map((s) => (
-              <div key={s.label.en} className="flex flex-col-reverse border-s border-white/10 ps-5">
-                <dt className="mt-2 text-storm-90/80">{t(s.label)}</dt>
-                <dd className="text-4xl font-extrabold text-okr-50 sm:text-5xl">
-                  <Counter value={s.value} suffix={s.suffix} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <div className="mt-20 flex items-end justify-between gap-6 sm:mt-24">
+          <h3 id="history-title" className="text-2xl font-extrabold leading-10 text-storm-10">{t(why.historyTitle)}</h3>
+          <RailButtons rail={rail} controls="history-rail" />
         </div>
+      </div>
 
-        <div className="mt-10">
-          <p className="text-center text-sm font-bold text-storm-40">{lang === "fa" ? "برندهای همکار" : "Partner brands"}</p>
-          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-            {why.brands.map((b) => (
-              <li key={b} className="latin text-xl font-extrabold tracking-tight text-storm-50 transition-colors hover:text-storm-20">
-                {b}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <Rail rail={rail} id="history-rail" labelledBy="history-title" className="mt-6">
+        {company.timeline.map((m) => (
+          <li key={m.year.en} className="w-[min(70vw,16.5rem)]">
+            <div className="h-full border-t-2 border-storm-20 pe-4 pt-5">
+              <p className="text-4xl font-extrabold leading-tight text-storm-10">{t(m.year)}</p>
+              <p className="mt-3 font-bold leading-7 text-storm-10">{t(m.title)}</p>
+              <p className="mt-1 text-[0.92rem] leading-7 text-storm-30">{t(m.text)}</p>
+            </div>
+          </li>
+        ))}
+      </Rail>
+      <div className={`${container} mt-6 flex`}>
+        <RailProgress rail={rail} />
       </div>
     </section>
   );

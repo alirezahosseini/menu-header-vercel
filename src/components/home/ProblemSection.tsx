@@ -4,7 +4,7 @@ import { products } from "../../data/menu";
 import { useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
 import { ProductImage } from "../ProductImage";
-import { SectionHead, btn, container, tabKeys } from "./Section";
+import { SectionHead, btn, container, sectionY, tabKeys } from "./Section";
 
 /**
  * Home Page sheet §3: Problem-Based Solutions.
@@ -24,11 +24,10 @@ export default function ProblemSection() {
   };
 
   return (
-    <section aria-labelledby="problems-title" className="bg-storm-90/60 py-16 sm:py-20">
+    <section aria-labelledby="problems-title" className={`bg-storm-90/60 ${sectionY}`}>
       <div className={container}>
         <SectionHead
           id="problems-title"
-          eyebrow={problems.eyebrow}
           title={problems.title}
           text={problems.text}
           actions={
@@ -39,7 +38,7 @@ export default function ProblemSection() {
           }
         />
 
-        <div role="tablist" aria-label={t(problems.eyebrow)} className="-mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
+        <div role="tablist" aria-labelledby="problems-title" className="-mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
           {problems.domains.map((d, i) => {
             const on = i === tab;
             return (

@@ -7,6 +7,7 @@ import ProblemSection from "./components/home/ProblemSection";
 import ProductsSection from "./components/home/ProductsSection";
 import ProjectsSection from "./components/home/ProjectsSection";
 import ServicesSection from "./components/home/ServicesSection";
+import SizeGuideSection from "./components/home/SizeGuideSection";
 import ValueSection from "./components/home/ValueSection";
 import WhySection from "./components/home/WhySection";
 import { LangProvider, ui, useLang } from "./i18n";
@@ -28,6 +29,7 @@ function Page() {
         <ValueSection />
         <ProblemSection />
         <ProductsSection />
+        <SizeGuideSection />
         <ServicesSection />
         <ProjectsSection />
         <WhySection />

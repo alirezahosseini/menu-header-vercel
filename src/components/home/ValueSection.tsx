@@ -1,64 +1,32 @@
-import { timeline, values } from "../../data/home";
+import { values } from "../../data/home";
 import { useLang } from "../../i18n";
-import { Icon } from "../Icon";
-import { SectionHead, container } from "./Section";
+import { Mixed } from "../Mixed";
+import { container, sectionY } from "./Section";
 
-/** Home Page sheet §2: Value Proposition. 4 value cards and the timeline («تایم لاین ؟»).
- *  The other open option («نقشه تعاملی توزیع ؟») is now the hero's first slide. */
+/** Home Page sheet §2: value proposition. The company's own mission as the statement, then the
+ *  four things it does (catalogue capabilities). The distribution map is the hero's first slide. */
 export default function ValueSection() {
-  const { t } = useLang();
-
+  const { t, href } = useLang();
   return (
-    <section aria-labelledby="values-title" className="bg-white py-16 sm:py-20">
+    <section aria-labelledby="values-title" className={`bg-white ${sectionY}`}>
       <div className={container}>
-        <SectionHead id="values-title" eyebrow={values.eyebrow} title={values.title} />
-
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[1.6fr_1fr]">
+          <h2 id="values-title" className="display text-storm-10">{t(values.title)}</h2>
+          <p className="max-w-xl text-lg leading-9 text-storm-30">{t(values.text)}</p>
+        </div>
+        <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {values.items.map((v) => (
-            <li key={v.title.en} className="group rounded-2xl border border-storm-90 bg-white p-6 transition-shadow hover:shadow-[var(--shadow-card)]">
-              <span className="grid size-12 place-items-center rounded-xl bg-okr-90 text-lg text-storm-20 transition-colors group-hover:bg-okr-50">
-                <Icon name={v.icon} />
-              </span>
-              <h3 className="mt-5 text-lg font-bold text-storm-10">{t(v.title)}</h3>
-              <p className="mt-2 text-[0.92rem] leading-7 text-storm-40">{t(v.text)}</p>
+            <li key={v.title.en}>
+              <a href={href(v.href)} className="group block h-full border-t-4 border-storm-90 pt-6 transition-colors hover:border-okr-50">
+                <h3 className="text-lg font-extrabold leading-8 text-storm-10">{t(v.title)}</h3>
+                <p className="mt-3 leading-8 text-storm-30">
+                  <Mixed>{t(v.text)}</Mixed>
+                </p>
+              </a>
             </li>
           ))}
         </ul>
-
-        {/* Timeline. The sheet's other open option, the interactive distribution map, moved to the
-            hero slider at the client's request (it is the value proposition). */}
-        <div className="mt-12 rounded-3xl border border-storm-90 bg-okr-99 p-5 sm:p-7">
-          <Timeline />
-        </div>
       </div>
     </section>
-  );
-}
-
-/* ---------- Company timeline ---------- */
-function Timeline() {
-  const { t } = useLang();
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-lg font-extrabold text-storm-10">{t(values.timelineTitle)}</h3>
-      </div>
-      <ol className="relative mt-6 grid gap-6 md:grid-cols-5 md:gap-4">
-        <span aria-hidden="true" className="absolute inset-y-0 start-[9px] w-0.5 bg-storm-90 md:inset-x-0 md:top-[9px] md:bottom-auto md:h-0.5 md:w-auto" />
-        {timeline.map((m, i) => (
-          <li key={m.year.en} className="relative ps-9 md:ps-0 md:pt-9">
-            <span
-              aria-hidden="true"
-              className={`absolute start-0 top-0 grid size-5 place-items-center rounded-full ring-4 ring-okr-99 ${
-                i === timeline.length - 1 ? "bg-okr-50" : "bg-storm-20"
-              }`}
-            />
-            <p className="text-xl font-extrabold text-storm-10">{t(m.year)}</p>
-            <p className="mt-1 font-bold text-storm-20">{t(m.title)}</p>
-            <p className="mt-1 text-sm leading-7 text-storm-40">{t(m.text)}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
   );
 }

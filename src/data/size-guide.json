@@ -1,0 +1,473 @@
+[
+ {
+  "id": "fortinet",
+  "name": "Fortinet",
+  "nameFa": "فورتی‌نت",
+  "tagline": {
+   "fa": "معماری یکپارچه امنیت، شبکه و زیرساخت سازمانی",
+   "en": "One architecture for security, networking and infrastructure"
+  },
+  "guide": {
+   "fa": "انتخاب نهایی تجهیزات باید بر اساس تعداد کاربران و شعب، حجم و نوع ترافیک، Throughput، تعداد Concurrent Sessions، سرویس‌های امنیتی فعال مانند IPS، Application Control و SSL Inspection، ظرفیت VPN، الزامات SD-WAN و توپولوژی شبکه انجام شود.",
+   "en": "The final choice depends on users and branches, traffic, throughput, concurrent sessions, active security services, VPN capacity, SD-WAN needs and network topology."
+  },
+  "tiers": [
+   {
+    "size": "small",
+    "title": {
+     "fa": "سازمان کوچک",
+     "en": "Branch / Small Office"
+    },
+    "text": {
+     "fa": "مناسب برای شعب و دفاتر با مقیاس محدود.",
+     "en": "For branches and small offices."
+    },
+    "image": "forti-small",
+    "models": [
+     {
+      "name": "FG-40F",
+      "href": "/products/fortigate-fg-40f/"
+     },
+     {
+      "name": "FG-50G",
+      "href": "/products/fortigate-fg-50g/"
+     },
+     {
+      "name": "FG-60F",
+      "href": "/products/fortigate-fg-60f/"
+     },
+     {
+      "name": "FG-70G",
+      "href": "/products/fortigate-fg-70g/"
+     },
+     {
+      "name": "FG-90G",
+      "href": "/products/fortigate-fg-90g/"
+     }
+    ]
+   },
+   {
+    "size": "mid",
+    "title": {
+     "fa": "سازمان متوسط",
+     "en": "Mid-Size Enterprise"
+    },
+    "text": {
+     "fa": "مناسب برای دفتر مرکزی، Campus و شبکه‌های با ترافیک متوسط تا بالا.",
+     "en": "For head offices, campuses and medium to high traffic."
+    },
+    "image": "forti-mid",
+    "models": [
+     {
+      "name": "FG-100F",
+      "href": "/products/fortigate-fg-100f/"
+     },
+     {
+      "name": "FG-120G",
+      "href": "/products/fortigate-fg-120g/"
+     },
+     {
+      "name": "FG-200G",
+      "href": "/products/fortigate-fg-200g/"
+     },
+     {
+      "name": "FG-400F",
+      "href": "/products/fortigate-fg-400f/"
+     }
+    ]
+   },
+   {
+    "size": "enterprise",
+    "title": {
+     "fa": "سازمان بزرگ",
+     "en": "Enterprise / Data Center"
+    },
+    "text": {
+     "fa": "مناسب برای Enterprise، دیتاسنتر و محیط‌های با ترافیک و ظرفیت بالا.",
+     "en": "For enterprises, data centres and high-capacity traffic."
+    },
+    "image": "forti-large",
+    "models": [
+     {
+      "name": "FG-600F",
+      "href": "/products/fortigate-fg-600f/"
+     },
+     {
+      "name": "FG-700G",
+      "href": "/products/fortigate-fg-700g/"
+     },
+     {
+      "name": "FG-900G",
+      "href": "/products/fortigate-fg-900g/"
+     },
+     {
+      "name": "FG-1000F",
+      "href": "/products/fortigate-fg-1000f/"
+     },
+     {
+      "name": "FG-1800F",
+      "href": "/products/fortigate-fg-1800f/"
+     },
+     {
+      "name": "FG-3000F",
+      "href": "/products/fortigate-fg-3000f/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sophos",
+  "name": "Sophos",
+  "nameFa": "سوفوس",
+  "tagline": {
+   "fa": "معماری یکپارچه امنیت سایبری و حفاظت سازمانی",
+   "en": "One architecture for cybersecurity and protection"
+  },
+  "guide": {
+   "fa": "انتخاب راهکارهای سوفوس باید بر اساس تعداد کاربران و شعب، حجم و نوع ترافیک، Throughput، Concurrent Sessions، سرویس‌های امنیتی فعال، ظرفیت VPN، الزامات SD-WAN، تعداد و نوع Endpoint و حجم رخدادهای امنیتی انجام شود.",
+   "en": "The final choice depends on users and branches, traffic, throughput, concurrent sessions, active security services, VPN capacity, SD-WAN needs and endpoints."
+  },
+  "tiers": [
+   {
+    "size": "small",
+    "title": {
+     "fa": "سازمان کوچک",
+     "en": "Branch / Small Office"
+    },
+    "text": {
+     "fa": "مناسب برای دفاتر و شعب کوچک با تعداد کاربر و ترافیک محدود.",
+     "en": "For small offices and branches with limited users and traffic."
+    },
+    "image": "sophos-small",
+    "models": [
+     {
+      "name": "XGS 87",
+      "href": "/products/sophos-xgs-87/"
+     },
+     {
+      "name": "XGS 107",
+      "href": "/products/sophos-xgs-107/"
+     },
+     {
+      "name": "XGS 116",
+      "href": "/products/sophos-xgs-116/"
+     },
+     {
+      "name": "XGS 126",
+      "href": "/products/sophos-xgs-126/"
+     }
+    ]
+   },
+   {
+    "size": "mid",
+    "title": {
+     "fa": "سازمان متوسط",
+     "en": "Mid-Size Enterprise"
+    },
+    "text": {
+     "fa": "مناسب برای دفاتر مرکزی و سازمان‌های متوسط با ترافیک و سرویس‌های امنیتی متوسط تا بالا.",
+     "en": "For head offices and mid-size organisations."
+    },
+    "image": "sophos-mid",
+    "models": [
+     {
+      "name": "XGS 136",
+      "href": "/products/sophos-xgs-136/"
+     },
+     {
+      "name": "XGS 2100",
+      "href": "/products/sophos-xgs-2100/"
+     }
+    ]
+   },
+   {
+    "size": "enterprise",
+    "title": {
+     "fa": "سازمان بزرگ",
+     "en": "Enterprise / Data Center"
+    },
+    "text": {
+     "fa": "مناسب برای سازمان‌های بزرگ، دیتاسنترها و محیط‌های با ترافیک و الزامات امنیتی بالا.",
+     "en": "For large organisations and data centres with high security requirements."
+    },
+    "image": "sophos-large",
+    "models": [
+     {
+      "name": "XGS 2300",
+      "href": "/products/sophos-xgs-2300/"
+     },
+     {
+      "name": "XGS 3100",
+      "href": "/products/sophos-xgs-3100/"
+     },
+     {
+      "name": "XGS 3300",
+      "href": "/products/sophos-xgs-3300/"
+     },
+     {
+      "name": "XGS 4300",
+      "href": "/products/sophos-xgs-4300/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "synology",
+  "name": "Synology",
+  "nameFa": "سینولوژی",
+  "tagline": {
+   "fa": "زیرساخت ذخیره‌سازی، مدیریت داده و تداوم کسب‌وکار",
+   "en": "Storage, data management and business continuity"
+  },
+  "guide": {
+   "fa": "مدل‌های زیر پیکربندی‌های مرجع برای سناریوهای متداول سازمانی هستند. انتخاب نهایی باید بر اساس Usable Capacity، Workload، Performance، Network، Data Protection، Availability، RPO/RTO، Expansion، Drive Bay و مشخصات Drive و با درنظرگرفتن نیاز فعلی و رشد آتی سازمان انجام شود.",
+   "en": "These are reference models for common scenarios. The final choice depends on usable capacity, workload, performance, availability, RPO/RTO and expansion."
+  },
+  "tiers": [
+   {
+    "size": "small",
+    "title": {
+     "fa": "دفاتر کوچک و شعب",
+     "en": "Small Office / Branch"
+    },
+    "text": {
+     "fa": "مناسب برای File Sharing، Backup و Private Cloud سبک در دفاتر کوچک و شعب سازمانی.",
+     "en": "File sharing, backup and a light private cloud for small offices and branches."
+    },
+    "image": "syno-small",
+    "models": [
+     {
+      "name": "DS225+",
+      "href": "/products/synology-ds225-plus/"
+     },
+     {
+      "name": "DS725+",
+      "href": "/products/synology-ds725-plus/"
+     }
+    ]
+   },
+   {
+    "size": "smb",
+    "title": {
+     "fa": "کسب‌وکارهای کوچک و متوسط",
+     "en": "SMB / Business"
+    },
+    "text": {
+     "fa": "مناسب برای File Services، Backup، Snapshot و Data Services در محیط‌های چندکاربره، با قابلیت بهره‌گیری از NVMe، شبکه پرسرعت و Expansion متناسب با مدل.",
+     "en": "File services, backup and snapshots for multi-user environments, with NVMe and expansion on supported models."
+    },
+    "image": "syno-smb",
+    "models": [
+     {
+      "name": "DS925+",
+      "href": "/products/synology-ds925-plus/"
+     },
+     {
+      "name": "DS1525+",
+      "href": "/products/synology-ds1525-plus/"
+     }
+    ]
+   },
+   {
+    "size": "mid",
+    "title": {
+     "fa": "سازمان‌های متوسط و واحدهای تخصصی",
+     "en": "Mid-Size / Department"
+    },
+    "text": {
+     "fa": "مناسب برای ظرفیت بالاتر، Workload چندکاربره، Backup، Storage و Snapshot؛ با طراحی 8-Bay، قابلیت بهره‌گیری از NVMe، شبکه پرسرعت و امکان Expansion.",
+     "en": "Higher capacity, multi-user workloads, backup and snapshots in an 8-bay design."
+    },
+    "image": "syno-mid",
+    "models": [
+     {
+      "name": "DS1825+",
+      "href": "/products/synology-ds1825-plus/"
+     }
+    ]
+   },
+   {
+    "size": "enterprise",
+    "title": {
+     "fa": "سازمان‌های بزرگ و مراکز داده",
+     "en": "Enterprise / Data Center"
+    },
+    "text": {
+     "fa": "مناسب برای Enterprise Storage، Backup، Virtualization و High Availability در محیط‌هایی با نیاز به ظرفیت، Performance، Expansion و سطح بالاتری از دسترس‌پذیری.",
+     "en": "Enterprise storage, backup, virtualization and high availability."
+    },
+    "image": "syno-large",
+    "models": [
+     {
+      "name": "RS3621xs+",
+      "href": "/products/synology-rs3621xs-plus/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qnap",
+  "name": "QNAP",
+  "nameFa": "کیونپ",
+  "tagline": {
+   "fa": "زیرساخت یکپارچه ذخیره‌سازی و حفاظت از داده",
+   "en": "One infrastructure for storage and data protection"
+  },
+  "guide": {
+   "fa": "انتخاب نهایی باید بر اساس شاخص‌هایی مانند Raw Usable Capacity، Workload، Performance، Network، Data Protection، Availability، Drive Bay و Expansion و با درنظرگرفتن نیاز فعلی و رشد آتی سازمان انجام شود.",
+   "en": "The final choice depends on usable capacity, workload, performance, data protection, availability, drive bays and expansion."
+  },
+  "tiers": [
+   {
+    "size": "small",
+    "title": {
+     "fa": "دفاتر کوچک و شعب",
+     "en": "Small Office / Branch"
+    },
+    "text": {
+     "fa": "مدل‌های Entry-Level و Mid-Range برای File Sharing، Backup، Centralized Storage و Private Cloud سبک؛ با تمرکز بر سادگی، ظرفیت و هزینه مالکیت.",
+     "en": "Entry-level and mid-range models for file sharing, backup and a light private cloud."
+    },
+    "image": "qnap-small",
+    "models": []
+   },
+   {
+    "size": "smb",
+    "title": {
+     "fa": "کسب‌وکارهای کوچک و متوسط",
+     "en": "SMB / Business"
+    },
+    "text": {
+     "fa": "مدل‌های چند بِی (Bay) با 2.5GbE یا بالاتر، SSD/NVMe و Expansion برای File Services، Backup، Snapshot و Collaboration چندکاربره.",
+     "en": "Multi-bay models with 2.5GbE or faster, SSD/NVMe and expansion."
+    },
+    "image": "qnap-smb",
+    "models": []
+   },
+   {
+    "size": "mid",
+    "title": {
+     "fa": "سازمان‌های متوسط و واحدهای تخصصی",
+     "en": "Mid-Size / Department"
+    },
+    "text": {
+     "fa": "مدل‌های دارای CPU و RAM قدرتمندتر، شبکه پرسرعت، PCIe Expansion و SSD/NVMe برای Backup Infrastructure، Virtualization، File Services و Data Services.",
+     "en": "Stronger CPU and RAM, fast networking and PCIe expansion for backup and virtualization."
+    },
+    "image": "qnap-mid",
+    "models": []
+   },
+   {
+    "size": "enterprise",
+    "title": {
+     "fa": "سازمان‌های بزرگ و مراکز داده",
+     "en": "Enterprise / Data Center"
+    },
+    "text": {
+     "fa": "مدل‌های Rackmount و سازمانی برای Enterprise Storage، Backup، Virtualization و Disaster Recovery؛ با قابلیت‌هایی مانند ECC Memory، Redundant Power Supply، شبکه پرسرعت، PCIe Expansion و High Availability در مدل‌های منتخب.",
+     "en": "Rackmount models for enterprise storage, virtualization and disaster recovery."
+    },
+    "image": "qnap-large",
+    "models": []
+   }
+  ]
+ },
+ {
+  "id": "kaspersky",
+  "name": "Kaspersky",
+  "nameFa": "کسپرسکی",
+  "tagline": {
+   "fa": "پلتفرم یکپارچه حفاظت و پاسخ به تهدیدات سایبری",
+   "en": "One platform for protection and threat response"
+  },
+  "guide": {
+   "fa": "در کسپرسکی، انتخاب راهکار بر اساس تعداد و نوع Endpoint و Server، سطح بلوغ امنیتی، پیچیدگی زیرساخت، نیاز به EDR/XDR، حجم و منابع داده‌های امنیتی و الزامات Cloud و OT انجام می‌شود.",
+   "en": "The final choice depends on endpoints and servers, security maturity, infrastructure complexity, EDR/XDR needs, and cloud and OT requirements."
+  },
+  "tiers": [
+   {
+    "size": "small",
+    "title": {
+     "fa": "سازمان کوچک",
+     "en": "Small Business"
+    },
+    "text": {
+     "fa": "مناسب برای حفاظت Endpoint و سازمان‌هایی با ساختار ساده مدیریت امنیت.",
+     "en": "Endpoint protection with simple security management."
+    },
+    "image": "kas-foundations",
+    "models": [
+     {
+      "name": "Next EDR Foundations",
+      "href": "/products/kaspersky-next-edr-foundations/"
+     }
+    ]
+   },
+   {
+    "size": "mid",
+    "title": {
+     "fa": "سازمان متوسط",
+     "en": "Mid-Size Enterprise"
+    },
+    "text": {
+     "fa": "مناسب برای سازمان‌هایی با نیاز به EDR/XDR و قابلیت‌های پیشرفته‌تر تشخیص و پاسخ.",
+     "en": "For organisations that need EDR/XDR and stronger detection and response."
+    },
+    "image": "kas-optimum",
+    "models": [
+     {
+      "name": "Next EDR Optimum",
+      "href": "/products/kaspersky-next-edr-optimum/"
+     },
+     {
+      "name": "Next XDR Optimum",
+      "href": "/products/kaspersky-next-xdr-optimum/"
+     }
+    ]
+   },
+   {
+    "size": "enterprise",
+    "title": {
+     "fa": "سازمان بزرگ",
+     "en": "Enterprise / SOC"
+    },
+    "text": {
+     "fa": "مناسب برای سازمان‌های دارای تیم امنیتی تخصصی یا SOC و نیازمند Threat Hunting و تحلیل پیشرفته.",
+     "en": "For teams with a SOC that need threat hunting and advanced analysis."
+    },
+    "image": "kas-xdr",
+    "models": [
+     {
+      "name": "Next EDR Expert",
+      "href": "/products/kaspersky-next-edr-expert/"
+     },
+     {
+      "name": "Next XDR Expert",
+      "href": "/products/kaspersky-next-xdr-expert/"
+     }
+    ]
+   },
+   {
+    "size": "industrial",
+    "title": {
+     "fa": "زیرساخت صنعتی",
+     "en": "OT / Critical Infrastructure"
+    },
+    "text": {
+     "fa": "مناسب برای حفاظت از OT، IACS، SCADA و زیرساخت‌های صنعتی و حیاتی.",
+     "en": "Protection for OT, IACS, SCADA and critical infrastructure."
+    },
+    "image": "kas-ics",
+    "models": [
+     {
+      "name": "Industrial CyberSecurity",
+      "href": "/products/kaspersky-industrial-cybersecurity/"
+     }
+    ]
+   }
+  ]
+ }
+]

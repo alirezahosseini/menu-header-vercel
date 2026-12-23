@@ -1,0 +1,222 @@
+{
+ "timeline": [
+  {
+   "year": {
+    "fa": "۱۳۸۷",
+    "en": "2008"
+   },
+   "title": {
+    "fa": "شکل‌گیری کسب‌وکار",
+    "en": "The business begins"
+   },
+   "text": {
+    "fa": "تاسیس و شروع فعالیت مانتکو در حوزه تجهیزات و فناوری اطلاعات.",
+    "en": "Manetco is founded and starts in IT equipment."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۳۸۸",
+    "en": "2009"
+   },
+   "title": {
+    "fa": "توسعه سبد محصولات",
+    "en": "A wider portfolio"
+   },
+   "text": {
+    "fa": "اخذ نمایندگی Kaspersky و گسترش فعالیت در حوزه زیرساخت شبکه.",
+    "en": "Kaspersky partnership and expansion into network infrastructure."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۳۸۹",
+    "en": "2010"
+   },
+   "title": {
+    "fa": "توسعه خدمات و بازار مشتریان",
+    "en": "Services and customers"
+   },
+   "text": {
+    "fa": "گسترش بازار مشتریان از طریق عقد قراردادهای خدمات پشتیبانی با سازمان‌های دولتی.",
+    "en": "Support contracts with government organisations."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۳۹۱",
+    "en": "2012"
+   },
+   "title": {
+    "fa": "توسعه جغرافیایی",
+    "en": "New geography"
+   },
+   "text": {
+    "fa": "تاسیس دفتر تهران و توسعه ظرفیت ارائه خدمات.",
+    "en": "The Tehran office opens."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۳۹۲",
+    "en": "2013"
+   },
+   "title": {
+    "fa": "توسعه همکاری‌های تجاری",
+    "en": "Commercial partnerships"
+   },
+   "text": {
+    "fa": "اخذ نمایندگی رسمی Cyberoam و گسترش همکاری با برندهای تخصصی.",
+    "en": "Official Cyberoam partnership."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۳۹۳",
+    "en": "2014"
+   },
+   "title": {
+    "fa": "توسعه تخصصی راهکارها",
+    "en": "Specialist solutions"
+   },
+   "text": {
+    "fa": "توسعه سبد محصولات امنیت شبکه با تمرکز بر راهکارهای Fortinet.",
+    "en": "Network security portfolio grows around Fortinet."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۳۹۵",
+    "en": "2016"
+   },
+   "title": {
+    "fa": "توسعه تجارت بین‌الملل",
+    "en": "International trade"
+   },
+   "text": {
+    "fa": "آغاز فعالیت در بازرگانی خارجی و توسعه تامین لایسنس‌های اورجینال.",
+    "en": "Foreign trade begins, with original licence supply."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۳۹۷",
+    "en": "2018"
+   },
+   "title": {
+    "fa": "توسعه زنجیره تامین",
+    "en": "Supply chain"
+   },
+   "text": {
+    "fa": "گسترش واردات تجهیزات تخصصی امنیت شبکه.",
+    "en": "More imports of specialist security equipment."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۳۹۸",
+    "en": "2019"
+   },
+   "title": {
+    "fa": "توسعه سبد راهکارها",
+    "en": "Storage joins the portfolio"
+   },
+   "text": {
+    "fa": "ورود به حوزه ذخیره‌سازی و افزودن تجهیزات و راهکارهای آن به سبد محصولات.",
+    "en": "Storage equipment and solutions are added."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۴۰۱",
+    "en": "2022"
+   },
+   "title": {
+    "fa": "توسعه ساختار گروه",
+    "en": "A group structure"
+   },
+   "text": {
+    "fa": "تاسیس شرکت ماهان شبکه ایمن پارسیان در مسیر توسعه گروه مانتکو.",
+    "en": "Mahan Shabake Imen Parsian is founded."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۴۰۲",
+    "en": "2023"
+   },
+   "title": {
+    "fa": "توسعه حضور منطقه‌ای",
+    "en": "Regional presence"
+   },
+   "text": {
+    "fa": "تاسیس شعبه امارات متحده عربی و آغاز حضور رسمی در بازار منطقه‌ای.",
+    "en": "The United Arab Emirates branch opens."
+   }
+  },
+  {
+   "year": {
+    "fa": "۱۴۰۴",
+    "en": "2025"
+   },
+   "title": {
+    "fa": "تحول سازمانی",
+    "en": "Organisational change"
+   },
+   "text": {
+    "fa": "بازطراحی ساختار سازمانی با رویکرد توسعه کسب‌وکار و افزایش سهم بازارهای خارجی.",
+    "en": "The organisation is redesigned for growth in foreign markets."
+   }
+  }
+ ],
+ "certificates": [
+  {
+   "title": {
+    "fa": "عضو نظام صنفی رایانه‌ای کشور",
+    "en": "Member of Iran's ICT Guild Organization"
+   },
+   "image": "cert-nezam",
+   "issuer": ""
+  },
+  {
+   "title": {
+    "fa": "گواهینامه صلاحیت خدمات انفورماتیک",
+    "en": "Informatics services qualification certificate"
+   },
+   "image": "cert-informatics",
+   "issuer": ""
+  },
+  {
+   "title": {
+    "fa": "پروانه افتا (نصب و پشتیبانی محصولات فتا)",
+    "en": "AFTA licence (installing and supporting security products)"
+   },
+   "image": "cert-afta-products",
+   "issuer": ""
+  },
+  {
+   "title": {
+    "fa": "پروانه افتا (امن‌سازی و مقاوم‌سازی سامانه‌ها، زیرساخت‌ها و سرویس‌ها)",
+    "en": "AFTA licence (hardening systems, infrastructure and services)"
+   },
+   "image": "cert-afta-hardening",
+   "issuer": ""
+  },
+  {
+   "title": {
+    "fa": "گواهینامه بین‌المللی سیستم مدیریت خدمات (ISO/IEC 20000-1)",
+    "en": "IT service management (ISO/IEC 20000-1)"
+   },
+   "image": "cert-iso-20000",
+   "issuer": "TÜV"
+  },
+  {
+   "title": {
+    "fa": "گواهینامه بین‌المللی سیستم مدیریت امنیت اطلاعات و سایبری (ISO/IEC 27001)",
+    "en": "Information security management (ISO/IEC 27001)"
+   },
+   "image": "cert-iso-27001",
+   "issuer": "TÜV"
+  }
+ ]
+}

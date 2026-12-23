@@ -36,7 +36,7 @@ export const heroSlides: HeroSlide[] = [
     title: t("از مبدا برند تا سراسر ایران", "From the brand's home country to all of Iran"),
     subtitle: t("واردات از مبدا، توزیع از تهران و شیراز", "Imported at source, distributed from Tehran and Shiraz"),
     text: t(
-      "برندهای سبد مانتکو از کشور سازنده تامین و از دفتر مرکزی تهران و مرکز جنوب در شیراز به سازمان‌ها در سراسر کشور می‌رسند.",
+      "برندهای سبد مانتکو از کشور سازنده تامین و از دفتر مرکزی تهران و دفتر جنوب در شیراز به سازمان‌ها در سراسر کشور می‌رسند.",
       "The brands in Manetco's portfolio are sourced from their home countries and reach organisations across the country from our Tehran head office and our southern base in Shiraz.",
     ),
     primary: { label: t("مشاهده برندها", "View brands"), href: "/brands/" },

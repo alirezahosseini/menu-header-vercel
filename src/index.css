@@ -84,6 +84,12 @@
   --animate-spin-slow: spin 6s linear infinite;
 }
 
+/* Scoop corner geometry: registered as lengths so script reads them in px */
+@property --scoop-badge { syntax: "<length>"; initial-value: 56px; inherits: true; }
+@property --scoop-gap { syntax: "<length>"; initial-value: 8px; inherits: true; }
+@property --scoop-fillet { syntax: "<length>"; initial-value: 24px; inherits: true; }
+@property --scoop-radius { syntax: "<length>"; initial-value: 24px; inherits: true; }
+
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -587,4 +593,71 @@
     & .bm-chip--start { right: 12px; top: 0; translate: 0 -50%; }
     & .bm-chip--end { left: 12px; top: 0; translate: 0 -50%; }
   }
+}
+
+/* =====================================================================
+   Home page: section type, scrolling rows, scoop-corner cards
+   ===================================================================== */
+@layer components {
+  .display { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); font-weight: 800; line-height: 1.45; }
+
+  /* One full-bleed row; the first item lines up with the page container (1360px, 16/24px gutters) */
+  .rail-box { container-type: inline-size; } /* cqi, not vw: vw may or may not include the scrollbar */
+  .rail {
+    --rail-gutter: 1rem;
+    @media (min-width: 64rem) { --rail-gutter: max(1.5rem, calc((100cqi - 1360px) / 2 + 1.5rem)); }
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--rail-gutter);
+    scrollbar-width: none; /* buttons + position bar instead */
+    &:focus-visible { outline-offset: -3px; }
+  }
+  .rail-track {
+    display: flex;
+    gap: 1.25rem;
+    width: max-content;
+    padding-block: 4px;
+    & > li { flex: none; scroll-snap-align: start; }
+    /* margins, not padding, so the end gutter also scrolls */
+    & > li:first-child { margin-inline-start: var(--rail-gutter); }
+    & > li:last-child { margin-inline-end: var(--rail-gutter); }
+  }
+
+  .scoop { position: relative; isolation: isolate; height: 100%; }
+  .scoop-surface {
+    position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+    & path { fill: var(--scoop-fill, var(--color-storm-90)); stroke: transparent; stroke-width: 2.5; transition: fill 0.2s ease; }
+  }
+  .scoop-badge {
+    position: absolute;
+    display: grid; place-items: center;
+    width: var(--scoop-badge); height: var(--scoop-badge);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .scoop[data-corner$="left"] .scoop-badge { left: 0; }
+  .scoop[data-corner$="right"] .scoop-badge { right: 0; }
+  .scoop[data-corner^="top"] .scoop-badge { top: 0; }
+  .scoop[data-corner^="bottom"] .scoop-badge { bottom: 0; }
+
+  .product-card {
+    & .scoop-badge { background: var(--color-storm-20); color: var(--color-okr-50); transition: background-color 0.2s ease, color 0.2s ease; }
+    /* the focus ring follows the card's real outline */
+    & a:focus-visible { outline: none; }
+    &:has(a:focus-visible) .scoop-surface path { stroke: var(--color-storm-20); }
+    &:has(a:focus-visible) .scoop-badge { background: var(--color-okr-50); color: var(--color-storm-10); }
+    @media (hover: hover) {
+      &:hover .scoop-badge { background: var(--color-okr-50); color: var(--color-storm-10); }
+    }
+  }
+
+  /* Size guide: tiers step up in order when a brand is chosen */
+  @media (prefers-reduced-motion: no-preference) {
+    .guide-steps > li { animation: guide-rise 0.45s var(--ease-out-quart) both; }
+    .guide-steps > li:nth-child(2) { animation-delay: 60ms; }
+    .guide-steps > li:nth-child(3) { animation-delay: 120ms; }
+    .guide-steps > li:nth-child(4) { animation-delay: 180ms; }
+  }
+  @keyframes guide-rise { from { opacity: 0; translate: 0 16px; } }
 }

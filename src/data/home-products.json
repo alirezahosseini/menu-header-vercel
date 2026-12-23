@@ -1,0 +1,240 @@
+{
+ "categories": {
+  "fortigate": {
+   "fa": "فورتی گیت",
+   "en": "FortiGate"
+  },
+  "synology": {
+   "fa": "سینولوژی",
+   "en": "Synology"
+  },
+  "sophos": {
+   "fa": "سوفوس",
+   "en": "Sophos"
+  },
+  "kaspersky": {
+   "fa": "کسپرسکی",
+   "en": "Kaspersky"
+  },
+  "fortianalyzer": {
+   "fa": "فورتی آنالایزر",
+   "en": "FortiAnalyzer"
+  },
+  "fortiweb": {
+   "fa": "فورتی وب",
+   "en": "FortiWeb"
+  },
+  "fortimail": {
+   "fa": "فورتی میل",
+   "en": "FortiMail"
+  },
+  "cyberoam": {
+   "fa": "سایبروم",
+   "en": "Cyberoam"
+  },
+  "dell": {
+   "fa": "Dell EMC",
+   "en": "Dell EMC"
+  }
+ },
+ "items": [
+  {
+   "id": 3825,
+   "cat": "fortigate",
+   "model": "FortiGate 200G",
+   "href": "/products/fortigate-fg-200g/",
+   "fa": "فایروال نسل جدید فورتی گیت 200G؛ مناسب برای دفتر مرکزی، Campus و شبکه‌های با ترافیک متوسط تا بالا.",
+   "en": "Next-generation firewall for head offices, campuses and medium to high traffic.",
+   "image": "fortigate-fg-200g"
+  },
+  {
+   "id": 4912,
+   "cat": "synology",
+   "model": "Synology RS3621xs+",
+   "href": "/products/synology-rs3621xs-plus/",
+   "fa": "ذخیره‌ساز سینولوژی RS3621xs+؛ مناسب برای Enterprise Storage، Backup، Virtualization و High Availability در محیط‌های نیازمند ظرفیت و دسترس‌پذیری بالا.",
+   "en": "Enterprise storage, backup, virtualization and high availability.",
+   "image": "syno-large"
+  },
+  {
+   "id": 4894,
+   "cat": "sophos",
+   "model": "Sophos XGS 116",
+   "href": "/products/sophos-xgs-116/",
+   "fa": "فایروال سوفوس XGS 116؛ مناسب برای دفاتر و شعب کوچک با تعداد کاربر و ترافیک محدود.",
+   "en": "Firewall for small offices and branches with limited users and traffic.",
+   "image": "sophos-small",
+   "sample": true
+  },
+  {
+   "id": 4917,
+   "cat": "kaspersky",
+   "model": "Kaspersky Next EDR Optimum",
+   "href": "/products/kaspersky-next-edr-optimum/",
+   "fa": "مناسب برای سازمان‌هایی با نیاز به EDR و قابلیت‌های پیشرفته‌تر تشخیص و پاسخ.",
+   "en": "For organisations that need EDR and stronger detection and response.",
+   "image": "kas-optimum",
+   "sample": true
+  },
+  {
+   "id": 3864,
+   "cat": "fortianalyzer",
+   "model": "FortiAnalyzer 810G",
+   "href": "/products/fortianalyzer-faz-810g/",
+   "image": "fortianalyzer-faz-810g"
+  },
+  {
+   "id": 3844,
+   "cat": "fortiweb",
+   "model": "FortiWeb 400F",
+   "href": "/products/fortiweb-fwb-400f/",
+   "image": "fortiweb-fwb-400f"
+  },
+  {
+   "id": 4890,
+   "cat": "fortimail",
+   "model": "FortiMail",
+   "href": "/products/fortimail/",
+   "fa": "راهکار Secure Email Gateway برای حفاظت از ارتباطات ایمیلی سازمان در برابر بدافزار، هرزنامه و Phishing.",
+   "en": "Secure email gateway against malware, spam and phishing."
+  },
+  {
+   "id": 1557,
+   "cat": "cyberoam",
+   "model": "Cyberoam 15iNG",
+   "href": "/products/cyberoam-15ing-سایبروم-15ing/",
+   "image": "15ing"
+  },
+  {
+   "id": 3032,
+   "cat": "dell",
+   "model": "Dell EMC Unity XT380",
+   "href": "/products/dell-emc-380-ذخیره-ساز-dell-emc-380/",
+   "image": "dell-unity-xt"
+  },
+  {
+   "id": 3797,
+   "cat": "fortigate",
+   "model": "FortiGate 50G",
+   "href": "/products/fortigate-fg-50g/",
+   "fa": "فایروال نسل جدید فورتی گیت 50G؛ مناسب برای شعب و دفاتر با مقیاس محدود.",
+   "en": "Next-generation firewall for branches and small offices.",
+   "image": "fortigate-fg-50g"
+  },
+  {
+   "id": 4907,
+   "cat": "synology",
+   "model": "Synology DS925+",
+   "href": "/products/synology-ds925-plus/",
+   "fa": "ذخیره‌ساز سینولوژی DS925+؛ مناسب برای File Services، Backup، Snapshot و Data Services در محیط‌های چندکاربره.",
+   "en": "File services, backup and snapshots for multi-user environments.",
+   "image": "syno-smb"
+  },
+  {
+   "id": 4898,
+   "cat": "sophos",
+   "model": "Sophos XGS 2100",
+   "href": "/products/sophos-xgs-2100/",
+   "fa": "فایروال سوفوس XGS 2100؛ مناسب برای دفاتر مرکزی و سازمان‌های متوسط با ترافیک و سرویس‌های امنیتی متوسط تا بالا.",
+   "en": "Firewall for head offices and mid-size organisations.",
+   "image": "sophos-mid",
+   "sample": true
+  },
+  {
+   "id": 4921,
+   "cat": "kaspersky",
+   "model": "Kaspersky Next XDR Expert",
+   "href": "/products/kaspersky-next-xdr-expert/",
+   "fa": "پلتفرم XDR برای جمع‌آوری، همبستگی و تحلیل داده‌های امنیتی و پاسخ هماهنگ به تهدیدات.",
+   "en": "XDR platform that correlates security data and coordinates the response.",
+   "image": "kas-xdr"
+  },
+  {
+   "id": 3862,
+   "cat": "fortianalyzer",
+   "model": "FortiAnalyzer 300G",
+   "href": "/products/fortianalyzer-faz-300g/",
+   "image": "fortianalyzer-faz-300g"
+  },
+  {
+   "id": 3851,
+   "cat": "fortiweb",
+   "model": "FortiWeb 600F",
+   "href": "/products/fortiweb-fwb-600f/",
+   "image": "fortiweb-fwb-600f"
+  },
+  {
+   "id": 1598,
+   "cat": "cyberoam",
+   "model": "Cyberoam 1000iNG-XP",
+   "href": "/products/cyberoam-1000ing-xp-سایبروم-1000ing-xp/",
+   "image": "1000ing-xp"
+  },
+  {
+   "id": 3043,
+   "cat": "dell",
+   "model": "Dell EMC Unity XT480",
+   "href": "/products/dell-emc-480/",
+   "image": "dell-unity-xt",
+   "sample": true
+  },
+  {
+   "id": 3835,
+   "cat": "fortigate",
+   "model": "FortiGate 700G",
+   "href": "/products/fortigate-fg-700g/",
+   "fa": "فایروال نسل جدید فورتی گیت 700G؛ مناسب برای Enterprise، دیتاسنتر و محیط‌های با ترافیک و ظرفیت بالا.",
+   "en": "Next-generation firewall for enterprises and data centres.",
+   "image": "fortigate-fg-700g"
+  },
+  {
+   "id": 4910,
+   "cat": "synology",
+   "model": "Synology DS1825+",
+   "href": "/products/synology-ds1825-plus/",
+   "fa": "ذخیره‌ساز سینولوژی DS1825+؛ مناسب برای ظرفیت بالاتر، Workload چندکاربره، Backup، Storage و Snapshot با طراحی ۸ درایو.",
+   "en": "8-bay storage for higher capacity, multi-user workloads and backup.",
+   "image": "syno-mid"
+  },
+  {
+   "id": 4902,
+   "cat": "sophos",
+   "model": "Sophos XGS 3300",
+   "href": "/products/sophos-xgs-3300/",
+   "fa": "فایروال سوفوس XGS 3300؛ مناسب برای سازمان‌های بزرگ، دیتاسنترها و محیط‌های با ترافیک و الزامات امنیتی بالا.",
+   "en": "Firewall for large organisations and data centres.",
+   "image": "sophos-large",
+   "sample": true
+  },
+  {
+   "id": 4925,
+   "cat": "kaspersky",
+   "model": "Kaspersky Industrial CyberSecurity",
+   "href": "/products/kaspersky-industrial-cybersecurity/",
+   "fa": "راهکار حفاظت از زیرساخت‌های OT، IACS و SCADA و محیط‌های صنعتی و حیاتی.",
+   "en": "Protection for OT, IACS and SCADA in industrial environments.",
+   "image": "kas-ics"
+  },
+  {
+   "id": 3866,
+   "cat": "fortianalyzer",
+   "model": "FortiAnalyzer 1000G",
+   "href": "/products/fortianalyzer-faz-1000g/",
+   "image": "fortianalyzer-faz-1000g"
+  },
+  {
+   "id": 3855,
+   "cat": "fortiweb",
+   "model": "FortiWeb 1000F",
+   "href": "/products/fortiweb-fwb-1000f/",
+   "image": "fortiweb-fwb-1000f"
+  },
+  {
+   "id": 1576,
+   "cat": "cyberoam",
+   "model": "Cyberoam 300iNG",
+   "href": "/products/cyberoam-300ing-سایبروم-300ing/",
+   "image": "300ing"
+  }
+ ]
+}
