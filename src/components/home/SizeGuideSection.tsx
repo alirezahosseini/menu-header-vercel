@@ -1,30 +1,37 @@
 import { useEffect, useRef, useState } from "react";
 import { CONSULT, guide, sizeGuide } from "../../data/home";
+import { useMedia } from "../../hooks/useMedia";
 import { useLang } from "../../i18n";
+import { Icon } from "../Icon";
 import { Mixed } from "../Mixed";
-import { SectionHead, btn, container, tabKeys } from "./Section";
-import { SizeGround } from "./SizeGround";
+import { SectionHead, btn, container } from "./Section";
+import { SizeBuilding } from "./SizeBuilding";
+
+type Brand = (typeof sizeGuide)[number];
 
 const photo = (name: string) => `/images/catalogue/${name}.webp`;
-/** The consultation form's product option (index) for each brand */
-const formProduct: Record<string, number> = { fortinet: 0, sophos: 0, synology: 1, qnap: 1, kaspersky: 2 };
+const brand = (id: string) => sizeGuide.find((b) => b.id === id)!;
+
+/** The catalogue sizes each brand differently: the tiers that answer one size */
+const tiersFor = (b: Brand, level: number) => {
+  const wanted = guide.sizes[level].tiers;
+  return b.tiers.filter((x) => wanted.includes(x.size));
+};
 
 /**
- * Which model for which organisation size, per brand. Text and models: the client's catalogue.
- * The sizes stand on ground that rises with them; the chosen size stays when the brand changes.
+ * Which model for which organisation size. Text and models: the client's catalogue.
+ * Visitors know their size, not their brand: they choose the size and every brand answers.
  */
 export default function SizeGuideSection() {
-  const { t, href, dir, lang } = useLang();
-  const [tab, setTab] = useState(0);
-  const [size, setSize] = useState("mid");
-  const b = sizeGuide[tab];
-  // Not every brand has every size: the middle one stands in
-  const has = b.tiers.some((x) => x.size === size);
-  const pick = b.tiers.findIndex((x) => x.size === (has ? size : "mid"));
-  const tier = b.tiers[pick];
+  const { t, href, lang } = useLang();
+  const wide = useMedia("(min-width: 64rem)");
+  const [level, setLevel] = useState(1);
+  const [open, setOpen] = useState<string | null>(null); // narrow: all closed; wide: always one, Fortinet first
+  const size = guide.sizes[level];
   const section = useRef<HTMLElement>(null);
+  const comma = lang === "fa" ? "، " : ", ";
 
-  // Fetch every brand's photos as the section comes near, so switching brand never shows gaps
+  // Fetch every photo as the section comes near, so changing size never shows gaps
   useEffect(() => {
     const io = new IntersectionObserver(
       ([e]) => {
@@ -38,72 +45,104 @@ export default function SizeGuideSection() {
     return () => io.disconnect();
   }, []);
 
-  return (
-    <section ref={section} aria-labelledby="guide-title" className="overflow-x-clip bg-storm-90 pt-20 sm:pt-28">
-      <div className={container}>
-        <SectionHead id="guide-title" title={guide.title} text={guide.text} />
-        <div role="tablist" aria-labelledby="guide-title" className="mt-8 flex flex-wrap gap-x-7 gap-y-1 sm:gap-x-10">
-          {sizeGuide.map((x, i) => (
-            <button
-              key={x.id}
-              type="button"
-              role="tab"
-              id={`guide-tab-${x.id}`}
-              aria-selected={i === tab}
-              aria-controls="guide-panel"
-              tabIndex={i === tab ? 0 : -1}
-              onClick={() => setTab(i)}
-              onKeyDown={(e) => tabKeys(e, sizeGuide.length, tab, setTab, dir)}
-              className="latin brand-tab"
-            >
-              {x.name}
-            </button>
+  const consult = (b: Brand, product: number) => ({
+    href: href(CONSULT),
+    "data-consult": true,
+    "data-note": `${b.name}${comma}${t(size.label)}`,
+    "data-product": product,
+  });
+
+  const detail = (id: string, product: number) => {
+    const b = brand(id);
+    return (
+      <div key={id} className="grid gap-x-16 gap-y-6 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid content-start gap-5">
+          {tiersFor(b, level).map((x) => (
+            <div key={x.size}>
+              <h4 className="font-extrabold text-storm-10"><span className="latin">{b.name}</span>{comma}{t(x.title)}</h4>
+              <p className="mt-1 leading-8 text-storm-20"><Mixed>{t(x.text)}</Mixed></p>
+            </div>
           ))}
         </div>
+        <div>
+          <p className="text-[0.95rem] leading-8 text-storm-30"><Mixed>{t(b.guide)}</Mixed></p>
+          <a {...consult(b, product)} className={`${btn.dark} mt-5`}>{t(guide.cta)}</a>
+        </div>
+      </div>
+    );
+  };
+
+  const shown = open ?? "fortinet";
+
+  return (
+    <section ref={section} aria-labelledby="guide-title" className="overflow-x-clip bg-storm-90 pt-20 sm:pt-28">
+      <div className={`${container} grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.15fr]`}>
+        <div className="lg:pb-14">
+          <SectionHead id="guide-title" title={guide.title} text={guide.text} />
+          <fieldset className="mt-8 grid gap-1.5">
+            <legend className="sr-only">{t(guide.sizeLabel)}</legend>
+            {guide.sizes.map((s, i) => (
+              <label key={s.id} className="size-option">
+                <input type="radio" name="guide-size" checked={i === level} onChange={() => setLevel(i)} className="sr-only" />
+                <span className="text-xl font-extrabold sm:text-2xl">{t(s.label)}</span>
+                <span className="size-hint">{t(s.hint)}</span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        <SizeBuilding level={level} onPick={setLevel} />
       </div>
 
-      <div role="tabpanel" id="guide-panel" aria-labelledby={`guide-tab-${b.id}`}>
-        <h3 className={`${container} pt-4 text-lg font-bold leading-9 text-storm-30`}>{t(b.tagline)}</h3>
-        <SizeGround count={b.tiers.length} chosen={pick}>
-          <ol className="size-stops" style={{ gridTemplateColumns: `repeat(${b.tiers.length}, minmax(0, 1fr))` }}>
-            {b.tiers.map((x, i) => (
-              <li key={b.id + x.size}>
-                <button type="button" aria-pressed={i === pick} aria-controls="guide-detail" onClick={() => setSize(x.size)} className="size-stop">
-                  <img src={photo(x.image)} alt="" draggable={false} />
-                  <span className="size-name"><span>{t(x.title)}</span></span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </SizeGround>
-
-        <div className="on-dark relative -mt-px bg-storm-10 pb-10 pt-6 text-white sm:pb-14 sm:pt-10">
-          <div className={container}>
-            <div id="guide-detail" aria-live="polite" className="grid gap-x-16 gap-y-6 lg:min-h-36 lg:grid-cols-[1.1fr_1fr]">
-              <div>
-                <p className="mb-2 text-2xl font-extrabold leading-10 text-okr-50 sm:hidden">{t(tier.title)}</p>
-                <p className="text-lg leading-9 sm:text-xl sm:leading-10"><Mixed>{t(tier.text)}</Mixed></p>
-              </div>
-              {tier.models.length > 0 && (
-                <ul className="flex flex-wrap content-start gap-2.5" aria-label={lang === "fa" ? "مدل‌ها" : "Models"}>
-                  {tier.models.map((m) => (
-                    <li key={m.name}>
-                      <a href={href(m.href)} dir="ltr" className="latin inline-flex min-h-12 items-center rounded-full bg-white/10 px-5 text-lg font-bold text-white transition-colors hover:bg-okr-50 hover:text-storm-10">
-                        {m.name}
-                      </a>
-                    </li>
-                  ))}
+      {/* Under the building: its infrastructure */}
+      <div className="border-t-4 border-storm-10 bg-white pb-16 pt-10 sm:pb-20">
+        <div className={container}>
+          <div className="grid gap-y-10 lg:grid-cols-[2fr_2fr_1fr]">
+            {guide.needs.map((need) => (
+              <div key={need.product} className="guide-need">
+                <h3 className="font-extrabold text-storm-10 lg:max-xl:min-h-12">{t(need.label)}</h3>
+                <ul className={`mt-2 grid lg:mt-6 ${need.brands.length > 1 ? "lg:grid-cols-2" : ""}`}>
+                  {need.brands.map((id) => {
+                    const b = brand(id);
+                    const tiers = tiersFor(b, level);
+                    const image = tiers.find((x) => x.size === size.id)!.image;
+                    const models = tiers.flatMap((x) => x.models);
+                    const on = wide ? shown === id : open === id;
+                    return (
+                      <li key={id} className="guide-brand">
+                        <button
+                          type="button"
+                          aria-expanded={on}
+                          aria-controls={wide ? "guide-detail" : `guide-detail-${id}`}
+                          onClick={() => setOpen(on && !wide ? null : id)}
+                          className="brand-open"
+                        >
+                          <span className="brand-photo"><img key={image} src={photo(image)} alt="" /></span>
+                          <span className="brand-name"><span className="latin">{b.name}</span><Icon name="fa-chevron-down" className="brand-arrow" /></span>
+                        </button>
+                        <div className="brand-models">
+                          {models.length > 0 ? (
+                            <ul aria-label={`${lang === "fa" ? "مدل‌های" : "Models:"} ${b.name}`} className="flex flex-wrap gap-2">
+                              {models.map((m) => (
+                                <li key={m.name}><a href={href(m.href)} dir="ltr" className="latin model">{m.name}</a></li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <a {...consult(b, need.product)} className="model">{t(guide.cta)}</a>
+                          )}
+                        </div>
+                        {!wide && on && <div id={`guide-detail-${id}`} className="pt-4">{detail(id, need.product)}</div>}
+                      </li>
+                    );
+                  })}
                 </ul>
-              )}
-            </div>
+              </div>
+            ))}
           </div>
-        </div>
-
-        <div className={`${container} grid items-center gap-x-16 gap-y-6 py-10 sm:py-14 lg:grid-cols-[1fr_auto]`}>
-          <p className="max-w-4xl leading-8 text-storm-30"><Mixed>{t(b.guide)}</Mixed></p>
-          <a href={href(CONSULT)} data-consult data-note={`${b.name}${lang === "fa" ? "، " : ", "}${t(tier.title)}`} data-product={formProduct[b.id]} className={`${btn.primary} justify-self-start`}>
-            {t(guide.cta)}
-          </a>
+          {wide && (
+            <div id="guide-detail" aria-live="polite" className="mt-10 min-h-60 rounded-3xl bg-storm-90 p-10">
+              {detail(shown, guide.needs.find((n) => n.brands.includes(shown))!.product)}
+            </div>
+          )}
         </div>
       </div>
     </section>

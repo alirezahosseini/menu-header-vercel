@@ -191,7 +191,20 @@ export function mixedProducts(): HomeProduct[] {
 /* ---------------- Which model for which organisation size (catalogue) ---------------- */
 export const guide = {
   title: t("کدام مدل برای اندازه سازمان شما؟", "Which model fits the size of your organisation?"),
-  text: t("برند را انتخاب کنید و مدل‌های متناسب با هر اندازه سازمان را ببینید.", "Choose a brand to see the models for each size of organisation."),
+  text: t("اندازه سازمان را انتخاب کنید تا مدل‌های متناسب هر برند را ببینید.", "Choose the size of your organisation to see the models each brand offers for it."),
+  sizeLabel: t("اندازه سازمان", "Organisation size"),
+  /* `tiers`: the catalogue's own size names that answer each choice */
+  sizes: [
+    { id: "small", tiers: ["small"], label: t("سازمان کوچک", "Small organisation"), hint: t("دفاتر کوچک و شعب", "Small offices and branches") },
+    { id: "mid", tiers: ["smb", "mid"], label: t("سازمان متوسط", "Mid-size organisation"), hint: t("دفتر مرکزی و واحدهای تخصصی", "Head offices and departments") },
+    { id: "enterprise", tiers: ["enterprise", "industrial"], label: t("سازمان بزرگ", "Large organisation"), hint: t("مراکز داده و زیرساخت‌های بزرگ", "Data centres and large infrastructure") },
+  ],
+  /* `product`: the matching option (index) of the consultation form */
+  needs: [
+    { product: 0, label: t("امنیت شبکه و فایروال", "Network security and firewall"), brands: ["fortinet", "sophos"] },
+    { product: 1, label: t("ذخیره‌سازی و مدیریت داده", "Storage and data management"), brands: ["synology", "qnap"] },
+    { product: 2, label: t("حفاظت از کاربران و سرورها", "Endpoint and server protection"), brands: ["kaspersky"] },
+  ],
   cta: t("مشاوره برای انتخاب مدل", "Get help choosing a model"),
 };
 export const sizeGuide = guideData;
