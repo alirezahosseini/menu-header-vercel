@@ -654,6 +654,65 @@
   .scoop img { transition: scale 0.6s var(--ease-out-quart); }
   .scoop[data-lit] img { scale: 1.04; }
 
+  /* Services: a network built in six stages (NetworkBuild.tsx). Each data-* attribute stays on
+     once its stage is reached, so scrolling back takes the work apart again. */
+  .net-box { container-type: inline-size; width: 100%; max-width: 40rem; margin-inline: auto; }
+  .net {
+    position: relative; aspect-ratio: 560 / 440;
+    & svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    & path { fill: none; stroke-linecap: round; }
+    & .net-plan { stroke: var(--color-storm-50); stroke-width: 2; stroke-dasharray: 5 8; opacity: 0; transition: opacity 0.5s ease calc(var(--i) * 70ms); }
+    & .net-cable { stroke: var(--color-storm-90); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.7s ease calc(var(--i) * 80ms), stroke 0.6s ease, opacity 0.1s ease calc(var(--i) * 80ms); }
+    & .net-pulse { stroke: white; stroke-width: 7; stroke-dasharray: 0.001 2; opacity: 0; }
+    &[data-plan] .net-plan { opacity: 1; }
+    &[data-live] .net-plan { opacity: 0; transition-delay: 0.6s; }
+    &[data-live] .net-cable { stroke-dashoffset: 0; opacity: 1; }
+    &[data-tuned] .net-cable { stroke: var(--color-okr-50); }
+    &[data-running] .net-pulse { opacity: 1; animation: net-run 2.4s linear calc(var(--i) * 0.31s) infinite backwards; }
+  }
+  @keyframes net-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+  .net-node {
+    position: absolute; width: 14cqi; height: 14cqi; margin: -7cqi;
+    & > span { position: absolute; display: grid; place-items: center; border-radius: 50%; }
+    & .net-point { inset: 0; border: 2px dashed transparent; background: var(--color-storm-50); scale: 0.2; transition: scale 0.5s var(--ease-out-quart) calc(var(--i) * 50ms), background-color 0.4s ease, border-color 0.4s ease; }
+    & .net-device {
+      inset: 0; font-size: 5.6cqi; color: var(--color-storm-10); background: white; opacity: 0; translate: 0 -9cqi; scale: 0.8;
+      transition: opacity 0.25s ease calc(var(--i) * 70ms), translate 0.55s var(--ease-spring) calc(var(--i) * 70ms), scale 0.55s var(--ease-spring) calc(var(--i) * 70ms), background-color 0.5s ease;
+    }
+    & .net-check { right: -0.6cqi; top: -0.6cqi; width: 5cqi; height: 5cqi; font-size: 2.4cqi; color: var(--color-storm-10); background: var(--color-okr-50); box-shadow: 0 0 0 0.7cqi var(--color-storm-10); scale: 0; transition: scale 0.4s var(--ease-spring) calc(var(--i) * 70ms); }
+  }
+  .net[data-plan] .net-point { scale: 1; background: var(--color-storm-10); border-color: var(--color-storm-50); }
+  .net[data-devices] .net-device { opacity: 1; translate: 0 0; scale: 1; }
+  .net[data-tuned] .net-check { scale: 1; }
+  .net[data-tuned] [data-node="firewall"] .net-device { background: var(--color-okr-50); }
+  /* Assessment: the lens visits the points once, then waits at the centre */
+  .net-lens {
+    position: absolute; left: 50%; top: 58%; display: grid; place-items: center; width: 17cqi; height: 17cqi; margin: -8.5cqi; border-radius: 50%;
+    font-size: 6.5cqi; color: var(--color-storm-10); background: var(--color-okr-50); transition: opacity 0.35s ease, scale 0.45s var(--ease-out-quart);
+    animation: net-look 5s ease-in-out both; animation-play-state: paused;
+  }
+  .net[data-playing] .net-lens { animation-play-state: running; }
+  .net:not([data-playing]) .net-pulse { animation-play-state: paused !important; }
+  .net[data-plan] .net-lens { opacity: 0; scale: 0.4; }
+  @keyframes net-look {
+    0% { left: 50%; top: 10%; } 18% { left: 50%; top: 34%; } 36% { left: 15%; top: 58%; } 54% { left: 25%; top: 89%; } 72% { left: 75%; top: 89%; } 88% { left: 85%; top: 58%; } 100% { left: 50%; top: 58%; }
+  }
+  .step {
+    display: grid; grid-template-columns: 3rem 1fr; padding-block: 2rem;
+    & .step-number { font-size: 1.75rem; font-weight: 800; line-height: 2.9rem; color: var(--color-okr-50); }
+    & h3 { transition: opacity 0.35s ease; }
+  }
+  @media (min-width: 64rem) {
+    .net-box { align-self: start; position: sticky; top: max(7rem, calc(50vh - 15rem)); }
+    .step { grid-template-columns: 4.5rem 1fr; align-content: center; min-height: 15rem; padding-block: 1.5rem; }
+    .step:not([data-on]) h3 { opacity: 0.6; }
+  }
+  @media (max-width: 63.99rem) and (min-height: 40rem) { /* stays in view above the steps */
+    .net-box { position: sticky; top: 76px; z-index: 10; max-width: min(40rem, 44svh); padding-block: 1rem; }
+    .net-box::before { content: ""; position: absolute; inset: 0 -50vw; background: var(--color-storm-10); }
+  }
+  @media (prefers-reduced-motion: reduce) { .net-pulse { display: none; } }
+
   /* Industry choices: rings on yellow; one drop of dark ink sits in the chosen ring and a smaller
      one buds off towards the ring under the mouse. --x/--y/--hx/--hy/--ring are set by the component. */
   .industries { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
