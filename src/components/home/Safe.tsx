@@ -3,8 +3,7 @@ import { useLang, type T } from "../../i18n";
 import { btn, container } from "./Section";
 
 const text = {
-  one: { fa: "این بخش در گاوصندوق است", en: "This section is in the safe" },
-  many: { fa: "این بخش‌ها در گاوصندوق هستند", en: "These sections are in the safe" },
+  title: { fa: "این بخش‌ها در گاوصندوق هستند", en: "These sections are in the safe" },
   lead: { fa: "برای دیدن طراحی، رمز را وارد کنید. یک رمز همه بخش‌ها را باز می‌کند.", en: "Enter the password to see the design. One password opens every section." },
   label: { fa: "رمز", en: "Password" },
   open: { fa: "باز کردن", en: "Open" },
@@ -29,13 +28,13 @@ export function Safe({ titles, opening, onOpen }: { titles: T[]; opening: boolea
 
   return (
     <section aria-labelledby={`${id}-title`} className="on-dark overflow-x-clip bg-storm-10 py-16 text-white sm:py-24">
-      <div className={`${container} grid gap-10 ${titles.length === 1 ? "items-center lg:grid-cols-2 lg:gap-16" : "lg:gap-14"}`}>
-        <div className={titles.length === 1 ? "" : "grid items-end gap-x-16 gap-y-8 lg:grid-cols-2"}>
+      <div className={`${container} grid gap-10 lg:gap-14`}>
+        <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-2">
           <div>
-            <h2 id={`${id}-title`} className="text-[1.75rem] font-extrabold leading-[1.5] sm:text-[2.35rem]">{t(titles.length === 1 ? text.one : text.many)}</h2>
+            <h2 id={`${id}-title`} className="text-[1.75rem] font-extrabold leading-[1.5] sm:text-[2.35rem]">{t(text.title)}</h2>
             <p className="mt-3 max-w-xl text-lg leading-9 text-storm-90">{t(text.lead)}</p>
           </div>
-          <form onSubmit={submit} className={titles.length === 1 ? "mt-8" : ""}>
+          <form onSubmit={submit}>
             <label htmlFor={id} className="font-bold">{t(text.label)}</label>
             <div className="mt-2 flex max-w-md gap-2">
               <input
@@ -62,7 +61,7 @@ export function Safe({ titles, opening, onOpen }: { titles: T[]; opening: boolea
           key={wrong}
           data-wrong={wrong > 0 || undefined}
           data-opening={opening || undefined}
-          className={`safe-wall ${titles.length === 1 ? "" : "sm:grid-cols-2 lg:grid-cols-3"}`}
+          className="safe-wall sm:grid-cols-2 lg:grid-cols-4"
           style={{ "--turn": `${typed.length * 50}deg` } as CSSProperties}
         >
           {titles.map((title, i) => (

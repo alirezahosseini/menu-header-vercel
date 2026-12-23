@@ -939,7 +939,7 @@
   .safe-wheel { width: 5rem; flex: none; color: var(--color-storm-50); rotate: var(--turn); transition: rotate 0.45s var(--ease-spring), color 0.2s ease; }
   .safe-wall[data-opening] .safe-wheel { rotate: calc(var(--turn) + 180deg); color: var(--color-okr-50); }
   .safe-wall[data-opening] .safe-door { transform: rotateY(105deg); &:dir(ltr) { transform: rotateY(-105deg); } }
-  @media (min-width: 64rem) { .safe-door { min-height: 12rem; padding: 2rem; } .safe-plate { font-size: 1.375rem; } .safe-wheel { width: 6.5rem; } }
+  @media (min-width: 64rem) { .safe-door { flex-direction: column; align-items: stretch; min-height: 15rem; padding: 1.75rem; } .safe-plate { font-size: 1.25rem; } .safe-wheel { width: 6rem; align-self: end; } }
 
   /* Size guide: buildings rise with the chosen size, the devices are under them */
   .size-option {
