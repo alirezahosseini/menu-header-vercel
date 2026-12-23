@@ -921,6 +921,26 @@
     & .call-fill { position: absolute; inset: 0; color: var(--color-okr-50); clip-path: inset(100% 0 0); }
   }
 
+  /* Safe: sections kept back until the password is typed (Safe.tsx) */
+  .safe-input {
+    min-width: 0; flex: 1; height: 3rem; padding-inline: 1.25rem; border: 1px solid var(--color-storm-50); border-radius: 999px; background: var(--color-storm-20); color: white; font-size: 1.125rem; letter-spacing: 0.15em; -webkit-text-security: disc;
+  }
+  .safe-wall { display: grid; gap: 0.75rem; padding: 0.75rem; border-radius: 1.25rem; background: var(--color-storm-30); }
+  .safe-wall[data-wrong] { animation: safe-shake 0.4s ease; }
+  @keyframes safe-shake { 20%, 60% { translate: -7px; } 40%, 80% { translate: 7px; } }
+  .safe-box { border-radius: 0.6rem; background: var(--color-okr-50); perspective: 1100px; }
+  .safe-door {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; min-height: 9rem; padding: 1.5rem; border-radius: 0.6rem;
+    background: var(--color-storm-20); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 0 0 0.6rem var(--color-storm-20), inset 0 0 0 calc(0.6rem + 1px) rgb(255 255 255 / 0.12);
+    transform-origin: right; backface-visibility: hidden; transition: transform 0.7s var(--ease-out-quart) calc(0.35s + var(--i) * 0.03s);
+    &:dir(ltr) { transform-origin: left; }
+  }
+  .safe-plate { font-size: 1.125rem; font-weight: 800; line-height: 1.8; }
+  .safe-wheel { width: 5rem; flex: none; color: var(--color-storm-50); rotate: var(--turn); transition: rotate 0.45s var(--ease-spring), color 0.2s ease; }
+  .safe-wall[data-opening] .safe-wheel { rotate: calc(var(--turn) + 180deg); color: var(--color-okr-50); }
+  .safe-wall[data-opening] .safe-door { transform: rotateY(105deg); &:dir(ltr) { transform: rotateY(-105deg); } }
+  @media (min-width: 64rem) { .safe-door { min-height: 12rem; padding: 2rem; } .safe-plate { font-size: 1.375rem; } .safe-wheel { width: 6.5rem; } }
+
   /* Size guide: buildings rise with the chosen size, the devices are under them */
   .size-option {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; padding: 0.85rem 1.25rem; border-radius: 1rem; cursor: pointer; color: var(--color-storm-20); transition: background-color 0.2s ease, color 0.2s ease;

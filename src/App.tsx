@@ -1,19 +1,32 @@
+import { useLayoutEffect, useRef } from "react";
 import SiteHeader from "./components/header/SiteHeader";
-import SiteFooter from "./components/SiteFooter";
 import HeroSlider from "./components/sliders/HeroSlider";
 import ConsultModal from "./components/home/ConsultModal";
-import ProblemSection from "./components/home/ProblemSection";
 import ProductsSection from "./components/home/ProductsSection";
-import ProjectsSection from "./components/home/ProjectsSection";
-import ServicesSection from "./components/home/ServicesSection";
-import HistorySection from "./components/home/HistorySection";
-import SizeGuideSection from "./components/home/SizeGuideSection";
+import { Safe } from "./components/home/Safe";
 import ValueSection from "./components/home/ValueSection";
-import WhySection from "./components/home/WhySection";
+import { guide, history, problems, projects, services, why } from "./data/home";
+import { useSafe } from "./hooks/useSafe";
 import { LangProvider, ui, useLang } from "./i18n";
+
+const footer = { fa: "پایین صفحه و راه‌های ارتباطی", en: "Footer and contact details" };
 
 function Page() {
   const { t } = useLang();
+  const { locked, opening, sections: S, unlock } = useSafe();
+  const pressed = useRef<"first" | "rest">(undefined); // the safe that was opened: the page stays there
+  const first = useRef<HTMLDivElement>(null);
+  const rest = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = { first, rest }[pressed.current ?? "first"].current;
+    if (!S || !pressed.current || !el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ behavior: "instant" });
+  }, [S]);
+  const open = (from: "first" | "rest") => (password: string) => {
+    pressed.current = from;
+    return unlock(password);
+  };
   return (
     <>
       <a
@@ -27,15 +40,25 @@ function Page() {
         {/* Sections in the order of the client's "Home Page" sheet */}
         <HeroSlider />
         <ValueSection />
-        <ProblemSection />
+        <div ref={first} tabIndex={-1} className="outline-none">
+          {locked && <Safe titles={[problems.title]} opening={opening} onOpen={open("first")} />}
+          {S && <S.ProblemSection />}
+        </div>
         <ProductsSection />
-        <SizeGuideSection />
-        <ServicesSection />
-        <ProjectsSection />
-        <WhySection />
-        <HistorySection />
+        <div ref={rest} tabIndex={-1} className="outline-none">
+          {locked && <Safe titles={[guide.title, services.title, projects.title, why.title, history.title, footer]} opening={opening} onOpen={open("rest")} />}
+          {S && (
+            <>
+              <S.SizeGuideSection />
+              <S.ServicesSection />
+              <S.ProjectsSection />
+              <S.WhySection />
+              <S.HistorySection />
+            </>
+          )}
+        </div>
       </main>
-      <SiteFooter />
+      {S && <S.SiteFooter />}
       <ConsultModal />
     </>
   );
