@@ -1,45 +1,48 @@
-import { useState } from "react";
-import { CONSULT, problems } from "../../data/home";
+import { useLayoutEffect, useRef, useState } from "react";
+import { CONSULT, problems, type Challenge } from "../../data/home";
 import { products } from "../../data/menu";
+import { useMedia } from "../../hooks/useMedia";
 import { useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
 import { ProductImage } from "../ProductImage";
-import { SectionHead, btn, container, tabKeys } from "./Section";
+import { AnswerShape } from "./AnswerShape";
+import { SectionHead, btn, container, sectionY, tabKeys } from "./Section";
 
 /**
  * Home Page sheet §3: Problem-Based Solutions.
- * Domain tabs → the domain's question and challenges → the matching solution (menu data) with
- * its related products. Choosing a challenge updates the solution panel; the panel links on.
+ * Domain tabs → problems in the visitor's own words → the matching solution (menu data) with its
+ * products. The chosen problem and its answer are one shape: side by side on wide screens, the
+ * answer right under the sentence on narrow ones.
  */
 export default function ProblemSection() {
-  const { t, href, dir } = useLang();
+  const { t, dir } = useLang();
+  const wide = useMedia("(min-width: 64rem)");
   const [tab, setTab] = useState(0);
   const [pick, setPick] = useState(0);
   const domain = problems.domains[tab];
-  const ch = domain.challenges[Math.min(pick, domain.challenges.length - 1)];
+  const ch: Challenge = domain.challenges[pick];
 
   const selectTab = (i: number) => {
     setTab(i);
     setPick(0);
   };
 
-  return (
-    <section aria-labelledby="problems-title" className="bg-storm-90/60 py-16 sm:py-20">
-      <div className={container}>
-        <SectionHead
-          id="problems-title"
-          eyebrow={problems.eyebrow}
-          title={problems.title}
-          text={problems.text}
-          actions={
-            <a href={href(CONSULT)} data-consult className={btn.dark}>
-              <Icon name="fa-comments" className="text-okr-50" />
-              {t(problems.cta)}
-            </a>
-          }
-        />
+  // Narrow: the answer above closes as the new one opens; keep the tapped sentence where it was
+  const tapped = useRef<{ el: HTMLElement; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const at = tapped.current;
+    tapped.current = null;
+    if (at) window.scrollBy({ top: at.el.getBoundingClientRect().top - at.top, behavior: "instant" });
+  }, [pick]);
 
-        <div role="tablist" aria-label={t(problems.eyebrow)} className="-mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:px-0">
+  const answer = <Answer key={ch.text.en} challenge={ch} product={tab} />;
+
+  return (
+    <section aria-labelledby="problems-title" className={`bg-storm-90/60 ${sectionY}`}>
+      <div className={container}>
+        <SectionHead id="problems-title" title={problems.title} text={problems.text} />
+
+        <div role="tablist" aria-labelledby="problems-title" className="mt-10 flex flex-wrap gap-2">
           {problems.domains.map((d, i) => {
             const on = i === tab;
             return (
@@ -53,8 +56,8 @@ export default function ProblemSection() {
                 tabIndex={on ? 0 : -1}
                 onClick={() => selectTab(i)}
                 onKeyDown={(e) => tabKeys(e, problems.domains.length, tab, selectTab, dir)}
-                className={`inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full border px-5 font-bold transition-colors ${
-                  on ? "border-storm-20 bg-storm-20 text-white" : "border-storm-90 bg-white text-storm-30 hover:border-storm-40 hover:text-storm-40"
+                className={`inline-flex min-h-12 items-center gap-2.5 rounded-full px-5 font-bold transition-colors ${
+                  on ? "bg-storm-10 text-white" : "bg-white text-storm-30 hover:text-storm-10"
                 }`}
               >
                 <Icon name={d.icon} className={on ? "text-okr-50" : "text-storm-50"} />
@@ -64,84 +67,71 @@ export default function ProblemSection() {
           })}
         </div>
 
-        <div role="tabpanel" id="pb-panel" aria-labelledby={`pb-tab-${domain.id}`} className="mt-6 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-          {/* Challenges */}
-          <div className="rounded-3xl border border-storm-90 bg-white p-5 sm:p-7">
-            <h3 id="pb-question" className="flex items-center gap-2 text-lg font-extrabold text-storm-10">
-              {t(domain.question)}
-            </h3>
-            <ul aria-labelledby="pb-question" className="mt-5 grid gap-2">
-              {domain.challenges.map((c, i) => {
-                const on = c === ch;
-                return (
-                  <li key={c.text.en}>
-                    <button
-                      type="button"
-                      aria-pressed={on}
-                      aria-controls="pb-solution"
-                      onClick={() => setPick(i)}
-                      className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-start leading-7 transition-colors ${
-                        on ? "border-storm-40 bg-okr-99 text-storm-10" : "border-transparent bg-storm-90/50 text-storm-20 hover:border-storm-90 hover:bg-white"
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`grid size-6 shrink-0 place-items-center rounded-full border-2 text-[0.6rem] ${
-                          on ? "border-storm-20 bg-okr-50 text-storm-10" : "border-storm-50 bg-white text-transparent"
-                        }`}
-                      >
-                        <Icon name="fa-check" />
-                      </span>
-                      <span className="flex-1">{t(c.text)}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Matching solution */}
-          <div id="pb-solution" aria-live="polite" className="on-dark relative flex flex-col overflow-hidden rounded-3xl bg-storm-20 p-6 text-white sm:p-8">
-            <div aria-hidden="true" className="bg-tech-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(90%_80%_at_80%_0%,black,transparent)]" />
-            <div className="relative flex flex-1 flex-col">
-              <p className="text-sm font-bold text-okr-50">{t(problems.suggested)}</p>
-              <p className="mt-3 text-2xl font-extrabold leading-[1.5]">{t(ch.solution.title)}</p>
-              <p className="mt-3 leading-8 text-storm-90/80">{t(ch.solution.text)}</p>
-
-              {ch.products.length > 0 && (
-                <>
-                  <p className="mt-6 text-sm font-bold text-storm-90/70">{t(problems.related)}</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {ch.products.map((id) => {
-                      const p = products[id];
-                      return (
-                        <li key={id}>
-                          <a href={href(p.href)} className="flex items-center gap-2 rounded-xl bg-white/[0.07] py-1.5 pe-3 ps-1.5 text-sm font-semibold hover:bg-white/[0.14]">
-                            <span className="grid size-9 place-items-center rounded-lg bg-white">
-                              <ProductImage id={p.image} className="max-h-6 w-8 object-contain" />
-                            </span>
-                            <span className="latin">{p.name}</span>
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </>
-              )}
-
-              <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                <a href={href(ch.solution.href)} className={btn.primary}>
-                  {t(problems.viewSolution)}
-                  <DirIcon className="text-sm" />
-                </a>
-                <a href={href(CONSULT)} data-consult className="inline-flex h-12 items-center rounded-full border border-white/20 px-6 font-semibold text-white hover:border-white/50 hover:bg-white/5">
-                  {t(problems.cta)}
-                </a>
-              </div>
-            </div>
-          </div>
+        <div role="tabpanel" id="pb-panel" aria-labelledby={`pb-tab-${domain.id}`} className="problem">
+          {wide && <AnswerShape chosen={`${tab}-${pick}`} />}
+          <h3 id="pb-question" className="sr-only">{t(domain.question)}</h3>
+          <ul aria-labelledby="pb-question" className="problem-list">
+            {domain.challenges.map((c, i) => {
+              const on = i === pick;
+              return (
+                <li key={c.text.en} data-on={on || undefined}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    aria-controls="pb-solution"
+                    onClick={(e) => {
+                      if (!wide) tapped.current = { el: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top };
+                      setPick(i);
+                    }}
+                    className="problem-row"
+                  >
+                    {t(c.text)}
+                  </button>
+                  {on && !wide && <div id="pb-solution" className="answer">{answer}</div>}
+                </li>
+              );
+            })}
+          </ul>
+          {wide && <div id="pb-solution" aria-live="polite" className="answer">{answer}</div>}
         </div>
       </div>
     </section>
+  );
+}
+
+/** `product`: the matching option of the consultation form, which opens with the problem filled in */
+function Answer({ challenge: { text, solution, products: ids }, product }: { challenge: Challenge; product: number }) {
+  const { t, href } = useLang();
+  return (
+    <div className="answer-body">
+      <p className="font-bold text-storm-10">{t(problems.suggested)}</p>
+      <p className="mt-2 text-[1.75rem] font-extrabold leading-[1.5] text-storm-10 lg:text-[2.35rem]">{t(solution.title)}</p>
+      <p className="mt-3 max-w-lg text-lg leading-9 text-storm-10">{t(solution.text)}</p>
+      {ids.length === 0 && <Icon name="fa-magnifying-glass-chart" className="mt-10 text-[5.5rem] text-storm-10" />}
+      {ids.length > 0 && (
+        <ul aria-label={t(problems.related)} className="answer-products">
+          {ids.map((id) => {
+            const p = products[id];
+            return (
+              <li key={id}>
+                <a href={href(p.href)} className="group grid justify-items-center gap-3 rounded-xl text-storm-10">
+                  <ProductImage id={p.image} className="answer-product" />
+                  <span className="latin font-bold underline-offset-4 group-hover:underline">{p.name}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <div className="mt-auto flex flex-wrap gap-3 pt-8">
+        <a href={href(solution.href)} className={btn.dark}>
+          {t(problems.viewSolution)}
+          <DirIcon className="text-sm" />
+        </a>
+        <a href={href(CONSULT)} data-consult data-note={t(text)} data-product={product} className="inline-flex h-12 items-center rounded-full border border-storm-10/40 px-6 font-bold text-storm-10 hover:border-storm-10">
+          {t(problems.cta)}
+        </a>
+      </div>
+    </div>
   );
 }

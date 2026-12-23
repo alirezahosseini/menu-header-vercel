@@ -1,95 +1,105 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CONSULT, projects } from "../../data/home";
 import { useLang } from "../../i18n";
 import { DirIcon, Icon } from "../Icon";
-import { SectionHead, btn, chip, container, digits } from "./Section";
+import { SectionHead, btn, container, sectionY } from "./Section";
 
-/** Home Page sheet §6: projects with the sheet's «فیلتر > صنعت». */
+/**
+ * Home Page sheet §6 (projects, by industry). The client has not sent any case studies, so instead
+ * of invented projects the visitor describes their own: an industry and a need become one sentence,
+ * and the consultation form opens with it filled in. Two native radio groups, so arrow keys work.
+ */
 export default function ProjectsSection() {
-  const { t, href, lang } = useLang();
-  const [industry, setIndustry] = useState("all");
-  const shown = projects.items.filter((p) => industry === "all" || p.industry === industry);
-  const ind = (id: string) => projects.industries.find((x) => x.id === id)!;
+  const { t, href, lang, dir } = useLang();
+  const [industry, setIndustry] = useState(0);
+  const [need, setNeed] = useState(0);
+  const [over, setOver] = useState<number | null>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const drawnFor = useRef(""); // layout the ink was last placed in
+
+  // Where the ink sits: measured, so it follows any grid (4 or 2 columns, RTL or LTR)
+  useEffect(() => {
+    const el = list.current!;
+    const place = () => {
+      const box = el.getBoundingClientRect();
+      // A new layout puts the ink in place at once; only a choice makes it flow
+      const size = `${dir} ${box.width} ${box.height}`;
+      el.toggleAttribute("data-still", size !== drawnFor.current);
+      drawnFor.current = size;
+      const rings = [...el.querySelectorAll(".industry-ring")].map((r) => r.getBoundingClientRect());
+      const set = (r: DOMRect, x: string, y: string) => {
+        el.style.setProperty(x, `${r.left - box.left + r.width / 2}px`);
+        el.style.setProperty(y, `${r.top - box.top + r.height / 2}px`);
+      };
+      el.style.setProperty("--ring", `${rings[0].width}px`);
+      set(rings[industry], "--x", "--y");
+      set(rings[over ?? industry], "--hx", "--hy");
+    };
+    place();
+    const ro = new ResizeObserver(() => {
+      const box = el.getBoundingClientRect();
+      if (`${dir} ${box.width} ${box.height}` !== drawnFor.current) place();
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [industry, over, dir]);
+
+  const word = (s: string) => (lang === "en" ? s.toLowerCase() : s);
+  const words: Record<string, string> = { "{industry}": word(t(projects.industries[industry].label)), "{need}": word(t(projects.needs[need].label)) };
+  const parts = t(projects.sentence).split(/(\{\w+\})/);
+  const chosen = projects.needs[need];
 
   return (
-    <section aria-labelledby="projects-title" className="bg-storm-90/60 py-16 sm:py-20">
+    <section aria-labelledby="projects-title" className={`overflow-x-clip bg-okr-50 ${sectionY}`}>
       <div className={container}>
-        <SectionHead
-          id="projects-title"
-          title={projects.title}
-          actions={
-            <a href={href(CONSULT)} data-consult className={btn.dark}>
-              {t(projects.cta)}
-              <DirIcon className="text-sm text-okr-50" />
-            </a>
-          }
-        />
+        <SectionHead id="projects-title" title={projects.title} text={projects.text} onYellow />
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <p id="industry-filter" className="flex items-center gap-2 text-sm font-bold text-storm-30">
-            <Icon name="fa-filter" className="text-storm-50" />
-            {t(projects.filter)}
-            <DirIcon kind="chevron" className="text-[0.6rem] text-storm-50" />
-            {t(projects.industry)}
-          </p>
-          <div role="group" aria-labelledby="industry-filter" className="-mx-4 flex w-full gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:w-auto sm:px-0">
-            <button type="button" aria-pressed={industry === "all"} onClick={() => setIndustry("all")} className={chip(industry === "all")}>
-              {t(projects.all)}
-            </button>
-            {projects.industries.map((x) => (
-              <button key={x.id} type="button" aria-pressed={industry === x.id} onClick={() => setIndustry(x.id)} className={chip(industry === x.id)}>
-                <Icon name={x.icon} className="text-xs opacity-70" />
-                {t(x.label)}
-              </button>
-            ))}
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <filter id="ink-goo" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+            <feGaussianBlur stdDeviation="12" />
+            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" />
+          </filter>
+        </svg>
+        <div ref={list} role="radiogroup" aria-labelledby="projects-title" className="industries mt-12 sm:mt-16" onPointerLeave={() => setOver(null)}>
+          <span aria-hidden="true" className="industry-ink"><i /><i /><i /><i /></span>
+          {projects.industries.map((x, i) => (
+            <label key={x.id} className="industry" onPointerEnter={(e) => e.pointerType === "mouse" && setOver(i)}>
+              <input type="radio" name="industry" checked={i === industry} onChange={() => setIndustry(i)} className="sr-only" />
+              <span className="industry-ring"><Icon name={x.icon} /></span>
+              <span className="text-lg font-extrabold leading-8 sm:text-xl">{t(x.label)}</span>
+            </label>
+          ))}
+        </div>
+
+        <div className="mt-14 grid gap-x-16 gap-y-12 border-t border-storm-10/20 pt-12 sm:mt-20 lg:grid-cols-[1fr_1.35fr]">
+          <fieldset className="min-w-0">
+            <legend className="text-xl font-extrabold text-storm-10">{t(projects.needsTitle)}</legend>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {projects.needs.map((x, i) => (
+                <label key={x.id} className="need">
+                  <input type="radio" name="need" checked={i === need} onChange={() => setNeed(i)} className="sr-only" />
+                  {t(x.label)}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div>
+            <p aria-live="polite" className="brief">
+              {parts.map((p, i) => (words[p] ? <span key={i} className="brief-word">{words[p]}</span> : p))}
+            </p>
+            <a
+              href={href(CONSULT)}
+              data-consult
+              data-note={parts.map((p) => words[p] ?? p).join("")}
+              data-product={chosen.product}
+              data-challenge={chosen.challenge}
+              className={`${btn.dark} mt-8`}
+            >
+              {t(projects.cta)}
+              <DirIcon className="text-sm" />
+            </a>
           </div>
         </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-storm-40">
-          <p role="status">{lang === "fa" ? `${digits(shown.length, lang)} پروژه` : `${shown.length} projects`}</p>
-        </div>
-
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((p) => (
-            <li key={p.id}>
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-storm-40 border border-storm-90 bg-white transition-shadow hover:shadow-[var(--shadow-card)]">
-                {/* Abstract cover: no photos until real project images exist */}
-                <div aria-hidden="true" className="on-dark relative grid h-40 place-items-center overflow-hidden bg-storm-20">
-                  <div className="bg-tech-grid absolute inset-0 opacity-70" />
-                  <div className="absolute -bottom-16 -end-10 size-48 rounded-full bg-okr-50/15 blur-2xl" />
-                  <span className="relative grid size-16 place-items-center rounded-2xl border border-white/15 bg-white/[0.06] text-2xl text-okr-50 transition-transform duration-500 group-hover:scale-110">
-                    <Icon name={p.icon} />
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="flex items-center gap-2 text-xs font-bold text-storm-40">
-                      <Icon name={ind(p.industry).icon} />
-                      {t(ind(p.industry).label)}
-                    </p>
-                  </div>
-                  <h3 className="mt-3 text-lg font-bold leading-8 text-storm-10">
-                    <a href={href(`/case-studies/${p.id}/`)} className="after:absolute after:inset-0">
-                      {t(p.title)}
-                    </a>
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-7 text-storm-40">{t(p.text)}</p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {p.tags.map((tag) => (
-                      <li key={tag.en} className="rounded-full bg-storm-90 px-2.5 py-1 text-xs font-semibold text-storm-30">
-                        {t(tag)}
-                      </li>
-                    ))}
-                  </ul>
-                  <span aria-hidden="true" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-storm-30 group-hover:text-storm-40">
-                    {t(projects.more)}
-                    <DirIcon className="text-xs" />
-                  </span>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

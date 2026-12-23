@@ -167,18 +167,18 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
 
       {/* Scene switcher + replay */}
       <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="inline-flex rounded-full border border-white/10 bg-storm-10/60 p-1 text-[0.78rem] font-bold backdrop-blur">
+        <div className="inline-flex rounded-full bg-white/45 p-1 text-[0.78rem] font-bold">
           {([1, 2] as const).map((s) => (
             <button
               key={s}
               type="button"
               aria-pressed={scene === s}
               onClick={() => show(s)}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 transition-colors ${scene === s ? "bg-okr-50 text-storm-10" : "text-storm-90 hover:text-white"}`}
+              className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 transition-colors ${scene === s ? "bg-storm-10 text-white" : "text-storm-10 hover:bg-white/50"}`}
             >
               <span>{num(s)}</span>
-              <span className="sm:hidden">{t(s === 1 ? M.scene1Short : M.scene2Short)}</span>
-              <span className="hidden sm:inline">{t(s === 1 ? M.scene1 : M.scene2)}</span>
+              <span className="xl:hidden">{t(s === 1 ? M.scene1Short : M.scene2Short)}</span>
+              <span className="hidden xl:inline">{t(s === 1 ? M.scene1 : M.scene2)}</span>
             </button>
           ))}
         </div>
@@ -188,18 +188,18 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
             play();
             onReplay?.();
           }}
-          className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-white/15 px-3 text-[0.78rem] font-bold text-storm-90 hover:border-white/40 hover:text-white"
+          className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-storm-10/30 px-3 text-[0.78rem] font-bold text-storm-10 hover:border-storm-10"
         >
           <Icon name="fa-rotate-right" className="text-[0.7rem]" />
           {t(M.replay)}
         </button>
       </div>
 
-      <div className="relative aspect-[7/5] w-full overflow-hidden rounded-3xl border border-white/[0.07] bg-storm-10/50">
+      <div className="relative aspect-[7/5] w-full overflow-hidden">
         {!g && (
-          <div role="status" className="absolute inset-0 grid place-items-center text-sm text-storm-90/70">
+          <div role="status" className="absolute inset-0 grid place-items-center text-sm text-storm-10">
             <span className="flex items-center gap-2">
-              <Icon name="fa-earth-asia" className="animate-pulse text-okr-50" />
+              <Icon name="fa-earth-asia" className="animate-pulse" />
               {t(M.loading)}
             </span>
           </div>
@@ -211,16 +211,16 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
             <div className="bm-scene bm-world absolute inset-x-0 top-1/2 -translate-y-1/2" style={{ aspectRatio: `${g.W.w} / ${g.W.h}` }}>
               <svg ref={svgRef} viewBox={`0 0 ${g.W.w} ${g.W.h}`} className="absolute inset-0 size-full" aria-hidden="true">
                 <g className="bm-zoom" style={{ transformOrigin: `${g.entry[0]}px ${g.entry[1]}px` }}>
-                  <path d={g.W.land} className="fill-storm-30 stroke-storm-20" strokeWidth="0.6" />
+                  <path d={g.W.land} className="bm-land" />
                   {Object.entries(g.W.highlight).map(([id, d]) => (
-                    <path key={id} d={d} className={`bm-country fill-storm-40 stroke-storm-50 ${tip === id ? "is-on" : ""}`} strokeWidth="0.8" />
+                    <path key={id} d={d} className={`bm-country ${tip === id ? "is-on" : ""}`} />
                   ))}
-                  <path d={g.W.iran} className="fill-okr-50/30 stroke-okr-50" strokeWidth="1.2" />
+                  <path d={g.W.iran} className="fill-storm-10" />
                   {g.arcs.map((a, i) => (
                     <g key={a.id}>
-                      <path d={a.d} pathLength={1} className="bm-arc stroke-okr-50" fill="none" strokeWidth="1.6" style={delay(ARC_START + i * ARC_STAGGER)} />
+                      <path d={a.d} pathLength={1} className="bm-arc stroke-storm-10" fill="none" strokeWidth="2" style={delay(ARC_START + i * ARC_STAGGER)} />
                       {!reduced && (
-                        <circle r="4" className="bm-dot fill-okr-50">
+                        <circle r="4" className="bm-dot fill-storm-10">
                           <animateMotion begin="indefinite" dur={`${ARC_DRAW}ms`} path={a.d} fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1" />
                         </circle>
                       )}
@@ -247,11 +247,11 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
                       <span className="sr-only">
                         {p.brands.map((b) => b.name).join("، ")}: {t(p.country)}
                       </span>
-                      <span aria-hidden="true" className={`block size-3 rounded-full bg-okr-50 ring-4 transition-[box-shadow] ${open ? "ring-white/60" : "ring-okr-50/25"}`} />
+                      <span aria-hidden="true" className={`block size-3 rounded-full bg-storm-10 ring-4 transition-[box-shadow] ${open ? "ring-white" : "ring-white/60"}`} />
                     </button>
                     <span
                       aria-hidden="true"
-                      className={`bm-chip latin pointer-events-none absolute hidden whitespace-nowrap rounded-full border border-white/10 bg-storm-20/90 px-2 py-0.5 text-[0.68rem] font-bold text-white sm:block bm-chip--${p.chip}`}
+                      className={`bm-chip latin pointer-events-none absolute hidden whitespace-nowrap rounded-full bg-storm-10 px-2 py-0.5 text-[0.68rem] font-bold text-white sm:block bm-chip--${p.chip}`}
                     >
                       {p.brands.map((b) => b.name).join(" · ")}
                     </span>
@@ -278,18 +278,18 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
               <svg viewBox={`0 0 ${g.I.w} ${g.I.h}`} className="absolute inset-0 size-full" aria-hidden="true">
                 {g.I.provinces.map((p) => {
                   const hub = hubs.some((h) => h.provinceId === p.id);
-                  return <path key={p.id} d={p.d} className={hub ? "fill-storm-40 stroke-okr-50" : "fill-storm-30 stroke-storm-50"} strokeWidth={hub ? 1.4 : 0.7} strokeLinejoin="round" />;
+                  return <path key={p.id} d={p.d} className={hub ? "bm-province is-hub" : "bm-province"} strokeLinejoin="round" />;
                 })}
-                <path d={g.I.outline} fill="none" className="stroke-storm-50" strokeWidth="1.4" strokeLinejoin="round" />
+                <path d={g.I.outline} fill="none" className="stroke-storm-10" strokeWidth="1.6" strokeLinejoin="round" />
                 {g.seas.map((s) => (
-                  <text key={s.name.en} x={s.xy[0]} y={s.xy[1]} textAnchor="middle" className="fill-storm-90/80 text-[13px] font-bold">
+                  <text key={s.name.en} x={s.xy[0]} y={s.xy[1]} textAnchor="middle" className="fill-storm-10 text-[13px] font-bold">
                     {t(s.name)}
                   </text>
                 ))}
                 {g.lines.map((l, i) => (
                   <g key={l.id}>
-                    <path d={l.d} pathLength={1} fill="none" className="bm-line stroke-okr-50" strokeWidth="1.3" style={delay(500 + i * LINE_STAGGER)} />
-                    <circle cx={l.xy[0]} cy={l.xy[1]} r="3.2" className="bm-cap fill-storm-90" style={delay(500 + i * LINE_STAGGER + LINE_DRAW * 0.8)} />
+                    <path d={l.d} pathLength={1} fill="none" className="bm-line stroke-storm-10" strokeWidth="1.5" style={delay(500 + i * LINE_STAGGER)} />
+                    <circle cx={l.xy[0]} cy={l.xy[1]} r="3.2" className="bm-cap fill-storm-10" style={delay(500 + i * LINE_STAGGER + LINE_DRAW * 0.8)} />
                   </g>
                 ))}
               </svg>
@@ -311,11 +311,11 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
                         {t(h.city)}: {t(h.role)}
                       </span>
                       <span aria-hidden="true" className="relative grid size-4 place-items-center">
-                        <span className="absolute inset-0 animate-ping rounded-full bg-okr-50/70" />
-                        <span className={`relative size-4 rounded-full bg-okr-50 ring-4 ${open ? "ring-white/60" : "ring-storm-10/60"}`} />
+                        <span className="absolute inset-0 animate-ping rounded-full bg-storm-10/60" />
+                        <span className={`relative size-4 rounded-full bg-storm-10 ring-4 ${open ? "ring-white" : "ring-white/60"}`} />
                       </span>
                     </button>
-                    <span aria-hidden="true" className="pointer-events-none absolute start-3 top-2.5 whitespace-nowrap rounded-md bg-storm-10/80 px-1.5 text-[0.75rem] font-extrabold text-white">
+                    <span aria-hidden="true" className="pointer-events-none absolute start-3 top-2.5 whitespace-nowrap rounded-md bg-storm-10 px-1.5 text-[0.75rem] font-extrabold text-white">
                       {t(h.city)}
                     </span>
                     {open && (
@@ -332,7 +332,7 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
 
             </div>
             {/* End state */}
-              <div className="bm-total absolute bottom-2 left-2 flex items-center gap-2 rounded-xl border border-white/10 bg-storm-10/85 px-2.5 py-1.5 backdrop-blur sm:bottom-3 sm:left-3 sm:gap-3 sm:rounded-2xl sm:px-3.5 sm:py-2.5" style={delay(500 + capitals.length * LINE_STAGGER + LINE_DRAW)}>
+              <div className="bm-total absolute bottom-2 left-2 flex items-center gap-2 rounded-xl bg-storm-10 px-2.5 py-1.5 backdrop-blur sm:bottom-3 sm:left-3 sm:gap-3 sm:rounded-2xl sm:px-3.5 sm:py-2.5" style={delay(500 + capitals.length * LINE_STAGGER + LINE_DRAW)}>
                 <span className="text-lg font-extrabold text-okr-50 sm:text-2xl">{num(31)}</span>
                 <span className="text-[0.72rem] leading-5 sm:text-[0.8rem]">
                   <span className="hidden font-bold text-white sm:block">{t(M.scene2)}</span>
@@ -348,7 +348,7 @@ export default function BrandMap({ active, onReplay }: { active: boolean; onRepl
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
           rel="noopener noreferrer"
-          className="latin ltr absolute bottom-1.5 right-2.5 z-10 text-[10px] leading-4 text-storm-90/70 hover:text-white"
+          className="latin ltr absolute bottom-1.5 right-2.5 z-10 text-[10px] leading-4 text-storm-10 hover:underline"
         >
           {t(M.credit)}
         </a>

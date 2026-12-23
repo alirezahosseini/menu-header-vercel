@@ -1,64 +1,40 @@
-import { timeline, values } from "../../data/home";
+import { useState } from "react";
+import { values } from "../../data/home";
 import { useLang } from "../../i18n";
-import { Icon } from "../Icon";
-import { SectionHead, container } from "./Section";
+import { DirIcon } from "../Icon";
+import { Mixed } from "../Mixed";
+import { CycleRing } from "./CycleRing";
+import { container, sectionY } from "./Section";
 
-/** Home Page sheet §2: Value Proposition. 4 value cards and the timeline («تایم لاین ؟»).
- *  The other open option («نقشه تعاملی توزیع ؟») is now the hero's first slide. */
+/** Home Page sheet §2: value proposition. The company's own mission inside the life cycle it talks
+ *  about, and around it the four things it does (catalogue capabilities). */
 export default function ValueSection() {
-  const { t } = useLang();
-
+  const { t, href } = useLang();
+  const [active, setActive] = useState(0);
   return (
-    <section aria-labelledby="values-title" className="bg-white py-16 sm:py-20">
-      <div className={container}>
-        <SectionHead id="values-title" eyebrow={values.eyebrow} title={values.title} />
-
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {values.items.map((v) => (
-            <li key={v.title.en} className="group rounded-2xl border border-storm-90 bg-white p-6 transition-shadow hover:shadow-[var(--shadow-card)]">
-              <span className="grid size-12 place-items-center rounded-xl bg-okr-90 text-lg text-storm-20 transition-colors group-hover:bg-okr-50">
-                <Icon name={v.icon} />
-              </span>
-              <h3 className="mt-5 text-lg font-bold text-storm-10">{t(v.title)}</h3>
-              <p className="mt-2 text-[0.92rem] leading-7 text-storm-40">{t(v.text)}</p>
+    <section aria-labelledby="values-title" className={`overflow-x-clip bg-white ${sectionY}`}>
+      <div className={`${container} cycle`}>
+        <CycleRing icons={values.items.map((v) => v.icon)} active={active} onPick={setActive}>
+          <h2 id="values-title">{t(values.title)}</h2>
+          <p className="mx-auto mt-4 hidden max-w-[16.5rem] leading-7 text-storm-30 sm:block">{t(values.text)}</p>
+        </CycleRing>
+        <p className="text-center text-lg leading-9 text-storm-30 sm:hidden">{t(values.text)}</p>
+        <ul className="cycle-list">
+          {values.items.map((v, i) => (
+            <li key={v.title.en}>
+              <a href={href(v.href)} data-on={i === active || undefined} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)} className="cycle-item">
+                <h3 className="text-xl font-extrabold leading-9 text-storm-10 sm:text-[1.4rem]">
+                  <span className="cycle-title">{t(v.title)}</span>
+                  <DirIcon className="ms-2.5 align-middle text-sm" />
+                </h3>
+                <p className="mt-2 leading-8 text-storm-30">
+                  <Mixed>{t(v.text)}</Mixed>
+                </p>
+              </a>
             </li>
           ))}
         </ul>
-
-        {/* Timeline. The sheet's other open option, the interactive distribution map, moved to the
-            hero slider at the client's request (it is the value proposition). */}
-        <div className="mt-12 rounded-3xl border border-storm-90 bg-okr-99 p-5 sm:p-7">
-          <Timeline />
-        </div>
       </div>
     </section>
-  );
-}
-
-/* ---------- Company timeline ---------- */
-function Timeline() {
-  const { t } = useLang();
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-lg font-extrabold text-storm-10">{t(values.timelineTitle)}</h3>
-      </div>
-      <ol className="relative mt-6 grid gap-6 md:grid-cols-5 md:gap-4">
-        <span aria-hidden="true" className="absolute inset-y-0 start-[9px] w-0.5 bg-storm-90 md:inset-x-0 md:top-[9px] md:bottom-auto md:h-0.5 md:w-auto" />
-        {timeline.map((m, i) => (
-          <li key={m.year.en} className="relative ps-9 md:ps-0 md:pt-9">
-            <span
-              aria-hidden="true"
-              className={`absolute start-0 top-0 grid size-5 place-items-center rounded-full ring-4 ring-okr-99 ${
-                i === timeline.length - 1 ? "bg-okr-50" : "bg-storm-20"
-              }`}
-            />
-            <p className="text-xl font-extrabold text-storm-10">{t(m.year)}</p>
-            <p className="mt-1 font-bold text-storm-20">{t(m.title)}</p>
-            <p className="mt-1 text-sm leading-7 text-storm-40">{t(m.text)}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
   );
 }

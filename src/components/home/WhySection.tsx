@@ -1,54 +1,64 @@
-import { useEffect, useRef, useState } from "react";
-import { why } from "../../data/home";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { company, why } from "../../data/home";
 import { useLang } from "../../i18n";
-import { DirIcon, Icon } from "../Icon";
-import { SectionHead, btn, container, digits } from "./Section";
+import { DirIcon } from "../Icon";
+import { Mixed } from "../Mixed";
+import { SectionHead, btn, container, sectionY } from "./Section";
 
-/** Counts up once when scrolled into view; static with prefers-reduced-motion. */
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const { lang } = useLang();
-  const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(value);
+/** Where each paper lies: x and y from the desk's centre, width (all in cqi) and tilt */
+const desk: Record<string, { x: number; y: number; w: number; r: number }> = {
+  "cert-nezam": { x: 27, y: -26, w: 36, r: 4 },
+  "cert-informatics": { x: -3, y: -22, w: 24, r: -5 },
+  "cert-afta-products": { x: -29, y: -27, w: 36, r: -3 },
+  "cert-afta-hardening": { x: -27, y: 22, w: 36, r: 5 },
+  "cert-iso-20000": { x: 6, y: 22, w: 24, r: 4 },
+  "cert-iso-27001": { x: 32, y: 20, w: 24, r: -4 },
+};
+const vars = (v: Record<string, string | number>) => v as CSSProperties;
+
+/**
+ * Home Page sheet §7: «چرا مانتکو؟». Evidence only: the company's six certificates as papers on a
+ * desk. They spread out of a pile when the section arrives; choosing a name lifts its paper and a
+ * pool of yellow flows to it. Every name is always on screen, so nothing depends on the motion.
+ */
+export default function WhySection() {
+  const { t, href, dir } = useLang();
+  const [on, setOn] = useState(0);
+  const [spread, setSpread] = useState(false);
+  const [settled, setSettled] = useState(false); // the one-by-one delay is only for the first spread
+  const box = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    setN(0);
-    let raf = 0;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - t0) / 1400);
-          setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.6 },
-    );
-    io.observe(el);
-    return () => {
+    let timer = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
       io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
+      setSpread(true);
+      timer = window.setTimeout(() => setSettled(true), 1300);
+    }, { threshold: 0.35 });
+    io.observe(box.current!);
+    return () => { io.disconnect(); window.clearTimeout(timer); };
+  }, []);
+
+  // Touch screens have no hover: there the desk stays in view and follows the name being read
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none) and (max-width: 63.99rem) and (min-height: 40rem)").matches) return;
+    const rows = [...list.current!.children];
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setOn(rows.indexOf(e.target))), { rootMargin: "-68% 0px -31% 0px" });
+    rows.forEach((r) => io.observe(r));
+    return () => io.disconnect();
+  }, []);
+
+  const spot = (image: string, chosen: boolean) => {
+    const p = desk[image];
+    // the chosen paper grows, so it also moves inwards to stay on the desk
+    return chosen ? { x: p.x * 0.55, y: p.y * 0.5 } : p;
+  };
+  const pool = spread ? spot(company.certificates[on].image, true) : { x: 0, y: 0 };
 
   return (
-    <span ref={ref} className="tabular-nums">
-      {digits(n, lang)}
-      {suffix}
-    </span>
-  );
-}
-
-/** Home Page sheet §7: «چرا مانتکو ؟» reasons, a stats row and brands. */
-export default function WhySection() {
-  const { t, href, lang } = useLang();
-  return (
-    <section aria-labelledby="why-title" className="bg-white py-16 sm:py-20">
+    <section aria-labelledby="why-title" className={`overflow-x-clip bg-white ${sectionY}`}>
       <div className={container}>
         <SectionHead
           id="why-title"
@@ -61,40 +71,51 @@ export default function WhySection() {
             </a>
           }
         />
-
-        <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-          {why.reasons.map((r) => (
-            <li key={r.title.en} className="border-s-2 border-okr-50 ps-5">
-              <Icon name={r.icon} className="text-xl text-storm-40" />
-              <h3 className="mt-3 font-bold text-storm-10">{t(r.title)}</h3>
-              <p className="mt-1.5 text-[0.92rem] leading-7 text-storm-40">{t(r.text)}</p>
-            </li>
-          ))}
-        </ul>
-
-        <div className="on-dark relative mt-12 overflow-hidden rounded-3xl bg-storm-20 px-6 py-8 text-white sm:px-10">
-          <div aria-hidden="true" className="absolute -top-24 end-0 size-72 rounded-full bg-okr-50/10 blur-3xl" />
-          <div className="relative flex items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-storm-90/80">{t(why.statsLabel)}</h3>
+        <div className="mt-12 grid grid-cols-1 items-center gap-x-16 gap-y-8 sm:mt-16 lg:grid-cols-2">
+          <div ref={box} aria-hidden="true" className="desk-box mx-auto w-full lg:order-last">
+            <svg width="0" height="0" className="absolute">
+              <filter id="desk-goo" colorInterpolationFilters="sRGB">
+                <feGaussianBlur stdDeviation="14" />
+                <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" />
+              </filter>
+            </svg>
+            <div className="desk">
+              <div className="desk-pool" style={vars({ "--x": pool.x, "--y": pool.y })}><i /><i /></div>
+              {company.certificates.map((c, i) => {
+                const chosen = spread && i === on;
+                const p = spread ? spot(c.image, chosen) : { x: 0, y: 0 };
+                return (
+                  <div
+                    key={c.image}
+                    data-on={chosen || undefined}
+                    onClick={() => setOn(i)}
+                    className="paper"
+                    style={vars({ "--x": p.x, "--y": p.y, "--w": desk[c.image].w, "--r": chosen ? "0deg" : `${desk[c.image].r}deg`, "--d": settled ? "0s" : `${i * 0.07}s` })}
+                  >
+                    <img src={`/images/catalogue/${c.image}.webp`} alt="" decoding="async" draggable={false} />
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <dl className="relative mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
-            {why.stats.map((s) => (
-              <div key={s.label.en} className="flex flex-col-reverse border-s border-white/10 ps-5">
-                <dt className="mt-2 text-storm-90/80">{t(s.label)}</dt>
-                <dd className="text-4xl font-extrabold text-okr-50 sm:text-5xl">
-                  <Counter value={s.value} suffix={s.suffix} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
 
-        <div className="mt-10">
-          <p className="text-center text-sm font-bold text-storm-40">{lang === "fa" ? "برندهای همکار" : "Partner brands"}</p>
-          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-            {why.brands.map((b) => (
-              <li key={b} className="latin text-xl font-extrabold tracking-tight text-storm-50 transition-colors hover:text-storm-20">
-                {b}
+          <ul ref={list} className="divide-y divide-storm-90" style={vars({ "--dir": dir === "rtl" ? -1 : 1 })}>
+            {company.certificates.map((c, i) => (
+              <li key={c.image}>
+                <button
+                  type="button"
+                  aria-pressed={i === on}
+                  onClick={() => setOn(i)}
+                  onFocus={() => setOn(i)}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)}
+                  className="cert"
+                >
+                  <span className="cert-dot" />
+                  <span className="cert-text">
+                    <span className="block text-xl font-extrabold leading-8 text-storm-10 sm:text-[1.4rem] sm:leading-9"><Mixed>{t(c.title)}</Mixed></span>
+                    <span className="mt-0.5 block text-[0.95rem] leading-7 text-storm-40"><Mixed>{t(c.detail)}</Mixed></span>
+                  </span>
+                </button>
               </li>
             ))}
           </ul>

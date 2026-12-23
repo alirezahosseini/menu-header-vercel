@@ -4,36 +4,19 @@ import { useLang } from "../../i18n";
 
 export const container = "mx-auto max-w-[1360px] px-4 lg:px-6";
 
-/** Section title block: small yellow-marked eyebrow, heading, optional lead text and actions. */
-export function SectionHead({
-  id,
-  eyebrow,
-  title,
-  text,
-  actions,
-  dark = false,
-}: {
-  id: string;
-  eyebrow?: T;
-  title: T;
-  text?: T;
-  actions?: ReactNode;
-  dark?: boolean;
-}) {
+/** Vertical rhythm shared by every section */
+export const sectionY = "py-20 sm:py-28";
+
+/** Section title block: heading, optional lead text and actions. */
+export function SectionHead({ id, title, text, actions, onYellow = false }: { id: string; title: T; text?: T; actions?: ReactNode; onYellow?: boolean }) {
   const { t } = useLang();
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-      <div className="max-w-2xl">
-        {eyebrow && (
-          <p className={`flex items-center gap-2.5 text-sm font-bold ${dark ? "text-okr-50" : "text-storm-40"}`}>
-            <span aria-hidden="true" className="h-1 w-6 rounded-full bg-okr-50" />
-            {t(eyebrow)}
-          </p>
-        )}
-        <h2 id={id} className={`mt-3 text-[1.6rem] font-extrabold leading-[1.5] sm:text-[2rem] ${dark ? "text-white" : "text-storm-10"}`}>
+    <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+      <div className="max-w-3xl">
+        <h2 id={id} className="display text-storm-10">
           {t(title)}
         </h2>
-        {text && <p className={`mt-3 leading-8 ${dark ? "text-storm-90/80" : "text-storm-40"}`}>{t(text)}</p>}
+        {text && <p className={`mt-4 max-w-2xl text-lg leading-9 ${onYellow ? "text-storm-10" : "text-storm-30"}`}>{t(text)}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
     </div>

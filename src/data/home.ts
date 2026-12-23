@@ -4,37 +4,33 @@
  * Sheet copy is used verbatim where it exists.
  */
 import type { T } from "../i18n";
-import { products as P } from "./menu";
+import type { products as P } from "./menu";
+import companyData from "./company.json";
+import productData from "./home-products.json";
+import guideData from "./size-guide.json";
 
 const t = (fa: string, en: string): T => ({ fa, en });
 
 export const CONSULT = "/consulting/";
 
-/* Shared section strings */
+/* Product, size-guide and company data come from the client's 1405 catalogue and the site's
+   products API (snapshot 1405/10/02). Don't add specs, figures, customers or awards that are not
+   in them. */
 
-/* ---------------- §2 Value Proposition ---------------- */
+/* ---------------- §2 Value Proposition (mission + capabilities, catalogue) ---------------- */
 export const values = {
-  eyebrow: t("ارزش پیشنهادی", "Our value"),
-  title: t("همراه مطمئن زیرساخت امن سازمان شما", "A reliable partner for your secure infrastructure"),
+  title: t("همراه سازمان شما در چرخه عمر زیرساخت فناوری و امنیت", "With your organisation through the life of its infrastructure and security"),
+  text: t(
+    "از شناخت نیازمندی و طراحی معماری تا پیاده‌سازی، یکپارچه‌سازی، بهره‌برداری و پشتیبانی.",
+    "From understanding the need and designing the architecture to implementation, integration, operation and support.",
+  ),
   items: [
-    { icon: "fa-certificate", title: t("تامین اصل با گارانتی معتبر", "Genuine supply with valid warranty"), text: t("تجهیزات و لایسنس‌ها از مسیر رسمی و با گارانتی معتبر تامین می‌شود.", "Equipment and licences come through official channels with a valid warranty.") },
-    { icon: "fa-user-shield", title: t("تیم فنی متخصص", "Expert technical team"), text: t("مهندسان دارای گواهینامه، از انتخاب تجهیزات تا پیکربندی کنار شما هستند.", "Certified engineers help from product selection to configuration.") },
-    { icon: "fa-headset", title: t("پشتیبانی پس از فروش", "After-sales support"), text: t("پشتیبانی فنی، گارانتی و به‌روزرسانی در طول عمر تجهیزات.", "Technical support, warranty and updates for the life of your equipment.") },
-    { icon: "fa-truck-fast", title: t("توزیع در سراسر کشور", "Nationwide distribution"), text: t("ارسال و تحویل تجهیزات به سازمان‌ها در شهرهای مختلف کشور.", "Delivery to organisations in cities across the country.") },
+    { icon: "fa-shield-halved", href: "/solutions/network-security/", title: t("امنیت شبکه و اطلاعات", "Network and information security"), text: t("حفاظت و کنترل ترافیک شبکه، امنیت نقاط پایانی، ایمیل و برنامه‌های وب، تحلیل رخدادها و پاسخ هماهنگ به تهدیدات؛ با راهکارهای Fortinet، Sophos و Kaspersky.", "Traffic protection and control, endpoint, email and web application security, event analysis and coordinated response, with Fortinet, Sophos and Kaspersky.") },
+    { icon: "fa-database", href: "/solutions/data-storage/", title: t("ذخیره‌سازی و مدیریت داده", "Storage and data management"), text: t("ذخیره‌سازی متمرکز، پشتیبان‌گیری و بازیابی، مجازی‌سازی و تداوم کسب‌وکار؛ با راهکارهای Synology و QNAP.", "Central storage, backup and recovery, virtualization and business continuity, with Synology and QNAP.") },
+    { icon: "fa-truck-fast", href: "/services/procurement/", title: t("بازرگانی و زنجیره تامین تجهیزات", "Procurement and supply chain"), text: t("تامین تجهیزات از کانال‌های معتبر و قابل استعلام و برنامه‌ریزی تامین متناسب با زمان‌بندی پروژه.", "Equipment from trusted, verifiable channels, with supply planned around the project schedule.") },
+    { icon: "fa-headset", href: "/services/support/", title: t("پشتیبانی و خدمات پس از فروش", "Support and after-sales service"), text: t("پشتیبانی چندسطحی L1 / L2 / L3، پشتیبانی از راه دور و اعزام نیروی فنی، پاسخگویی ۵×۸ و سرویس ۲۴×۷ بر اساس SLA قرارداد.", "L1 / L2 / L3 support, remote help and on-site engineers, 5×8 response and 24×7 service under the contract SLA.") },
   ],
-  /* The sheet left two options open («نقشه تعاملی توزیع ؟» / «تایم لاین ؟»); the map became the
-     hero's value-proposition slide at the client's request, the timeline stays here. */
-  timelineTitle: t("مسیر رشد مانتکو", "How Manetco grew"),
 };
-
-/** Company milestones */
-export const timeline = [
-  { year: t("۱۳۸۵", "2006"), title: t("آغاز فعالیت", "Company founded"), text: t("شروع تامین تجهیزات شبکه برای سازمان‌ها.", "Started supplying network equipment to organisations.") },
-  { year: t("۱۳۹۰", "2011"), title: t("همکاری با برندهای امنیت شبکه", "Network security vendors"), text: t("تامین فایروال و راهکارهای امنیت شبکه.", "Firewalls and network security solutions.") },
-  { year: t("۱۳۹۵", "2016"), title: t("ذخیره‌سازی و مدیریت داده", "Storage & data"), text: t("افزودن ذخیره‌سازهای تحت شبکه و راهکارهای پشتیبان‌گیری.", "Added network storage and backup solutions.") },
-  { year: t("۱۴۰۰", "2021"), title: t("خدمات تخصصی", "Professional services"), text: t("مشاوره، طراحی، پیاده‌سازی و پشتیبانی فنی.", "Consulting, design, implementation and support.") },
-  { year: t("۱۴۰۵", "2026"), title: t("توزیع سراسری", "Nationwide distribution"), text: t("ارسال و پشتیبانی در شهرهای مختلف کشور.", "Delivery and support across the country.") },
-];
 
 /* ---------------- §3 Problem-Based Solutions ---------------- */
 export type Challenge = { text: T; solution: { title: T; href: string; text: T }; products: (keyof typeof P)[] };
@@ -43,7 +39,6 @@ export type ProblemDomain = { id: string; icon: string; label: T; question: T; c
 const S = (fa: string, en: string, href: string, tfa: string, ten: string) => ({ title: t(fa, en), href, text: t(tfa, ten) });
 
 export const problems = {
-  eyebrow: t("راهکارهای مانتکو", "Manetco solutions"),
   title: t("مسئله اصلی سازمان شما چیست؟", "What is your organisation's main challenge?"),
   text: t(
     "مسئله خود را انتخاب کنید تا راهکارهای متناسب با آن را بررسی کنیم.",
@@ -147,52 +142,73 @@ export const problems = {
 };
 
 /* ---------------- §4 Products & Technologies ---------------- */
-export type CatalogItem = { id: string; brand: string; brandLabel: T; model: string; desc: T; image?: string; tags: string };
-
-const brands = {
-  fortigate: t("فورتی گیت", "FortiGate"),
-  fortinet: t("فورتی‌نت", "Fortinet"),
-  sophos: t("سوفوس", "Sophos"),
-  kaspersky: t("کسپرسکی", "Kaspersky"),
-  synology: t("سینولوژی", "Synology"),
-  qnap: t("کیونپ", "QNAP"),
-  offlineguard: t("آفلاین گارد", "OfflineGuard"),
-};
-
-const C = (id: string, brand: keyof typeof brands, model: string, fa: string, en: string, image?: string, tags = ""): CatalogItem => ({
-  id, brand, brandLabel: brands[brand], model, desc: t(fa, en), image, tags,
-});
-
 export const catalog = {
   title: t("محصولات و تکنولوژی‌های مانتکو", "Manetco products & technologies"),
-  search: t("جستجوی نام محصول، برند، مدل یا ...", "Search product name, brand, model or ..."),
-  searchLabel: t("جستجوی محصولات", "Search products"),
-  compare: t("مقایسه محصولات", "Compare products"),
-  all: t("همه محصولات", "All products"),
-  filterLabel: t("فیلتر بر اساس برند", "Filter by brand"),
+  text: t("منتخبی از تجهیزات امنیت شبکه، ذخیره‌سازی و نرم‌افزارهای امنیتی؛ از هر دسته چند محصول.", "A selection of network security, storage and security software, with a few products from every category."),
+  seeAll: t("مشاهده همه محصولات", "View all products"),
+  sampleImage: t("تصویر نمونه", "Sample image"),
+  notFound: t("محصول مورد نظر شما در این فهرست نیست؟", "Can't find the product you need?"),
   inquiry: t("استعلام محصول", "Product inquiry"),
-  details: t("مشاهده محصول", "View product"),
-  none: t("محصولی با این مشخصات پیدا نشد.", "No products match your search."),
-  noneHint: t("نام محصول را برای ما بفرستید تا استعلام کنیم.", "Send us the product name and we'll check it for you."),
-  count: (n: string): T => t(`${n} محصول`, `${n} products`),
-  brands,
-  items: [
-    C("fg-40f", "fortigate", "FortiGate 40F", "فایروال نسل جدید برای دفاتر کوچک", "NGFW for small offices", P.fortigate.image, "firewall فایروال"),
-    C("fg-100f", "fortigate", "FortiGate 100F", "فایروال نسل جدید برای سازمان‌های متوسط", "NGFW for mid-size organisations", P.fortigate.image, "firewall فایروال"),
-    C("fg-600f", "fortigate", "FortiGate 600F", "فایروال نسل جدید برای دیتاسنتر و ستاد", "NGFW for data centre and HQ", P.fortigate.image, "firewall فایروال"),
-    C("fortiweb", "fortinet", "FortiWeb", "فایروال برنامه‌های وب", "Web application firewall", P.fortiweb.image, "waf وب"),
-    C("fortimail", "fortinet", "FortiMail", "امنیت ایمیل سازمانی", "Secure email gateway", P.fortimail.image, "email ایمیل"),
-    C("fortimanager", "fortinet", "FortiManager", "مدیریت متمرکز تجهیزات امنیتی", "Central security management", P.fortimanager.image, "management مدیریت"),
-    C("fortianalyzer", "fortinet", "FortiAnalyzer", "تحلیل و ثبت رویدادهای امنیتی", "Security analytics & logging", P.fortianalyzer.image, "log گزارش"),
-    C("xgs-2100", "sophos", "Sophos XGS 2100", "فایروال با حفاظت هماهنگ", "Firewall with synchronized security", P.sophos.image, "firewall فایروال"),
-    C("xgs-4300", "sophos", "Sophos XGS 4300", "فایروال برای شبکه‌های بزرگ", "Firewall for large networks", P.sophos.image, "firewall فایروال"),
-    C("kes", "kaspersky", "Kaspersky Endpoint Security", "امنیت نقاط پایانی سازمان", "Endpoint security for business", P.kaspersky.image, "antivirus آنتی‌ویروس"),
-    C("ds923", "synology", "Synology DS923+", "ذخیره‌ساز تحت شبکه رومیزی", "Desktop NAS", P.synology.image, "nas ذخیره‌ساز"),
-    C("rs1221", "synology", "Synology RS1221+", "ذخیره‌ساز تحت شبکه رک‌مونت", "Rackmount NAS", P.synology.image, "nas ذخیره‌ساز"),
-    C("ts-873a", "qnap", "QNAP TS-873A", "ذخیره‌ساز تحت شبکه سازمانی", "Business NAS", P.qnap.image, "nas ذخیره‌ساز"),
-    C("offlineguard", "offlineguard", "OfflineGuard", "نرم‌افزار پشتیبان‌گیری آفلاین", "Offline backup software", undefined, "backup پشتیبان نرم‌افزار software"),
-  ],
 };
+
+type CategoryId = keyof typeof productData.categories;
+export type HomeProduct = { id: number; cat: string; category: T; model: string; href: string; text: T; image?: string; sample?: boolean };
+
+/* What the category is, for products whose own summary is still empty on the site */
+const categoryText: Partial<Record<CategoryId, T>> = {
+  fortianalyzer: t("ثبت و تحلیل متمرکز رویدادهای امنیتی.", "Central logging and analysis of security events."),
+  fortiweb: t("فایروال برنامه‌های وب.", "Web application firewall."),
+  cyberoam: t("فایروال یکپارچه سازمانی.", "Unified firewall for organisations."),
+  dell: t("ذخیره‌ساز سازمانی.", "Enterprise storage."),
+};
+
+type RawProduct = { id: number; cat: string; model: string; href: string; fa?: string; en?: string; image?: string; sample?: boolean };
+const homeProducts: HomeProduct[] = (productData.items as RawProduct[]).map((p) => {
+  const cat = p.cat as CategoryId;
+  return { ...p, category: productData.categories[cat], // the summary opens with the category and model, which the card already shows
+  text: p.fa ? t(p.fa.replace(/^[^؛]*؛ /, ""), p.en ?? "") : (categoryText[cat] ?? t("", "")) };
+});
+
+const shuffle = <V,>(list: V[]): V[] => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+/** Random products, categories taking turns in a fixed random order, so neighbours always differ. */
+export function mixedProducts(): HomeProduct[] {
+  const groups = shuffle(Object.keys(productData.categories)).map((c) => shuffle(homeProducts.filter((p) => p.cat === c)));
+  // start with a product that has a photo
+  while (!groups[0][0]?.image) groups.push(groups.shift()!);
+  const out: HomeProduct[] = [];
+  for (let round = 0; out.length < homeProducts.length; round++) for (const g of groups) if (g[round]) out.push(g[round]);
+  return out;
+}
+
+/* ---------------- Which model for which organisation size (catalogue) ---------------- */
+export const guide = {
+  title: t("کدام مدل برای اندازه سازمان شما؟", "Which model fits the size of your organisation?"),
+  text: t("اندازه سازمان را انتخاب کنید تا مدل‌های متناسب هر برند را ببینید.", "Choose the size of your organisation to see the models each brand offers for it."),
+  sizeLabel: t("اندازه سازمان", "Organisation size"),
+  /* `tiers`: the catalogue's own size names that answer each choice */
+  sizes: [
+    { id: "small", tiers: ["small"], label: t("سازمان کوچک", "Small organisation"), hint: t("دفاتر کوچک و شعب", "Small offices and branches") },
+    { id: "mid", tiers: ["smb", "mid"], label: t("سازمان متوسط", "Mid-size organisation"), hint: t("دفتر مرکزی و واحدهای تخصصی", "Head offices and departments") },
+    { id: "enterprise", tiers: ["enterprise", "industrial"], label: t("سازمان بزرگ", "Large organisation"), hint: t("مراکز داده و زیرساخت‌های بزرگ", "Data centres and large infrastructure") },
+  ],
+  /* `product`: the matching option (index) of the consultation form */
+  needs: [
+    { product: 0, label: t("امنیت شبکه و فایروال", "Network security and firewall"), brands: ["fortinet", "sophos"] },
+    { product: 1, label: t("ذخیره‌سازی و مدیریت داده", "Storage and data management"), brands: ["synology", "qnap"] },
+    { product: 2, label: t("حفاظت از کاربران و سرورها", "Endpoint and server protection"), brands: ["kaspersky"] },
+  ],
+  cta: t("مشاوره برای انتخاب مدل", "Get help choosing a model"),
+};
+export const sizeGuide = guideData;
+export const company = companyData;
 
 /* ---------------- §5 Services ---------------- */
 export const services = {
@@ -203,63 +219,57 @@ export const services = {
 };
 
 /* ---------------- §6 Projects ---------------- */
-export type Project = { id: string; industry: string; title: T; text: T; tags: T[]; icon: string };
-
 export const projects = {
-  title: t("پروژه‌ها و مطالعات کاربردی مانتکو", "Manetco projects & case studies"),
-  filter: t("فیلتر", "Filter"),
-  industry: t("صنعت", "Industry"),
-  all: t("همه صنایع", "All industries"),
-  cta: t("بررسی راهکار متناسب با سازمان شما", "Find the right solution for your organisation"),
-  more: t("مطالعه پروژه", "Read case study"),
+  title: t("پروژه شما در کدام صنعت است؟", "Which industry is your project in?"),
+  text: t("صنعت خود را انتخاب کنید تا راهکار متناسب با سازمان شما را با هم بررسی کنیم.", "Choose your industry and we'll look at the right solution for your organisation together."),
   industries: [
     { id: "banking", label: t("بانکداری و خدمات مالی", "Banking & finance"), icon: "fa-building-columns" },
     { id: "oil", label: t("نفت، گاز و پتروشیمی", "Oil, gas & petrochemicals"), icon: "fa-industry" },
     { id: "health", label: t("سلامت و درمان", "Healthcare"), icon: "fa-hospital" },
     { id: "edu", label: t("آموزش و دانشگاه", "Education"), icon: "fa-graduation-cap" },
   ],
-  items: [
-    { id: "p1", industry: "banking", icon: "fa-shield-halved", title: t("یکپارچه‌سازی امنیت شعب یک بانک", "Unified security for a bank's branches"), text: t("استقرار فایروال نسل جدید در شعب و مدیریت متمرکز از ستاد.", "Next-generation firewalls in every branch, managed centrally from HQ."), tags: [t("امنیت شبکه", "Network security"), t("فورتی گیت", "FortiGate")] },
-    { id: "p2", industry: "banking", icon: "fa-envelope-circle-check", title: t("امنیت ایمیل یک موسسه مالی", "Email security for a financial institution"), text: t("کاهش ایمیل‌های فیشینگ با درگاه امن ایمیل.", "Fewer phishing emails with a secure email gateway."), tags: [t("امنیت ایمیل", "Email security")] },
-    { id: "p3", industry: "oil", icon: "fa-database", title: t("ذخیره‌سازی متمرکز یک مجتمع پتروشیمی", "Central storage for a petrochemical plant"), text: t("تجمیع داده‌های واحدها در ذخیره‌ساز تحت شبکه با پشتیبان‌گیری خودکار.", "Plant data consolidated on NAS with automatic backup."), tags: [t("ذخیره‌سازی", "Storage"), t("سینولوژی", "Synology")] },
-    { id: "p4", industry: "oil", icon: "fa-network-wired", title: t("بازطراحی شبکه یک شرکت نفتی", "Network redesign for an oil company"), text: t("طراحی و پیاده‌سازی شبکه پایدار برای سایت‌های عملیاتی.", "A stable network designed and built for field sites."), tags: [t("زیرساخت شبکه", "Infrastructure")] },
-    { id: "p5", industry: "health", icon: "fa-rotate", title: t("پشتیبان‌گیری و بازیابی یک بیمارستان", "Backup and recovery for a hospital"), text: t("طرح بازیابی پس از بحران برای سامانه‌های درمانی.", "A disaster-recovery plan for clinical systems."), tags: [t("تداوم کسب‌وکار", "Business continuity"), t("کیونپ", "QNAP")] },
-    { id: "p6", industry: "edu", icon: "fa-laptop-code", title: t("امنیت نقاط پایانی یک دانشگاه", "Endpoint security for a university"), text: t("حفاظت متمرکز از سیستم‌های کارکنان و آزمایشگاه‌ها.", "Central protection for staff and lab computers."), tags: [t("نقاط پایانی", "Endpoints"), t("کسپرسکی", "Kaspersky")] },
-  ] satisfies Project[],
+  needsTitle: t("به چه چیزی نیاز دارید؟", "What do you need?"),
+  // The solutions menu's four areas; product/challenge = the matching options (index) in consultForm
+  needs: [
+    { id: "security", label: t("امنیت شبکه و اطلاعات", "Network & information security"), product: 0, challenge: 0 },
+    { id: "storage", label: t("ذخیره‌سازی و مدیریت داده", "Storage & data management"), product: 1 },
+    { id: "continuity", label: t("حفاظت از داده و تداوم کسب‌وکار", "Data protection & business continuity"), challenge: 1 },
+    { id: "network", label: t("زیرساخت شبکه و ارتباطات", "Network infrastructure"), product: 2 },
+  ] as { id: string; label: T; product?: number; challenge?: number }[],
+  // {industry} and {need} are replaced by the choices
+  sentence: t("سازمان ما در حوزه {industry} فعال است و برای {need} مشاوره می‌خواهد.", "We work in {industry} and want advice on {need}."),
+  cta: t("ادامه در فرم مشاوره", "Continue to the form"),
 };
 
 /* ---------------- §7 Why Manetco ---------------- */
 export const why = {
-  title: t("چرا مانتکو ؟", "Why Manetco?"),
-  text: t("دلایلی که سازمان‌ها برای تامین و پشتیبانی زیرساخت به ما اعتماد می‌کنند.", "Why organisations trust us to supply and support their infrastructure."),
+  title: t("چرا مانتکو؟", "Why Manetco?"),
+  text: t("گواهینامه‌ها و مجوزهایی که پشتوانه کار ما هستند.", "The certificates and licences behind our work."),
   cta: t("آشنایی بیشتر با مانتکو", "More about Manetco"),
-  statsLabel: t("مانتکو در یک نگاه", "Manetco at a glance"),
-  reasons: [
-    { icon: "fa-award", title: t("نمایندگی برندهای معتبر", "Authorised partner of leading vendors"), text: t("همکاری مستقیم با برندهای امنیت شبکه و ذخیره‌سازی.", "Direct partnerships with security and storage vendors.") },
-    { icon: "fa-people-group", title: t("مهندسان دارای گواهینامه", "Certified engineers"), text: t("تیم فنی با تجربه اجرای پروژه در صنایع مختلف.", "A technical team with project experience across industries.") },
-    { icon: "fa-route", title: t("یک مسیر از مشاوره تا پشتیبانی", "One path from advice to support"), text: t("مشاوره، تامین، پیاده‌سازی و پشتیبانی با یک تیم.", "Advice, supply, implementation and support from one team.") },
-    { icon: "fa-box-open", title: t("موجودی و تحویل سریع", "Stock and fast delivery"), text: t("تامین و ارسال تجهیزات به سراسر کشور.", "Supply and delivery across the country.") },
-  ],
-  stats: [
-    { value: 20, suffix: "+", label: t("سال تجربه", "years of experience") },
-    { value: 500, suffix: "+", label: t("پروژه اجراشده", "projects delivered") },
-    { value: 300, suffix: "+", label: t("مشتری سازمانی", "business customers") },
-    { value: 6, suffix: "", label: t("برند تخصصی", "specialist brands") },
-  ],
-  brands: ["Fortinet", "Sophos", "Kaspersky", "Synology", "QNAP", "OfflineGuard"],
 };
 
-/* ---------------- §8 Contact strip + newsletter ---------------- */
+/* ---------------- Company history (catalogue timeline: src/data/company.json) ---------------- */
+export const history = {
+  title: t("مانتکو از ۱۳۸۷ تا امروز", "Manetco from 2008 to today"),
+  text: t("از شکل‌گیری کسب‌وکار تا تحول سازمانی، در دوازده ایستگاه.", "From the start of the business to a new organisation, in twelve stops."),
+  // one per milestone, in the timeline's order
+  icons: ["fa-flag", "fa-boxes-stacked", "fa-file-signature", "fa-building", "fa-handshake", "fa-shield-halved", "fa-globe", "fa-truck-fast", "fa-database", "fa-sitemap", "fa-location-dot", "fa-arrows-rotate"],
+};
+
+/* ---------------- §8 Contact + newsletter (in the footer) ---------------- */
 export const contact = {
-  title: t("ارتباط با مانتکو", "Contact Manetco"),
-  phone: t("شماره تماس شرکت", "Company phone"),
+  title: t("ایستگاه بعدی، پروژه شماست", "Next stop: your project"),
+  text: t("نیازتان را بگویید تا کارشناسان ما مسیر مناسب را با شما بررسی کنند.", "Tell us what you need and our specialists will work out the right route with you."),
+  siteMap: t("نقشه سایت", "Site map"),
   email: t("ایمیل سازمانی", "Company email"),
   emailValue: "info@manetco.ir",
-  address: t("نشانی دفاتر مرکزی", "Head office address"),
-  addressValue: t(
-    "تهران، بلوار نلسون ماندلا، خیابان عاطفی غربی، پلاک ۱۱۲، واحد ۲",
-    "Unit 2, No. 112, West Atefi St., Nelson Mandela Blvd., Tehran",
-  ),
+  offices: [
+    {
+      title: t("دفتر مرکزی", "Head office"),
+      address: t("تهران، بلوار نلسون ماندلا، خیابان عاطفی غربی، پلاک ۱۱۲، واحد ۲", "Unit 2, No. 112, West Atefi St., Nelson Mandela Blvd., Tehran"),
+    },
+    { title: t("دفتر جنوب کشور", "Southern office"), address: t("شیراز", "Shiraz") },
+  ],
   newsletter: t("با تازه‌ترین‌های مانتکو همراه باشید.", "Stay up to date with Manetco."),
   newsletterHint: t("خبرها، مقاله‌ها و رویدادهای آموزشی، حداکثر یک ایمیل در ماه.", "News, articles and training events, at most one email a month."),
   emailField: t("ایمیل", "Email"),

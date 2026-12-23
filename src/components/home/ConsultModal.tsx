@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { consultForm as F } from "../../data/home";
 import { useLang } from "../../i18n";
@@ -8,7 +9,7 @@ type Errors = Partial<Record<"product_type" | "challenge" | "name" | "phone", st
 /**
  * «درخواست مشاوره» modal (header sheet Q–S; fields and options from manetco-core forms.php,
  * form "consultation"). Opens from any link to /consulting/ or any element with data-consult,
- * so the header CTA, hero, panels and section CTAs all open it. Native <dialog>: focus is
+ * so the header CTA, hero, panels and section CTAs all open it, prefilled if they carry choices. Native <dialog>: focus is
  * trapped, Escape closes, focus returns to the opener. Demo only: nothing is sent.
  */
 export default function ConsultModal() {
@@ -25,8 +26,18 @@ export default function ConsultModal() {
       if (!el || !ref.current) return;
       e.preventDefault();
       setErrors({});
-      setDone(false);
-      formRef.current?.reset();
+      flushSync(() => setDone(false)); // the form is back in the page before it is filled
+      const form = formRef.current;
+      form?.reset();
+      // Choices made on the page come along: data-note, data-product and data-challenge (option index)
+      const { note, product, challenge } = el.dataset;
+      if (form && note) (form.elements.namedItem("description") as HTMLTextAreaElement).value = note;
+      const tick = (name: string, i?: string) => {
+        const box = i && form?.querySelectorAll<HTMLInputElement>(`[name="${name}[]"]`)[+i];
+        if (box) box.checked = true;
+      };
+      tick("product_type", product);
+      tick("challenge", challenge);
       ref.current.showModal();
     };
     document.addEventListener("click", onClick);

@@ -54,7 +54,7 @@ export const hubs: Hub[] = [
     id: "shz",
     city: t("شیراز", "Shiraz"),
     province: t("استان فارس", "Fars province"),
-    role: t("ماهان شبکه جنوب: مرکز فعالیت در جنوب کشور", "Mahan Shabakeh Jonoub: base for the south"),
+    role: t("دفتر جنوب کشور", "Southern Iran office"),
     at: [52.53, 29.59],
     provinceId: "IR-14",
   },
